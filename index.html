@@ -311,6 +311,19 @@
     const detailsContainer = document.getElementById("details-container");
     const rawJson = document.getElementById("raw-json");
 
+    const OFFICIAL_DOMAINS = {
+      sbi: ["onlinesbi.sbi", "sbi.co.in"],
+      hdfc: ["hdfcbank.com"],
+      icici: ["icicibank.com"],
+      axis: ["axisbank.com"],
+      irctc: ["irctc.co.in"],
+      indiapost: ["indiapost.gov.in"],
+      bluedart: ["bluedart.com"],
+      amazon: ["amazon.in", "amazon.com"],
+      flipkart: ["flipkart.com"],
+      google: ["google.com"]
+    };
+
     let lastResult = null;
 
     document.querySelectorAll(".chip").forEach((chip) => {
@@ -352,13 +365,142 @@
       errorAlert.style.display = "none";
     }
 
-    function pickField(obj, keys, fallback = undefined) {
-      for (const k of keys) {
-        if (obj && Object.prototype.hasOwnProperty.call(obj, k) && obj[k] !== null && obj[k] !== undefined) {
-          return obj[k];
+    function extractDomains(text) {
+      const urlMatches = text.match(/\bhttps?:\/\/[^\s/$.?#].[^\s]*/gi) || [];
+      const bareMatches = text.match(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/gi) || [];
+      const domains = new Set();
+
+      for (const rawUrl of urlMatches) {
+        try {
+          const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
+          if (host) domains.add(host);
+        } catch {
+          // ignore malformed URL
         }
       }
-      return fallback;
+
+      for (const candidate of bareMatches) {
+        const clean = candidate.toLowerCase().replace(/^www\./, "");
+        if (!clean.endsWith(".py") && !clean.endsWith(".html") && !clean.endsWith(".js")) {
+          domains.add(clean);
+        }
+      }
+
+      return Array.from(domains);
+    }
+
+    function analyzeInBrowser(messageText) {
+      const lower = messageText.toLowerCase();
+      let score = 0;
+      const flags = [];
+      const domainChecks = [];
+      const recommendations = [];
+
+      const hasUrgency = /\b(urgent|immediately|today|suspended|blocked|expire|within \d+ (hours?|mins?|minutes?)|final notice)\b/i.test(messageText);
+      const hasKycOrAccount = /\b(kyc|account|bank|pan|aadhaar|upi|pin|password|verify)\b/i.test(messageText);
+      const hasOtp = /\b(otp|one[- ]?time password|verification code)\b/i.test(messageText);
+      const hasParcelOrFee = /\b(parcel|package|courier|customs|delivery|fee|fine|undelivered)\b/i.test(messageText);
+      const hasRewardOrJob = /\b(lottery|prize|won|reward|cashback|part[- ]?time job|work from home)\b/i.test(messageText);
+
+      if (hasUrgency) {
+        score += 25;
+        flags.push("Urgency / pressure language detected (pushes quick action before verifying).");
+      }
+      if (hasKycOrAccount) {
+        score += 25;
+        flags.push("Account / KYC / credential-related wording detected.");
+      }
+      if (hasOtp) {
+        const isDeliveryOtp = /\b(delivery|doorstep|executive|order)\b/i.test(messageText) && !/\b(share|send|forward)\b/i.test(lower);
+        if (isDeliveryOtp) {
+          score += 10;
+          flags.push("OTP mentioned in a delivery context — verify against your actual order status.");
+        } else {
+          score += 30;
+          flags.push("OTP / verification code reference detected — never share OTPs with callers or links.");
+        }
+      }
+      if (hasParcelOrFee) {
+        score += 25;
+        flags.push("Parcel / courier / customs fee wording detected — common smishing lure.");
+      }
+      if (hasRewardOrJob) {
+        score += 25;
+        flags.push("Unrealistic reward, prize, or easy-money lure detected.");
+      }
+
+      const domains = extractDomains(messageText);
+      for (const dom of domains) {
+        let matchedBrand = null;
+        let isOfficial = false;
+
+        for (const [brand, officialList] of Object.entries(OFFICIAL_DOMAINS)) {
+          if (lower.includes(brand) || dom.includes(brand)) {
+            matchedBrand = brand;
+            if (officialList.some((off) => dom === off || dom.endsWith("." + off))) {
+              isOfficial = true;
+            }
+          }
+        }
+
+        if (dom.endsWith(".example") || dom.endsWith(".tk") || dom.endsWith(".ml") || dom.endsWith(".top") || dom.includes("-")) {
+          score += 20;
+        }
+
+        if (matchedBrand && !isOfficial) {
+          score += 30;
+          domainChecks.push(`${dom} — Unverified/lookalike domain mentioning "${matchedBrand.toUpperCase()}" (Official: ${OFFICIAL_DOMAINS[matchedBrand].join(", ")})`);
+        } else if (isOfficial) {
+          score = Math.max(0, score - 15);
+          domainChecks.push(`${dom} — Matches known official domain`);
+        } else {
+          domainChecks.push(`${dom} — Domain not in local official list; verify carefully before opening`);
+        }
+      }
+
+      if (domains.length === 0 && /\b(http|https|www\.|click here|link)\b/i.test(messageText)) {
+        score += 15;
+        flags.push("Link reference found without a clear full domain.");
+      }
+
+      score = Math.min(100, Math.max(0, score));
+
+      let verdict = "Low Risk";
+      if (score >= 65) {
+        verdict = "High Risk";
+      } else if (score >= 30) {
+        verdict = "Medium Risk";
+      }
+
+      if (score >= 65) {
+        recommendations.push("Do NOT click any links, download attachments, or reply with personal/OTP details.");
+        recommendations.push("Check your bank, courier, or service provider using their official app or website directly.");
+      } else if (score >= 30) {
+        recommendations.push("Verify the sender and domain independently before taking any action or paying fees.");
+      } else {
+        recommendations.push("No strong scam indicators found, but always double-check URLs and sender authenticity.");
+      }
+
+      const lines = messageText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, idx) => `Line ${idx + 1}: ${line}`);
+
+      return {
+        verdict,
+        risk_score: score,
+        summary:
+          score >= 65
+            ? "Strong scam/phishing signals were detected in this message."
+            : score >= 30
+            ? "Some suspicious elements were found; verify independently before trusting."
+            : "Few or no scam indicators were detected in this message.",
+        patterns: flags.length ? flags : ["No high-risk scam patterns triggered."],
+        domains: domainChecks.length ? domainChecks : ["No domains detected in message."],
+        lines,
+        recommendations
+      };
     }
 
     function setBadgeStyle(verdictLabel, score) {
@@ -366,9 +508,9 @@
       const text = String(verdictLabel || "").toLowerCase();
       const numScore = Number(score);
 
-      if (text.includes("high") || text.includes("scam") || text.includes("phish") || text.includes("danger") || (!Number.isNaN(numScore) && numScore >= 70)) {
+      if (text.includes("high") || (!Number.isNaN(numScore) && numScore >= 65)) {
         verdictBadge.classList.add("high");
-      } else if (text.includes("safe") || text.includes("low") || text.includes("legit") || (!Number.isNaN(numScore) && numScore < 35)) {
+      } else if (text.includes("low") || (!Number.isNaN(numScore) && numScore < 30)) {
         verdictBadge.classList.add("low");
       } else {
         verdictBadge.classList.add("medium");
@@ -403,64 +545,26 @@
       copyBtn.disabled = false;
       detailsContainer.innerHTML = "";
 
-      const verdict = pickField(data, ["verdict", "risk_level", "status", "label"], "Analyzed");
-      const score = pickField(data, ["risk_score", "score", "confidence"], null);
-      const summary = pickField(data, ["summary", "explanation", "message", "details"], "");
-
-      verdictBadge.textContent = String(verdict);
-      setBadgeStyle(verdict, score);
+      verdictBadge.textContent = String(data.verdict || "Analyzed");
+      setBadgeStyle(data.verdict, data.risk_score);
 
       scoreDisplay.textContent =
-        score !== null && score !== ""
-          ? `Risk Score: ${score}${typeof score === "number" && score <= 100 ? "/100" : ""}`
+        data.risk_score !== undefined && data.risk_score !== null
+          ? `Risk Score: ${data.risk_score}/100`
           : "";
 
-      summaryText.textContent = summary ? String(summary) : "";
+      summaryText.textContent = data.summary || "";
 
-      const listMappings = [
-        ["Detected Patterns / Flags", ["patterns", "flags", "reasons", "indicators", "findings"]],
-        ["Links & Domain Verification", ["domains", "links", "urls", "domain_checks", "verified_domains"]],
-        ["Line-by-Line Breakdown", ["lines", "breakdown", "line_analysis"]],
-        ["Recommended Next Steps", ["recommendations", "next_steps", "advice", "actions"]]
-      ];
-
-      const handledKeys = new Set([
-        "verdict", "risk_level", "status", "label",
-        "risk_score", "score", "confidence",
-        "summary", "explanation", "message", "details"
-      ]);
-
-      for (const [title, keys] of listMappings) {
-        for (const k of keys) {
-          if (Object.prototype.hasOwnProperty.call(data, k)) {
-            handledKeys.add(k);
-          }
-        }
-        const val = pickField(data, keys, null);
-        if (val !== null) {
-          renderListSection(title, val);
-        }
-      }
-
-      // Render any remaining keys returned by scam_checker.py
-      Object.entries(data).forEach(([key, value]) => {
-        if (handledKeys.has(key) || value === null || value === undefined) return;
-        const formattedTitle = key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-        if (Array.isArray(value) || typeof value === "object") {
-          renderListSection(formattedTitle, Array.isArray(value) ? value : [value]);
-        } else {
-          const p = document.createElement("p");
-          p.innerHTML = `<strong>${formattedTitle}:</strong> `;
-          p.appendChild(document.createTextNode(String(value)));
-          detailsContainer.appendChild(p);
-        }
-      });
+      renderListSection("Detected Patterns / Flags", data.patterns);
+      renderListSection("Links & Domain Verification", data.domains);
+      renderListSection("Line-by-Line Breakdown", data.lines);
+      renderListSection("Recommended Next Steps", data.recommendations);
 
       rawJson.textContent = JSON.stringify(data, null, 2);
       resultCard.style.display = "block";
     }
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       hideError();
 
@@ -474,20 +578,10 @@
       analyzeBtn.textContent = "Analyzing...";
 
       try {
-        const res = await fetch("/api/analyze", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text })
-        });
-
-        const payload = await res.json();
-        if (!res.ok) {
-          throw new Error(payload.error || `Request failed with status ${res.status}`);
-        }
-
+        const payload = analyzeInBrowser(text);
         renderResult(payload);
       } catch (err) {
-        showError(err.message || "Unable to reach the Flask backend. Make sure app.py is running.");
+        showError(err.message || "Unable to analyze message.");
       } finally {
         analyzeBtn.disabled = false;
         analyzeBtn.textContent = "Analyze Message";
