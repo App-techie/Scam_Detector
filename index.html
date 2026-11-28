@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam &amp; Link Domain Verifier</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #161b22;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --danger-bg: #ffebe9;
+      --danger-border: #cf222e;
+      --danger-text: #a40e26;
+      --warn-bg: #fff8c5;
+      --warn-border: #9a6700;
+      --warn-text: #7d4e00;
+      --safe-bg: #dafbe1;
+      --safe-border: #1a7f37;
+      --safe-text: #116329;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      resize: vertical;
+      color: var(--text);
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(9, 105, 218, 0.25);
+      border-color: var(--accent);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .presets span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #f6f8fa;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #eaeef2;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #f6f8fa;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .result-card {
+      display: none;
+    }
+
+    .verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .badge.high {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .badge.medium {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .badge.low {
+      background: var(--safe-bg);
+      border-color: var(--safe-border);
+      color: var(--safe-text);
+    }
+
+    .score-text {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 14px;
+    }
+
+    .section h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    pre {
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Scam &amp; Link Domain Verifier</h1>
+      <p>Paste a suspicious SMS, WhatsApp message, or link below to inspect it safely via <code>scam_checker.py</code>.</p>
+    </header>
+
+    <div class="card">
+      <form id="analyze-form">
+        <label for="message-input">Message or Link to Check</label>
+        <textarea
+          id="message-input"
+          placeholder="Example: Urgent: Your bank KYC will be blocked today. Update here: http://sbi-kyc-update-example.com"
+        ></textarea>
+
+        <div class="presets">
+          <span>Try sample:</span>
+          <button type="button" class="chip" data-sample="URGENT: Your bank account KYC is suspended today. Click http://hdfc-kyc-verify-now.example to avoid block.">KYC Scam</button>
+          <button type="button" class="chip" data-sample="Your BlueDart delivery OTP is 482910. Share with executive only at doorstep.">Delivery OTP</button>
+          <button type="button" class="chip" data-sample="Your parcel is on hold due to unpaid customs fee. Pay at http://indiapost-track-fee.example">Fake Parcel Link</button>
+          <button type="button" class="chip" data-sample="Your ticket confirmation is available on https://www.irctc.co.in.">Safe Official</button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="analyze-btn">Analyze Message</button>
+          <button type="button" class="secondary" id="clear-btn">Clear</button>
+          <button type="button" class="secondary" id="copy-btn" disabled>Copy Result</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="error-alert" class="alert" role="alert"></div>
+
+    <div id="result-card" class="card result-card">
+      <div class="verdict-row">
+        <div>
+          <span id="verdict-badge" class="badge medium">Analysis Result</span>
+        </div>
+        <div id="score-display" class="score-text"></div>
+      </div>
+
+      <p id="summary-text"></p>
+
+      <div id="details-container"></div>
+
+      <div class="section">
+        <details>
+          <summary style="cursor: pointer; font-weight: 600;">Raw JSON Response from Backend</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("analyze-form");
+    const input = document.getElementById("message-input");
+    const analyzeBtn = document.getElementById("analyze-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const copyBtn = document.getElementById("copy-btn");
+    const errorAlert = document.getElementById("error-alert");
+    const resultCard = document.getElementById("result-card");
+    const verdictBadge = document.getElementById("verdict-badge");
+    const scoreDisplay = document.getElementById("score-display");
+    const summaryText = document.getElementById("summary-text");
+    const detailsContainer = document.getElementById("details-container");
+    const rawJson = document.getElementById("raw-json");
+
+    let lastResult = null;
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.dataset.sample || "";
+        hideError();
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      lastResult = null;
+      copyBtn.disabled = true;
+      resultCard.style.display = "none";
+      hideError();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastResult) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(lastResult, null, 2));
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 1500);
+      } catch {
+        showError("Could not copy result to clipboard.");
+      }
+    });
+
+    function showError(msg) {
+      errorAlert.textContent = msg;
+      errorAlert.style.display = "block";
+    }
+
+    function hideError() {
+      errorAlert.textContent = "";
+      errorAlert.style.display = "none";
+    }
+
+    function pickField(obj, keys, fallback = undefined) {
+      for (const k of keys) {
+        if (obj && Object.prototype.hasOwnProperty.call(obj, k) && obj[k] !== null && obj[k] !== undefined) {
+          return obj[k];
+        }
+      }
+      return fallback;
+    }
+
+    function setBadgeStyle(verdictLabel, score) {
+      verdictBadge.classList.remove("high", "medium", "low");
+      const text = String(verdictLabel || "").toLowerCase();
+      const numScore = Number(score);
+
+      if (text.includes("high") || text.includes("scam") || text.includes("phish") || text.includes("danger") || (!Number.isNaN(numScore) && numScore >= 70)) {
+        verdictBadge.classList.add("high");
+      } else if (text.includes("safe") || text.includes("low") || text.includes("legit") || (!Number.isNaN(numScore) && numScore < 35)) {
+        verdictBadge.classList.add("low");
+      } else {
+        verdictBadge.classList.add("medium");
+      }
+    }
+
+    function renderListSection(title, items) {
+      if (!items) return;
+      const arr = Array.isArray(items) ? items : [items];
+      if (arr.length === 0) return;
+
+      const section = document.createElement("div");
+      section.className = "section";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+      section.appendChild(h3);
+
+      const ul = document.createElement("ul");
+      arr.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = typeof item === "object" ? JSON.stringify(item) : String(item);
+        ul.appendChild(li);
+      });
+
+      section.appendChild(ul);
+      detailsContainer.appendChild(section);
+    }
+
+    function renderResult(data) {
+      lastResult = data;
+      copyBtn.disabled = false;
+      detailsContainer.innerHTML = "";
+
+      const verdict = pickField(data, ["verdict", "risk_level", "status", "label"], "Analyzed");
+      const score = pickField(data, ["risk_score", "score", "confidence"], null);
+      const summary = pickField(data, ["summary", "explanation", "message", "details"], "");
+
+      verdictBadge.textContent = String(verdict);
+      setBadgeStyle(verdict, score);
+
+      scoreDisplay.textContent =
+        score !== null && score !== ""
+          ? `Risk Score: ${score}${typeof score === "number" && score <= 100 ? "/100" : ""}`
+          : "";
+
+      summaryText.textContent = summary ? String(summary) : "";
+
+      const listMappings = [
+        ["Detected Patterns / Flags", ["patterns", "flags", "reasons", "indicators", "findings"]],
+        ["Links & Domain Verification", ["domains", "links", "urls", "domain_checks", "verified_domains"]],
+        ["Line-by-Line Breakdown", ["lines", "breakdown", "line_analysis"]],
+        ["Recommended Next Steps", ["recommendations", "next_steps", "advice", "actions"]]
+      ];
+
+      const handledKeys = new Set([
+        "verdict", "risk_level", "status", "label",
+        "risk_score", "score", "confidence",
+        "summary", "explanation", "message", "details"
+      ]);
+
+      for (const [title, keys] of listMappings) {
+        for (const k of keys) {
+          if (Object.prototype.hasOwnProperty.call(data, k)) {
+            handledKeys.add(k);
+          }
+        }
+        const val = pickField(data, keys, null);
+        if (val !== null) {
+          renderListSection(title, val);
+        }
+      }
+
+      // Render any remaining keys returned by scam_checker.py
+      Object.entries(data).forEach(([key, value]) => {
+        if (handledKeys.has(key) || value === null || value === undefined) return;
+        const formattedTitle = key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+        if (Array.isArray(value) || typeof value === "object") {
+          renderListSection(formattedTitle, Array.isArray(value) ? value : [value]);
+        } else {
+          const p = document.createElement("p");
+          p.innerHTML = `<strong>${formattedTitle}:</strong> `;
+          p.appendChild(document.createTextNode(String(value)));
+          detailsContainer.appendChild(p);
+        }
+      });
+
+      rawJson.textContent = JSON.stringify(data, null, 2);
+      resultCard.style.display = "block";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const text = input.value.trim();
+      if (!text) {
+        showError("Please enter or paste a message or link before analyzing.");
+        return;
+      }
+
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = "Analyzing...";
+
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.error || `Request failed with status ${res.status}`);
+        }
+
+        renderResult(payload);
+      } catch (err) {
+        showError(err.message || "Unable to reach the Flask backend. Make sure app.py is running.");
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "Analyze Message";
+      }
+    });
+  </script>
+</body>
+</html>
