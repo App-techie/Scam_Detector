@@ -1,629 +1,643 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SENTINEL // Official Scam &amp; Link Intelligence Engine</title>
+  <title>ALETRO — Think Before You Trust.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg-void: #050a14;
-      --bg-panel: #0b1426;
-      --bg-input: #070e1c;
-      --bg-elevated: #101e38;
-      --border-blue: #1d355e;
-      --border-glow: #2563eb;
-      --blue-primary: #2563eb;
-      --blue-bright: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.12);
-      --green-code: #00e676;
-      --green-dim: #059669;
-      --green-soft: rgba(0, 230, 118, 0.12);
-      --amber-warn: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.12);
-      --red-danger: #ff3b5c;
-      --red-soft: rgba(255, 59, 92, 0.14);
-      --text-main: #e2e8f0;
-      --text-muted: #7e95b8;
-      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --bg-forest: #10251F;
+      --bg-forest-deep: #0B1A16;
+      --bg-forest-elevated: #17332B;
+      --border-forest: #244C40;
+      --border-subtle: rgba(166, 233, 189, 0.16);
+      --electric-green: #35D07F;
+      --electric-green-hover: #28B86D;
+      --electric-soft: rgba(53, 208, 127, 0.14);
+      --mint-green: #A6E9BD;
+      --soft-white: #F3F8F4;
+      --surface-light: #F3F8F4;
+      --surface-card: #FFFFFF;
+      --text-on-light: #10251F;
+      --text-on-light-muted: #425C53;
+      --text-on-dark: #F3F8F4;
+      --amber-warn: #F4B942;
+      --amber-bg: #FFF9EB;
+      --amber-text: #8A5A00;
+      --amber-border: rgba(244, 185, 66, 0.55);
+      --red-danger: #E65C5C;
+      --red-bg: #FFF2F2;
+      --red-text: #9B2424;
+      --red-border: rgba(230, 92, 92, 0.55);
+      --green-safe-bg: #EAFBF2;
+      --green-safe-text: #115E34;
+      --green-safe-border: rgba(53, 208, 127, 0.55);
+      --neutral-bg: #EEF2F0;
+      --neutral-text: #3B4842;
+      --neutral-border: #C4CEC9;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "Cascadia Code", "Fira Code", "Consolas", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --transition: 180ms ease;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(0, 230, 118, 0.08), transparent 40%),
-        linear-gradient(rgba(29, 53, 94, 0.18) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(29, 53, 94, 0.18) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.55;
-      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-on-light);
+      background-color: var(--surface-light);
+      overflow-x: hidden;
     }
 
-    /* Top Intelligence Header */
-    .topbar {
-      background: rgba(7, 14, 28, 0.92);
-      border-bottom: 1px solid var(--border-blue);
-      backdrop-filter: blur(8px);
+    h1, h2, h3, h4, .brand-name, .verdict-badge, .score-pill {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .site-header {
+      background-color: var(--bg-forest);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid var(--border-forest);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
-    .topbar-inner {
-      max-width: 1040px;
+    .header-inner {
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-lockup {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
+      color: inherit;
     }
 
-    .brand-shield {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue-primary), #0284c7);
-      border: 1px solid var(--blue-bright);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      color: var(--green-code);
-      box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
-    }
+    .aletro-logo { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand-title-group { display: flex; flex-direction: column; }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--soft-white);
       letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #f8fafc;
     }
 
-    .brand h1 span {
-      color: var(--green-code);
-      font-family: var(--font-mono);
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: var(--mint-green);
+      margin-top: 2px;
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
+    .site-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-link {
+      color: var(--soft-white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .status-pill {
+    .nav-link:hover, .nav-link:focus-visible {
+      background-color: var(--bg-forest-elevated);
+      border-color: var(--border-forest);
+      color: var(--electric-green);
+      outline: none;
+    }
+
+    .hero-band {
+      background-color: var(--bg-forest);
+      color: var(--text-on-dark);
+      padding: 34px 20px 44px;
+      border-bottom: 1px solid var(--border-forest);
+    }
+
+    .page-container { max-width: 1120px; margin: 0 auto; }
+    .hero-intro { max-width: 700px; margin-bottom: 24px; }
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      color: var(--green-code);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green-code);
-      box-shadow: 0 0 8px var(--green-code);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px 20px 48px;
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-blue);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(29, 53, 94, 0.7);
-    }
-
-    .panel-title {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--blue-bright);
+      letter-spacing: 0.06em;
+      color: var(--electric-green);
+      background-color: var(--electric-soft);
+      border: 1px solid rgba(53, 208, 127, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
-    /* Preset Sample Chips */
-    .samples {
+    .hero-intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      color: var(--soft-white);
+    }
+
+    .hero-intro p { margin: 0; font-size: 1rem; color: var(--mint-green); }
+
+    .scanner-card {
+      background-color: var(--bg-forest-deep);
+      border: 1px solid var(--border-forest);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .scanner-top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .samples-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    .scanner-card-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--soft-white);
     }
 
-    .chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-blue);
-      color: var(--blue-bright);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+    .samples-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .samples-caption { font-size: 0.8rem; color: var(--mint-green); font-weight: 500; }
 
-    .chip:hover {
-      border-color: var(--green-code);
-      color: var(--green-code);
-      background: rgba(0, 230, 118, 0.08);
-    }
-
-    /* Form Controls */
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    label {
-      display: block;
-      font-family: var(--font-mono);
+    .sample-chip {
+      background-color: var(--bg-forest-elevated);
+      color: var(--soft-white);
+      border: 1px solid var(--border-forest);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: var(--font-body);
       font-size: 0.8rem;
-      color: var(--text-muted);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .sample-chip:hover, .sample-chip:focus-visible {
+      background-color: var(--electric-soft);
+      border-color: var(--electric-green);
+      color: var(--electric-green);
+      outline: none;
+    }
+
+    .form-stack { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--soft-white);
       margin-bottom: 6px;
     }
 
-    label span {
-      color: var(--green-code);
-    }
+    .field-hint { font-weight: 400; color: var(--mint-green); font-size: 0.8rem; }
 
-    input[type="text"],
-    textarea {
+    input[type="text"], textarea {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-blue);
-      border-radius: 8px;
-      color: #f8fafc;
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      padding: 11px 14px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--green-code);
-      box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.14);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue-primary), #1d4ed8);
-      border: 1px solid var(--blue-bright);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      letter-spacing: 0.03em;
-      box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      border-color: var(--green-code);
-      box-shadow: 0 0 22px rgba(0, 230, 118, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-blue);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--blue-bright);
-      color: var(--blue-bright);
-    }
-
-    .btn-secondary:disabled {
-      opacity: 0.6;
-      color: #94a3b8;
-      border-color: #26467a;
-      cursor: not-allowed;
-    }
-
-    .error-banner {
-      display: none;
-      background: var(--red-soft);
-      border: 1px solid var(--red-danger);
-      color: #fecdd3;
+      background-color: var(--bg-forest);
+      color: var(--soft-white);
+      border: 1px solid var(--border-forest);
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
-      border-radius: 8px;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
-    /* Results Section */
-    .results-section {
+    input[type="text"]::placeholder, textarea::placeholder { color: rgba(166, 233, 189, 0.5); }
+    textarea { min-height: 126px; resize: vertical; }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--electric-green);
+      box-shadow: 0 0 0 3px rgba(53, 208, 127, 0.22);
+    }
+
+    .scanner-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+    .btn-scan {
+      background-color: var(--electric-green);
+      color: var(--bg-forest);
+      border: 1px solid var(--electric-green);
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    .btn-scan:hover, .btn-scan:focus-visible {
+      background-color: var(--electric-green-hover);
+      border-color: var(--electric-green-hover);
+      outline: none;
+    }
+
+    .btn-reset {
+      background-color: transparent;
+      color: var(--soft-white);
+      border: 1px solid var(--border-forest);
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .btn-reset:hover, .btn-reset:focus-visible {
+      background-color: var(--bg-forest-elevated);
+      border-color: var(--mint-green);
+      color: var(--mint-green);
+      outline: none;
+    }
+
+    .main-content { padding: 28px 20px 56px; }
+
+    .error-alert {
       display: none;
+      background-color: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 20px;
     }
 
-    .verdict-header {
+    .results-panel {
+      display: none;
+      background-color: var(--surface-card);
+      border: 1px solid #D3E0D8;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(16, 37, 31, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .verdict-banner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-border);
+      background-color: var(--neutral-bg);
       margin-bottom: 14px;
     }
 
-    .verdict-badge {
-      font-family: var(--font-mono);
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 7px 14px;
-      border-radius: 8px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .verdict-banner.low { background-color: var(--green-safe-bg); border-color: var(--green-safe-border); }
+    .verdict-banner.medium { background-color: var(--amber-bg); border-color: var(--amber-border); }
+    .verdict-banner.high { background-color: var(--red-bg); border-color: var(--red-border); }
+    .verdict-banner.unknown { background-color: var(--neutral-bg); border-color: var(--neutral-border); }
 
-    .verdict-badge.high {
-      background: var(--red-soft);
-      border: 1px solid var(--red-danger);
-      color: var(--red-danger);
-    }
+    .verdict-badge { display: inline-block; font-size: 1rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-sm); }
+    .verdict-banner.low .verdict-badge { background-color: rgba(53, 208, 127, 0.22); color: var(--green-safe-text); }
+    .verdict-banner.medium .verdict-badge { background-color: rgba(244, 185, 66, 0.26); color: var(--amber-text); }
+    .verdict-banner.high .verdict-badge { background-color: rgba(230, 92, 92, 0.2); color: var(--red-text); }
+    .verdict-banner.unknown .verdict-badge { background-color: #DCE3DF; color: var(--neutral-text); }
 
-    .verdict-badge.medium {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-warn);
-      color: var(--amber-warn);
-    }
-
-    .verdict-badge.low {
-      background: var(--green-soft);
-      border: 1px solid var(--green-code);
-      color: var(--green-code);
-    }
-
-    .score-readout {
-      font-family: var(--font-mono);
+    .score-pill {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--blue-bright);
+      color: var(--text-on-light);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(16, 37, 31, 0.12);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
     }
 
-    .meter-track {
+    .risk-meter-track {
       width: 100%;
       height: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-blue);
+      background-color: #E3ECE7;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
-    .meter-fill {
+    .risk-meter-fill {
       height: 100%;
       width: 0%;
-      transition: width 0.35s ease, background-color 0.35s ease;
+      background-color: var(--electric-green);
+      transition: width 0.3s ease, background-color 0.3s ease;
     }
 
-    /* Domain Comparison Cards */
-    .domain-grid {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    .disclaimer-note { margin: 0 0 22px; font-size: 0.82rem; color: var(--text-on-light-muted); }
 
-    .domain-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border-blue);
+    .result-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid #E3ECE7; }
+    .result-section h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--text-on-light); }
+
+    .domain-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    .domain-item {
+      border: 1px solid #D3E0D8;
       border-left-width: 4px;
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background-color: #FAFDFB;
     }
 
-    .domain-card.verified {
-      border-left-color: var(--green-code);
-    }
+    .domain-item.verified { border-left-color: var(--electric-green); }
+    .domain-item.danger { border-left-color: var(--red-danger); }
+    .domain-item.warn { border-left-color: var(--amber-warn); }
 
-    .domain-card.danger {
-      border-left-color: var(--red-danger);
-    }
+    .domain-status-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; display: inline-block; }
+    .domain-status-label.ok { color: var(--green-safe-text); }
+    .domain-status-label.bad { color: var(--red-text); }
+    .domain-status-label.caution { color: var(--amber-text); }
 
-    .domain-card.warn {
-      border-left-color: var(--amber-warn);
-    }
+    .domain-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; }
 
-    .domain-compare-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin: 8px 0;
+    .domain-cell {
+      background-color: var(--surface-card);
+      border: 1px solid #DCE7E1;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-
-    .domain-box {
-      background: var(--bg-panel);
-      border: 1px solid rgba(29, 53, 94, 0.8);
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
-
-    .domain-box-label {
-      display: block;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .domain-detail {
-      font-size: 0.85rem;
-      color: var(--text-main);
-      margin-top: 6px;
-    }
-
-    /* Line-by-Line Forensic Table */
-    .line-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .line-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border-blue);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .line-item.flagged {
-      border-color: rgba(255, 59, 92, 0.55);
-      background: rgba(255, 59, 92, 0.04);
-    }
-
-    .line-top {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      margin-bottom: 6px;
-    }
-
-    .tag-flag {
-      color: var(--red-danger);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .tag-ok {
-      color: var(--green-code);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .line-raw {
-      color: #f8fafc;
+      font-size: 0.82rem;
       word-break: break-word;
     }
 
-    .line-notes {
-      margin: 4px 0 0;
-      padding-left: 18px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+    .domain-cell-title {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-on-light-muted);
+      margin-bottom: 3px;
     }
 
-    .line-item.flagged .line-notes {
-      color: #fda4af;
+    .domain-summary { margin: 0; font-size: 0.88rem; color: var(--text-on-light); }
+    .forensic-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .forensic-row {
+      border: 1px solid #DCE7E1;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background-color: #FAFDFB;
     }
 
-    /* Safe Next Steps */
-    .steps-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 0.9rem;
-    }
+    .forensic-row.flagged { border-color: var(--red-border); background-color: var(--red-bg); }
 
-    .steps-list li {
-      margin-bottom: 8px;
-    }
-
-    /* Directory Reference Drawer */
-    details {
-      margin-top: 14px;
-      border-top: 1px solid rgba(29, 53, 94, 0.7);
-      padding-top: 12px;
-    }
-
-    summary {
-      cursor: pointer;
+    .forensic-line-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--blue-bright);
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+      word-break: break-word;
     }
 
-    pre {
-      background: var(--bg-input);
-      border: 1px solid var(--border-blue);
-      border-radius: 8px;
-      padding: 12px;
-      overflow-x: auto;
+    .line-tag-flag { color: var(--red-text); font-weight: 700; flex-shrink: 0; }
+    .line-tag-ok { color: var(--green-safe-text); font-weight: 700; flex-shrink: 0; }
+
+    .forensic-notes { margin: 4px 0 0; padding-left: 18px; font-size: 0.86rem; color: var(--text-on-light-muted); }
+    .forensic-row.flagged .forensic-notes { color: var(--red-text); }
+
+    .countermeasures-list { margin: 0; padding-left: 20px; }
+    .countermeasures-list li { margin-bottom: 8px; font-size: 0.92rem; color: var(--text-on-light); }
+
+    details.telemetry-drawer {
+      margin-top: 20px;
+      border: 1px solid #DCE7E1;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-forest);
+      color: var(--soft-white);
+      padding: 12px 14px;
+    }
+
+    details.telemetry-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mint-green);
+    }
+
+    pre.telemetry-json {
+      margin: 12px 0 0;
+      padding: 14px;
+      background-color: var(--bg-forest-deep);
+      border: 1px solid var(--border-forest);
+      border-radius: var(--radius-sm);
+      color: var(--mint-green);
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: var(--green-code);
-      margin-top: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+
+    .info-card {
+      background-color: var(--surface-card);
+      border: 1px solid #D3E0D8;
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .info-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--text-on-light); }
+    .info-card p { margin: 0; font-size: 0.88rem; color: var(--text-on-light-muted); }
+
+    .site-footer {
+      background-color: var(--bg-forest);
+      color: var(--mint-green);
+      border-top: 1px solid var(--border-forest);
+      padding: 20px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-brand { font-family: var(--font-display); font-weight: 700; color: var(--soft-white); }
+
+    @media (max-width: 640px) {
+      .scanner-card, .results-panel { padding: 16px; }
+      .btn-scan, .btn-reset { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-shield">&gt;_</div>
-        <div>
-          <h1>SENTINEL <span>// SCAM INTEL</span></h1>
-          <p>Offline Forensic Text &amp; Official Domain Verification Engine</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#scanner" aria-label="ALETRO Home">
+        <svg class="aletro-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALETRO shield and scan lens logo">
+          <path d="M22 3L37 9.2V21.4C37 30.8 30.6 38.6 22 41C13.4 38.6 7 30.8 7 21.4V9.2L22 3Z" fill="#17332B" stroke="#35D07F" stroke-width="2.2" />
+          <circle cx="20.5" cy="20.5" r="6.2" stroke="#35D07F" stroke-width="2.2" />
+          <line x1="25.2" y1="25.2" x2="30.5" y2="30.5" stroke="#A6E9BD" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <div class="brand-title-group">
+          <span class="brand-name">ALETRO</span>
+          <span class="brand-tagline">Think Before You Trust.</span>
         </div>
-      </div>
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>ZERO-CLICK SANDBOX ACTIVE</span>
-      </div>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="#scanner">Scanner</a>
+        <a class="nav-link" href="#results-section">Intelligence</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel">
-      <div class="panel-header">
-        <span class="panel-title">01 // Payload Inspection Input</span>
-        <div class="samples">
-          <span class="samples-label">LOAD SAMPLE:</span>
-          <button type="button" class="chip" data-sender="VM-SBIBNK" data-sample="URGENT: Your SBI account will be blocked tonight due to pending KYC.
+  <section id="scanner" class="hero-band">
+    <div class="page-container">
+      <div class="hero-intro">
+        <div class="hero-eyebrow">ALETRO Scam Intelligence</div>
+        <h1>Stay One Step Ahead of Scams.</h1>
+        <p>Analyse suspicious messages, links and sender information before you trust them.</p>
+      </div>
+
+      <div class="scanner-card">
+        <div class="scanner-top-bar">
+          <span class="scanner-card-label">Payload Inspection Input</span>
+          <div class="samples-bar" role="group" aria-label="Sample payloads">
+            <span class="samples-caption">Sample payloads:</span>
+            <button type="button" class="sample-chip" data-sender="VM-SBIBNK" data-sample="URGENT: Your SBI account will be blocked tonight due to pending KYC.
 Verify immediately at https://sbi-kyc-update.xyz/login or share OTP.">KYC Spoof</button>
-          <button type="button" class="chip" data-sender="+919876543210" data-sample="India Post: Your parcel is on hold due to customs clearance fee.
+            <button type="button" class="sample-chip" data-sender="+919876543210" data-sample="India Post: Your parcel is on hold due to customs clearance fee.
 Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digit Sender</button>
-          <button type="button" class="chip" data-sender="AD-BLUDRT" data-sample="Your Amazon/BlueDart order #402-881920 is out for delivery today. Share OTP 4829 with the delivery agent only upon receiving your package.">Legit Delivery OTP</button>
-          <button type="button" class="chip" data-sender="IRCTCi" data-sample="Your ticket PNR 4521890123 is confirmed. Download e-ticket at https://www.irctc.co.in">Official IRCTC</button>
-        </div>
-      </div>
-
-      <form id="intel-form">
-        <div class="field-grid">
-          <div>
-            <label for="sender-input">SENDER HEADER / PHONE NUMBER <span>(OPTIONAL)</span></label>
-            <input
-              type="text"
-              id="sender-input"
-              placeholder="e.g., VM-SBIBNK, AD-HDFCBK, or +919876543210"
-              autocomplete="off"
-            />
-          </div>
-
-          <div>
-            <label for="message-input">SUSPICIOUS SMS / WHATSAPP / URL PAYLOAD <span>*</span></label>
-            <textarea
-              id="message-input"
-              placeholder="Paste full message text or suspicious URL here. Links are inspected lexically and never visited..."
-            ></textarea>
+            <button type="button" class="sample-chip" data-sender="AD-BLUDRT" data-sample="Your Amazon/BlueDart order #402-881920 is out for delivery today. Share OTP 4829 with the delivery agent only upon receiving your package.">Legit Delivery OTP</button>
+            <button type="button" class="sample-chip" data-sender="IRCTCi" data-sample="Your ticket PNR 4521890123 is confirmed. Download e-ticket at https://www.irctc.co.in">Official IRCTC</button>
           </div>
         </div>
 
-        <div class="actions">
-          <button type="submit" class="btn-primary">EXECUTE THREAT SCAN</button>
-          <button type="button" class="btn-secondary" id="clear-btn">RESET TERMINAL</button>
+        <form id="intel-form" novalidate>
+          <div class="form-stack">
+            <div class="field-group">
+              <label for="sender-input">Sender Header / Phone Number <span class="field-hint">(optional)</span></label>
+              <input type="text" id="sender-input" placeholder="e.g., VM-SBIBNK, AD-HDFCBK, or +919876543210" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="message-input">Suspicious SMS / WhatsApp / URL Payload <span class="field-hint">(required)</span></label>
+              <textarea id="message-input" placeholder="Paste full message text or suspicious URL here. Links are checked offline without visiting them..."></textarea>
+            </div>
+          </div>
+          <div class="scanner-actions">
+            <button type="submit" class="btn-scan" id="scan-btn">Execute Threat Scan</button>
+            <button type="button" class="btn-reset" id="clear-btn">Reset Terminal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="page-container">
+      <div id="error-banner" class="error-alert" role="alert"></div>
+
+      <section id="results-section" class="results-panel" aria-live="polite">
+        <div id="verdict-banner" class="verdict-banner unknown">
+          <span id="verdict-badge" class="verdict-badge">AWAITING SCAN</span>
+          <span id="score-readout" class="score-pill">Threat Score: 0</span>
         </div>
-      </form>
-    </section>
 
-    <div id="error-banner" class="error-banner" role="alert"></div>
+        <div class="risk-meter-track" aria-hidden="true">
+          <div id="meter-fill" class="risk-meter-fill"></div>
+        </div>
 
-    <section id="results-section" class="panel results-section">
-      <div class="panel-header">
-        <span class="panel-title">02 // Threat Assessment &amp; Domain Intelligence</span>
-        <span id="score-readout" class="score-readout">THREAT SCORE: 0 / 10+</span>
-      </div>
+        <p class="disclaimer-note">
+          Rule-based offline inspection only. Zero detected warning signs never guarantees a message, sender, or website is safe.
+        </p>
 
-      <div class="verdict-header">
-        <span id="verdict-badge" class="verdict-badge low">LIKELY LEGITIMATE (LOW RISK)</span>
-      </div>
+        <div id="domain-section" class="result-section">
+          <h2>Link &amp; Official-Domain Comparison</h2>
+          <div id="domain-grid" class="domain-cards"></div>
+        </div>
 
-      <div class="meter-track">
-        <div id="meter-fill" class="meter-fill"></div>
-      </div>
+        <div class="result-section">
+          <h2>Line-by-Line Forensic Breakdown</h2>
+          <div id="line-list" class="forensic-list"></div>
+        </div>
 
-      <div id="domain-section">
-        <div class="panel-title" style="margin-bottom: 10px;">LINK &amp; OFFICIAL DOMAIN COMPARISON</div>
-        <div id="domain-grid" class="domain-grid"></div>
-      </div>
+        <div class="result-section">
+          <h2>Recommended Countermeasures</h2>
+          <ul id="steps-list" class="countermeasures-list"></ul>
+        </div>
 
-      <div class="panel-title" style="margin-bottom: 10px;">LINE-BY-LINE FORENSIC BREAKDOWN</div>
-      <div id="line-list" class="line-list"></div>
+        <details class="telemetry-drawer">
+          <summary>Structured Telemetry JSON</summary>
+          <pre id="raw-json" class="telemetry-json"></pre>
+        </details>
+      </section>
 
-      <div class="panel-title" style="margin-bottom: 10px;">RECOMMENDED COUNTERMEASURES</div>
-      <ul id="steps-list" class="steps-list"></ul>
-
-      <details>
-        <summary>VIEW STRUCTURED TELEMETRY JSON</summary>
-        <pre id="raw-json"></pre>
-      </details>
-    </section>
+      <section id="how-it-works" class="info-grid" aria-label="How ALETRO works">
+        <article class="info-card">
+          <h2>Offline Domain Matching</h2>
+          <p>Compares extracted URLs and hostnames against trusted domains for Indian banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>
+        </article>
+        <article class="info-card">
+          <h2>Sender &amp; Pattern Checks</h2>
+          <p>Flags 10-digit personal numbers claiming institutional authority, urgency pressure, high-risk actions, APK references, and common scam templates.</p>
+        </article>
+        <article class="info-card">
+          <h2>Actionable Guidance</h2>
+          <p>Breaks down findings line by line, generates structured telemetry JSON, and provides practical safety steps before you respond or pay.</p>
+        </article>
+      </section>
+    </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><span class="footer-brand">ALETRO</span> — Think Before You Trust.</div>
+      <div>Offline Scam &amp; Link Domain Intelligence</div>
+    </div>
+  </footer>
+
   <script>
-    // Exact mirror of OFFICIAL_DOMAINS from scam_checker.py
     const OFFICIAL_DOMAINS = {
       "sbi": ["sbi.co.in", "onlinesbi.sbi", "sbicard.com"],
       "hdfc": ["hdfcbank.com", "hdfc.com"],
@@ -660,9 +674,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "rb.gy", "cutt.ly"];
     const SUSPICIOUS_TLDS = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".loan", ".work", ".live", ".online"];
 
-    function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
+    function escapeRegExp(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
     function findUrls(text) {
       const regex = /(?:https?:\/\/\S+|www\.\S+|\b[a-zA-Z0-9-]+\.(?:com|in|co\.in|org\.in|gov\.in|nic\.in|sbi|org|net|xyz|top|tk|ml|ga|cf|gq|info|ly|gl|click|live|online|example)(?:\/\S*)?)/gi;
@@ -671,8 +683,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
     function normalizeUrl(rawUrl) {
       const cleaned = rawUrl.replace(/[.,;:!?)"']+$/, "");
-      if (/^https?:\/\//i.test(cleaned)) return cleaned;
-      return "http://" + cleaned;
+      return /^https?:\/\//i.test(cleaned) ? cleaned : "http://" + cleaned;
     }
 
     function matchesOfficialDomain(host, allowedDomains) {
@@ -681,48 +692,30 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
     function detectClaimedBrands(text) {
       const lower = text.toLowerCase();
-      const claimed = [];
-      for (const brand of Object.keys(OFFICIAL_DOMAINS)) {
-        const pattern = new RegExp(`\\b${escapeRegExp(brand)}\\b`, "i");
-        if (pattern.test(lower)) {
-          claimed.push(brand);
-        }
-      }
-      return claimed;
+      return Object.keys(OFFICIAL_DOMAINS).filter((brand) =>
+        new RegExp(`\\b${escapeRegExp(brand)}\\b`, "i").test(lower)
+      );
     }
 
     function verifyLink(rawUrl, messageBrands) {
       const normalized = normalizeUrl(rawUrl);
       let host = "";
-      try {
-        host = new URL(normalized).hostname.toLowerCase();
-      } catch {
-        host = "";
-      }
+      try { host = new URL(normalized).hostname.toLowerCase(); } catch { host = ""; }
 
       if (!host) {
         return {
-          raw_url: rawUrl,
-          host: rawUrl,
-          official_expected: "N/A (Malformed URL)",
-          status: "invalid",
-          points: 2,
-          detail: `Malformed URL '${rawUrl}' (+2)`
+          raw_url: rawUrl, host: rawUrl, official_expected: "N/A (Malformed URL)",
+          status: "invalid", points: 2, detail: `Malformed URL '${rawUrl}' (+2)`
         };
       }
 
       let matchedBrand = null;
       for (const [brand, domains] of Object.entries(OFFICIAL_DOMAINS)) {
-        if (matchesOfficialDomain(host, domains)) {
-          matchedBrand = brand;
-          break;
-        }
+        if (matchesOfficialDomain(host, domains)) { matchedBrand = brand; break; }
       }
 
       const compactHost = host.replace(/-/g, "");
-      const urlBrands = Object.keys(OFFICIAL_DOMAINS).filter((b) =>
-        compactHost.includes(b.replace(/\s+/g, ""))
-      );
+      const urlBrands = Object.keys(OFFICIAL_DOMAINS).filter((b) => compactHost.includes(b.replace(/\s+/g, "")));
       const relevantBrands = Array.from(new Set([...messageBrands, ...urlBrands]));
 
       if (SHORTENERS.some((s) => host === s || host.endsWith("." + s))) {
@@ -730,100 +723,73 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           ? Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))).join(", ")
           : "Direct unshortened official domain";
         return {
-          raw_url: rawUrl,
-          host,
-          official_expected: expected,
-          status: "fake_or_hidden",
-          points: 3,
-          detail: `Link '${host}' uses a URL shortener to hide the real destination website (+3)`
+          raw_url: rawUrl, host, official_expected: expected,
+          status: "fake_or_hidden", points: 3,
+          detail: `Link '${host}' uses a URL shortener to hide the real website (+3)`
         };
       }
 
       if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
         return {
-          raw_url: rawUrl,
-          host,
-          official_expected: "Registered HTTPS domain name",
-          status: "fake_or_hidden",
-          points: 4,
-          detail: `Link '${host}' uses a raw IP address instead of a legitimate domain name (+4)`
+          raw_url: rawUrl, host, official_expected: "Registered HTTPS domain name",
+          status: "fake_or_hidden", points: 4,
+          detail: `Link '${host}' uses a raw IP address instead of a real website name (+4)`
         };
       }
 
       if (relevantBrands.length > 0) {
-        const expectedDomains = Array.from(
-          new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))
-        );
-
+        const expectedDomains = Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b])));
         if (matchesOfficialDomain(host, expectedDomains)) {
           return {
-            raw_url: rawUrl,
-            host,
-            official_expected: expectedDomains.join(", "),
-            status: "verified_official",
-            points: 0,
-            detail: `Verified official domain '${host}' (matches trusted ${relevantBrands.join(", ").toUpperCase()} registry)`
-          };
-        } else {
-          const extraTldNote = SUSPICIOUS_TLDS.some((t) => host.endsWith(t))
-            ? " and uses a high-risk domain extension"
-            : "";
-          return {
-            raw_url: rawUrl,
-            host,
-            official_expected: expectedDomains.join(", "),
-            status: "impersonation",
-            points: 4,
-            detail: `FAKE / IMPERSONATION LINK '${host}'${extraTldNote} — claims ${relevantBrands.join(", ").toUpperCase()}, whose actual official domain is ${expectedDomains.join(", ")} (+4)`
+            raw_url: rawUrl, host, official_expected: expectedDomains.join(", "),
+            status: "verified_official", points: 0,
+            detail: `Verified official link '${host}' (matches trusted domain for ${relevantBrands.join(", ").toUpperCase()})`
           };
         }
+        const extraTldNote = SUSPICIOUS_TLDS.some((t) => host.endsWith(t)) ? " and uses a high-risk domain ending" : "";
+        return {
+          raw_url: rawUrl, host, official_expected: expectedDomains.join(", "),
+          status: "impersonation", points: 4,
+          detail: `FAKE / IMPERSONATION LINK '${host}'${extraTldNote} — message references ${relevantBrands.join(", ").toUpperCase()}, whose official website is ${expectedDomains.join(", ")} (+4)`
+        };
       }
 
       if (matchedBrand) {
         return {
-          raw_url: rawUrl,
-          host,
-          official_expected: OFFICIAL_DOMAINS[matchedBrand].join(", "),
-          status: "verified_official",
-          points: 0,
-          detail: `Verified official domain '${host}' (${matchedBrand.toUpperCase()})`
+          raw_url: rawUrl, host, official_expected: OFFICIAL_DOMAINS[matchedBrand].join(", "),
+          status: "verified_official", points: 0,
+          detail: `Verified official link '${host}' (${matchedBrand.toUpperCase()})`
         };
       }
 
       if (SUSPICIOUS_TLDS.some((t) => host.endsWith(t))) {
         return {
-          raw_url: rawUrl,
-          host,
-          official_expected: "Not in verified registry",
-          status: "unverified_risky",
-          points: 3,
-          detail: `Unverified link '${host}' uses a high-risk domain extension (+3)`
+          raw_url: rawUrl, host, official_expected: "Not in trusted official directory",
+          status: "unverified_risky", points: 3,
+          detail: `Unverified link '${host}' uses a suspicious domain extension (+3)`
         };
       }
 
       return {
-        raw_url: rawUrl,
-        host,
-        official_expected: "Not in trusted directory",
-        status: "unverified",
-        points: 1,
+        raw_url: rawUrl, host, official_expected: "Not in trusted official directory",
+        status: "unverified", points: 1,
         detail: `Unverified external link '${host}' — not in trusted official directory (+1)`
       };
     }
 
     function buildSafeSteps(verdict, categoryHits, linkReports) {
       const steps = [
-        "Never click links directly inside SMS or WhatsApp—type the verified official domain manually or use the official app.",
-        "Cross-check alerts via the official helpline printed on the back of your bank card, utility bill, or government portal."
+        "Never open links directly from SMS/WhatsApp—type the official website address yourself or open the official app.",
+        "Verify any alert using the customer care number printed on your bank card, bill, or official portal."
       ];
       if (linkReports.some((r) => r.status === "impersonation")) {
-        steps.unshift("STOP: The link in this message does NOT match the actual official domain of the organization it impersonates.");
+        steps.unshift("STOP: The link in this message does NOT match the official domain of the brand it claims to be.");
       }
       if (categoryHits.has("Requested Action")) {
         steps.push("Never share OTP, UPI PIN, or CVV, and never approve an incoming UPI collect request to receive money.");
       }
       if (verdict.startsWith("Definite Scam")) {
-        steps.push("Report fraudulent numbers and links on Chakshu (sancharsaathi.gov.in) or call India's Cybercrime Helpline 1930.");
+        steps.push("Report scam numbers/links on Chakshu (sancharsaathi.gov.in) or call India's cybercrime helpline 1930.");
       }
       return steps;
     }
@@ -854,10 +820,8 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           score += 3;
           categoryHits.add("Sender Consistency");
           lineBreakdown.push({
-            line_no: 0,
-            text: `Sender: ${senderClean}`,
-            flagged: true,
-            notes: [`Personal 10-digit mobile number '${senderClean}' is impersonating an official institution (+3)`]
+            line_no: 0, text: `Sender: ${senderClean}`, flagged: true,
+            notes: [`Personal 10-digit number '${senderClean}' claims to be an official institution (+3)`]
           });
         }
       }
@@ -871,7 +835,6 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         const lineFindings = [];
         const infoNotes = [];
 
-        // 1. Intent & Emotional Triggers
         const strongPressure = lowerLine.match(
           /\b(urgent|immediately|tonight|within \d+ hours?|24 hours|last warning|final notice|account (?:will be |is )?(?:blocked|suspended|deactivated|frozen)|legal action|warrant|arrest)\b/g
         ) || [];
@@ -880,14 +843,12 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           /\b(blocked|suspended|deactivated|frozen|expired|overdue|penalty|fine|disconnected|last chance|final)\b/.test(lowerLine);
 
         if (strongPressure.length > 0 || threatToday) {
-          const triggers = Array.from(
-            new Set([...strongPressure, ...(threatToday ? ["today (with deadline/threat)"] : [])])
-          );
+          const triggers = Array.from(new Set([...strongPressure, ...(threatToday ? ["today (with deadline/threat)"] : [])]));
           score += 2;
           categoryHits.add("Intent & Emotional Triggers");
           lineFindings.push(`Urgency/pressure trigger (${triggers.join(", ")}) (+2)`);
         } else if (/\btoday\b/.test(lowerLine)) {
-          infoNotes.push("Mentions 'today' in a routine scheduling context (+0)");
+          infoNotes.push("Mentions 'today' in routine/scheduling context (+0)");
         }
 
         const greedMatches = lowerLine.match(
@@ -896,7 +857,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         if (greedMatches) {
           score += 2;
           categoryHits.add("Intent & Emotional Triggers");
-          lineFindings.push(`Reward/job payout lure (${Array.from(new Set(greedMatches)).join(", ")}) (+2)`);
+          lineFindings.push(`Reward/job payout hook (${Array.from(new Set(greedMatches)).join(", ")}) (+2)`);
         }
 
         const authorityMatches = lowerLine.match(
@@ -908,7 +869,6 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           lineFindings.push(`Authority claim (${Array.from(new Set(authorityMatches)).join(", ")}) (+1)`);
         }
 
-        // 2. Requested Action
         const actionMatches = lowerLine.match(
           /\b(share (?:your )?otp|enter otp|send otp|upi pin|mpin|cvv|atm pin|approve (?:collect|request)|install (?:the )?app|\.apk|download app|click (?:the )?(?:link|here)|call (?:this number|now)|pay (?:now|fee|fine|penalty))\b/g
         );
@@ -918,7 +878,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
             actionMatches.every((m) => /^(share otp|share your otp|send otp|enter otp)/.test(m));
 
           if (otpOnlyInDelivery) {
-            infoNotes.push("Doorstep delivery OTP note — verify code matches your official order app (+0)");
+            infoNotes.push("Delivery OTP note upon receiving package — verify code matches your official order app (+0)");
           } else {
             score += 3;
             categoryHits.add("Requested Action");
@@ -932,9 +892,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           lineFindings.push("Direct Android .apk installer reference (+2)");
         }
 
-        // 3. Link & Domain Verification
-        const urls = findUrls(lineText);
-        for (const u of urls) {
+        for (const u of findUrls(lineText)) {
           const linkRes = verifyLink(u, messageBrands);
           linkReports.push(linkRes);
           score += linkRes.points;
@@ -946,64 +904,49 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           }
         }
 
-        // 4. Known Scam Templates
         if (/\b(kyc|re-?kyc|update kyc|pan card|aadhaar)\b/.test(lowerLine)) {
-          score += 2;
-          categoryHits.add("Known Scam Templates");
+          score += 2; categoryHits.add("Known Scam Templates");
           lineFindings.push("Fake KYC / identity update template (+2)");
         }
-
         if (/\b(electricity|power supply|bill unpaid|disconnected tonight|meter)\b/.test(lowerLine)) {
-          score += 2;
-          categoryHits.add("Known Scam Templates");
+          score += 2; categoryHits.add("Known Scam Templates");
           lineFindings.push("Electricity disconnection threat template (+2)");
         }
-
         if (/\b(customs|undelivered|package on hold|parcel on hold|airway bill|clearance fee)\b/.test(lowerLine)) {
-          score += 2;
-          categoryHits.add("Known Scam Templates");
+          score += 2; categoryHits.add("Known Scam Templates");
           lineFindings.push("Courier / customs parcel hold template (+2)");
         }
-
         if (/\b(challan|traffic fine|e-?challan|rto violation|vehicle penalty)\b/.test(lowerLine)) {
-          score += 2;
-          categoryHits.add("Known Scam Templates");
+          score += 2; categoryHits.add("Known Scam Templates");
           lineFindings.push("Fake traffic e-challan template (+2)");
         }
 
         lineBreakdown.push({
-          line_no: lineNo,
-          text: lineText,
-          flagged: lineFindings.length > 0,
-          notes: lineFindings.length > 0 ? [...lineFindings, ...infoNotes] : infoNotes.length > 0 ? infoNotes : ["No threat indicators detected on this line."]
+          line_no: lineNo, text: lineText, flagged: lineFindings.length > 0,
+          notes: lineFindings.length > 0 ? [...lineFindings, ...infoNotes] : infoNotes.length > 0 ? infoNotes : ["No red flags detected on this line."]
         });
       });
 
       let verdict = "Likely Legitimate (Low Risk)";
-      if (score >= 5) {
-        verdict = "Definite Scam (High Risk)";
-      } else if (score >= 2) {
-        verdict = "Suspicious (Medium Risk)";
-      }
+      if (score >= 5) verdict = "Definite Scam (High Risk)";
+      else if (score >= 2) verdict = "Suspicious (Medium Risk)";
 
       return {
-        verdict,
-        score,
-        link_reports: linkReports,
-        line_breakdown: lineBreakdown,
+        brand: "ALETRO", tagline: "Think Before You Trust.", verdict, score,
+        link_reports: linkReports, line_breakdown: lineBreakdown,
         safe_steps: buildSafeSteps(verdict, categoryHits, linkReports)
       };
     }
 
-    // UI Bindings
     const form = document.getElementById("intel-form");
     const senderInput = document.getElementById("sender-input");
     const messageInput = document.getElementById("message-input");
     const clearBtn = document.getElementById("clear-btn");
     const errorBanner = document.getElementById("error-banner");
     const resultsSection = document.getElementById("results-section");
-    const scoreReadout = document.getElementById("score-readout");
+    const verdictBanner = document.getElementById("verdict-banner");
     const verdictBadge = document.getElementById("verdict-badge");
+    const scoreReadout = document.getElementById("score-readout");
     const meterFill = document.getElementById("meter-fill");
     const domainSection = document.getElementById("domain-section");
     const domainGrid = document.getElementById("domain-grid");
@@ -1011,31 +954,25 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     const stepsList = document.getElementById("steps-list");
     const rawJson = document.getElementById("raw-json");
 
-    let lastReport = null;
-
     function renderReport(report) {
-      lastReport = report;
-
-      scoreReadout.textContent = `THREAT SCORE: ${report.score} / 10+`;
-      verdictBadge.className = "verdict-badge";
-      const pct = Math.min(100, Math.max(8, report.score * 10));
-      meterFill.style.width = `${pct}%`;
+      scoreReadout.textContent = `Threat Score: ${report.score}`;
+      verdictBanner.className = "verdict-banner";
+      meterFill.style.width = `${Math.min(100, Math.max(8, report.score * 12))}%`;
 
       if (report.score >= 5) {
-        verdictBadge.classList.add("high");
-        verdictBadge.textContent = `🚨 ${report.verdict}`;
+        verdictBanner.classList.add("high");
+        verdictBadge.textContent = `HIGH RISK — ${report.verdict}`;
         meterFill.style.backgroundColor = "var(--red-danger)";
       } else if (report.score >= 2) {
-        verdictBadge.classList.add("medium");
-        verdictBadge.textContent = `⚠️ ${report.verdict}`;
+        verdictBanner.classList.add("medium");
+        verdictBadge.textContent = `SUSPICIOUS — ${report.verdict}`;
         meterFill.style.backgroundColor = "var(--amber-warn)";
       } else {
-        verdictBadge.classList.add("low");
-        verdictBadge.textContent = `✅ ${report.verdict}`;
-        meterFill.style.backgroundColor = "var(--green-code)";
+        verdictBanner.classList.add("low");
+        verdictBadge.textContent = `LOW RISK — ${report.verdict}`;
+        meterFill.style.backgroundColor = "var(--electric-green)";
       }
 
-      // Domain Comparison Cards
       domainGrid.innerHTML = "";
       if (report.link_reports.length === 0) {
         domainSection.style.display = "none";
@@ -1045,61 +982,41 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           const card = document.createElement("div");
           const isVerified = lr.status === "verified_official";
           const isDanger = lr.status === "impersonation" || lr.status === "fake_or_hidden";
-          card.className = `domain-card ${isVerified ? "verified" : isDanger ? "danger" : "warn"}`;
-
-          const statusTag = isVerified
-            ? `<span class="tag-ok">[VERIFIED OFFICIAL]</span>`
-            : isDanger
-            ? `<span class="tag-flag">[FAKE / SPOOF DETECTED]</span>`
-            : `<span style="color: var(--amber-warn); font-family: var(--font-mono); font-weight: 700;">[UNVERIFIED DOMAIN]</span>`;
-
+          card.className = `domain-item ${isVerified ? "verified" : isDanger ? "danger" : "warn"}`;
+          const statusClass = isVerified ? "ok" : isDanger ? "bad" : "caution";
+          const statusText = isVerified ? "[OFFICIAL DOMAIN MATCH]" : isDanger ? "[DOMAIN MISMATCH / SPOOF RISK]" : "[UNVERIFIED LINK]";
           card.innerHTML = `
-            <div>${statusTag}</div>
-            <div class="domain-compare-row">
-              <div class="domain-box">
-                <span class="domain-box-label">Extracted Message Host</span>
-                <span style="color: ${isVerified ? "var(--green-code)" : "var(--red-danger)"};">${lr.host}</span>
-              </div>
-              <div class="domain-box">
-                <span class="domain-box-label">Actual Official Domain(s)</span>
-                <span style="color: var(--blue-bright);">${lr.official_expected}</span>
-              </div>
+            <span class="domain-status-label ${statusClass}">${statusText}</span>
+            <div class="domain-comparison">
+              <div class="domain-cell"><span class="domain-cell-title">Detected Host</span><span>${lr.host}</span></div>
+              <div class="domain-cell"><span class="domain-cell-title">Official Domain(s)</span><span>${lr.official_expected}</span></div>
             </div>
-            <div class="domain-detail">${lr.detail}</div>
+            <p class="domain-summary">${lr.detail}</p>
           `;
           domainGrid.appendChild(card);
         });
       }
 
-      // Line-by-Line Breakdown
       lineList.innerHTML = "";
       report.line_breakdown.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = `line-item ${item.flagged ? "flagged" : ""}`;
-
+        const row = document.createElement("div");
+        row.className = `forensic-row ${item.flagged ? "flagged" : ""}`;
         const tagHtml = item.flagged
-          ? `<span class="tag-flag">[FLAG] L${item.line_no}:</span>`
-          : `<span class="tag-ok">[OK] L${item.line_no}:</span>`;
-
-        const notesHtml = item.notes.map((n) => `<li>${n}</li>`).join("");
-
-        div.innerHTML = `
-          <div class="line-top">
-            ${tagHtml}
-            <span class="line-raw">${item.text}</span>
-          </div>
-          <ul class="line-notes">${notesHtml}</ul>
+          ? `<span class="line-tag-flag">[FLAG] Line ${item.line_no}:</span>`
+          : `<span class="line-tag-ok">[OK] Line ${item.line_no}:</span>`;
+        row.innerHTML = `
+          <div class="forensic-line-head">${tagHtml}<span>${item.text}</span></div>
+          <ul class="forensic-notes">${item.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
         `;
-        lineList.appendChild(div);
+        lineList.appendChild(row);
       });
 
-      // Safe Countermeasures
       stepsList.innerHTML = report.safe_steps.map((s) => `<li>${s}</li>`).join("");
       rawJson.textContent = JSON.stringify(report, null, 2);
       resultsSection.style.display = "block";
     }
 
-    document.querySelectorAll(".chip").forEach((chip) => {
+    document.querySelectorAll(".sample-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         senderInput.value = chip.dataset.sender || "";
         messageInput.value = chip.dataset.sample || "";
@@ -1112,8 +1029,11 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       e.preventDefault();
       const msg = messageInput.value.trim();
       if (!msg) {
-        errorBanner.textContent = "ERROR: Payload buffer is empty. Paste a message or link to inspect.";
+        errorBanner.textContent = "Please enter a suspicious SMS, WhatsApp message, or URL before running a scan.";
         errorBanner.style.display = "block";
+        resultsSection.style.display = "none";
+        verdictBanner.className = "verdict-banner unknown";
+        verdictBadge.textContent = "UNKNOWN — INPUT REQUIRED";
         return;
       }
       errorBanner.style.display = "none";
@@ -1123,9 +1043,13 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     clearBtn.addEventListener("click", () => {
       senderInput.value = "";
       messageInput.value = "";
-      lastReport = null;
       errorBanner.style.display = "none";
       resultsSection.style.display = "none";
+      verdictBanner.className = "verdict-banner unknown";
+      verdictBadge.textContent = "AWAITING SCAN";
+      scoreReadout.textContent = "Threat Score: 0";
+      meterFill.style.width = "0%";
+      meterFill.style.backgroundColor = "var(--electric-green)";
     });
   </script>
 </body>
