@@ -12,42 +12,38 @@
   />
   <style>
     :root {
-      --bg-forest: #10251F;
-      --bg-forest-deep: #0B1A16;
-      --bg-forest-elevated: #17332B;
-      --border-forest: #244C40;
-      --border-subtle: rgba(166, 233, 189, 0.16);
-      --electric-green: #35D07F;
-      --electric-green-hover: #28B86D;
-      --electric-soft: rgba(53, 208, 127, 0.14);
-      --mint-green: #A6E9BD;
-      --soft-white: #F3F8F4;
-      --surface-light: #F3F8F4;
-      --surface-card: #FFFFFF;
-      --text-on-light: #10251F;
-      --text-on-light-muted: #425C53;
-      --text-on-dark: #F3F8F4;
-      --amber-warn: #F4B942;
-      --amber-bg: #FFF9EB;
-      --amber-text: #8A5A00;
-      --amber-border: rgba(244, 185, 66, 0.55);
-      --red-danger: #E65C5C;
-      --red-bg: #FFF2F2;
-      --red-text: #9B2424;
-      --red-border: rgba(230, 92, 92, 0.55);
-      --green-safe-bg: #EAFBF2;
-      --green-safe-text: #115E34;
-      --green-safe-border: rgba(53, 208, 127, 0.55);
-      --neutral-bg: #EEF2F0;
-      --neutral-text: #3B4842;
-      --neutral-border: #C4CEC9;
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --navy: #101C35;
+      --navy-deep: #0B1426;
+      --navy-elevated: #172747;
+      --navy-border: #243963;
+      --teal: #27D6C0;
+      --teal-hover: #1EC0AC;
+      --teal-soft: rgba(39, 214, 192, 0.14);
+      --cloud: #F4F7FB;
+      --white: #FFFFFF;
+      --green: #70D69B;
+      --green-soft: rgba(112, 214, 155, 0.18);
+      --green-text: #145A32;
+      --green-border: rgba(112, 214, 155, 0.65);
+      --neutral-suspicious-bg: #E9EEF5;
+      --neutral-suspicious-border: #8A9BB3;
+      --neutral-suspicious-text: #273852;
+      --unknown-bg: #E4E8EE;
+      --unknown-border: #B4BECB;
+      --unknown-text: #3B4654;
+      --red-risk: #D93848;
+      --red-soft: rgba(217, 56, 72, 0.12);
+      --red-text: #8F1D29;
+      --red-border: rgba(217, 56, 72, 0.55);
+      --text-muted: #4B5B73;
+      --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "Cascadia Code", "Fira Code", "Consolas", monospace;
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 8px;
-      --transition: 180ms ease;
+      --shadow-card: 0 8px 24px rgba(16, 28, 53, 0.06);
+      --transition: 160ms ease;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -58,26 +54,26 @@
       font-family: var(--font-body);
       font-size: 15px;
       line-height: 1.6;
-      color: var(--text-on-light);
-      background-color: var(--surface-light);
+      color: var(--navy);
+      background-color: var(--cloud);
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4, .brand-name, .verdict-badge, .score-pill {
-      font-family: var(--font-display);
+    h1, h2, h3, h4, .brand-wordmark, .verdict-tag, .score-badge {
+      font-family: var(--font-heading);
       letter-spacing: -0.02em;
     }
 
-    .site-header {
-      background-color: var(--bg-forest);
-      color: var(--text-on-dark);
-      border-bottom: 1px solid var(--border-forest);
+    .top-header {
+      background-color: var(--navy);
+      color: var(--white);
+      border-bottom: 1px solid var(--navy-border);
       position: sticky;
       top: 0;
       z-index: 30;
     }
 
-    .header-inner {
+    .header-wrap {
       max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
@@ -88,7 +84,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-lockup {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -96,86 +92,88 @@
       color: inherit;
     }
 
-    .aletro-logo { width: 42px; height: 42px; flex-shrink: 0; }
-    .brand-title-group { display: flex; flex-direction: column; }
+    .aletro-mark { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand-meta { display: flex; flex-direction: column; }
 
-    .brand-name {
+    .brand-wordmark {
       font-size: 1.25rem;
       font-weight: 700;
       line-height: 1.15;
-      color: var(--soft-white);
+      color: var(--white);
       letter-spacing: 0.04em;
     }
 
     .brand-tagline {
       font-size: 0.8rem;
-      color: var(--mint-green);
+      color: var(--teal);
+      font-weight: 500;
       margin-top: 2px;
     }
 
-    .site-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .nav-link {
-      color: var(--soft-white);
+    .nav-item {
+      color: var(--cloud);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
       padding: 7px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
 
-    .nav-link:hover, .nav-link:focus-visible {
-      background-color: var(--bg-forest-elevated);
-      border-color: var(--border-forest);
-      color: var(--electric-green);
+    .nav-item:hover, .nav-item:focus-visible, .nav-item.active {
+      background-color: var(--navy-elevated);
+      border-color: var(--teal);
+      color: var(--teal);
       outline: none;
     }
 
-    .hero-band {
-      background-color: var(--bg-forest);
-      color: var(--text-on-dark);
-      padding: 34px 20px 44px;
-      border-bottom: 1px solid var(--border-forest);
+    .scanner-hero {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 36px 20px 44px;
+      border-bottom: 1px solid var(--navy-border);
     }
 
-    .page-container { max-width: 1120px; margin: 0 auto; }
-    .hero-intro { max-width: 700px; margin-bottom: 24px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero-copy { max-width: 720px; margin-bottom: 24px; }
 
-    .hero-eyebrow {
+    .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 0.78rem;
       font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--electric-green);
-      background-color: var(--electric-soft);
-      border: 1px solid rgba(53, 208, 127, 0.35);
-      padding: 4px 10px;
+      color: var(--teal);
+      background-color: var(--teal-soft);
+      border: 1px solid rgba(39, 214, 192, 0.35);
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .hero-intro h1 {
+    .hero-copy h1 {
       margin: 0 0 8px;
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
       line-height: 1.15;
-      color: var(--soft-white);
+      color: var(--white);
     }
 
-    .hero-intro p { margin: 0; font-size: 1rem; color: var(--mint-green); }
+    .hero-copy p { margin: 0; font-size: 1rem; color: var(--cloud); opacity: 0.9; }
 
-    .scanner-card {
-      background-color: var(--bg-forest-deep);
-      border: 1px solid var(--border-forest);
+    .scanner-panel {
+      background-color: var(--navy-deep);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-lg);
       padding: 22px;
+      box-shadow: 0 12px 30px rgba(4, 9, 20, 0.35);
     }
 
-    .scanner-top-bar {
+    .scanner-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -183,23 +181,23 @@
       gap: 12px;
       padding-bottom: 16px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--navy-border);
     }
 
-    .scanner-card-label {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
+    .panel-heading {
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
       font-weight: 700;
-      color: var(--soft-white);
+      color: var(--white);
     }
 
-    .samples-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .samples-caption { font-size: 0.8rem; color: var(--mint-green); font-weight: 500; }
+    .samples-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .samples-label { font-size: 0.8rem; color: var(--cloud); opacity: 0.85; }
 
-    .sample-chip {
-      background-color: var(--bg-forest-elevated);
-      color: var(--soft-white);
-      border: 1px solid var(--border-forest);
+    .sample-btn {
+      background-color: var(--navy-elevated);
+      color: var(--white);
+      border: 1px solid var(--navy-border);
       border-radius: 999px;
       padding: 6px 12px;
       font-family: var(--font-body);
@@ -209,30 +207,30 @@
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .sample-chip:hover, .sample-chip:focus-visible {
-      background-color: var(--electric-soft);
-      border-color: var(--electric-green);
-      color: var(--electric-green);
+    .sample-btn:hover, .sample-btn:focus-visible {
+      background-color: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
       outline: none;
     }
 
-    .form-stack { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .input-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 
-    .field-group label {
+    .input-field label {
       display: block;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--soft-white);
+      color: var(--white);
       margin-bottom: 6px;
     }
 
-    .field-hint { font-weight: 400; color: var(--mint-green); font-size: 0.8rem; }
+    .optional-tag { font-weight: 400; color: var(--teal); font-size: 0.8rem; }
 
     input[type="text"], textarea {
       width: 100%;
-      background-color: var(--bg-forest);
-      color: var(--soft-white);
-      border: 1px solid var(--border-forest);
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       font-family: var(--font-mono);
@@ -241,40 +239,40 @@
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
-    input[type="text"]::placeholder, textarea::placeholder { color: rgba(166, 233, 189, 0.5); }
-    textarea { min-height: 126px; resize: vertical; }
+    input[type="text"]::placeholder, textarea::placeholder { color: rgba(244, 247, 251, 0.45); }
+    textarea { min-height: 124px; resize: vertical; }
 
     input[type="text"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--electric-green);
-      box-shadow: 0 0 0 3px rgba(53, 208, 127, 0.22);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(39, 214, 192, 0.22);
     }
 
-    .scanner-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
-    .btn-scan {
-      background-color: var(--electric-green);
-      color: var(--bg-forest);
-      border: 1px solid var(--electric-green);
+    .btn-primary-teal {
+      background-color: var(--teal);
+      color: var(--navy);
+      border: 1px solid var(--teal);
       border-radius: var(--radius-sm);
-      padding: 11px 20px;
-      font-family: var(--font-display);
+      padding: 11px 22px;
+      font-family: var(--font-heading);
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color var(--transition);
+      transition: background-color var(--transition), border-color var(--transition);
     }
 
-    .btn-scan:hover, .btn-scan:focus-visible {
-      background-color: var(--electric-green-hover);
-      border-color: var(--electric-green-hover);
+    .btn-primary-teal:hover, .btn-primary-teal:focus-visible {
+      background-color: var(--teal-hover);
+      border-color: var(--teal-hover);
       outline: none;
     }
 
-    .btn-reset {
+    .btn-secondary-ghost {
       background-color: transparent;
-      color: var(--soft-white);
-      border: 1px solid var(--border-forest);
+      color: var(--white);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-sm);
       padding: 11px 18px;
       font-family: var(--font-body);
@@ -284,18 +282,18 @@
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .btn-reset:hover, .btn-reset:focus-visible {
-      background-color: var(--bg-forest-elevated);
-      border-color: var(--mint-green);
-      color: var(--mint-green);
+    .btn-secondary-ghost:hover, .btn-secondary-ghost:focus-visible {
+      background-color: var(--navy-elevated);
+      border-color: var(--teal);
+      color: var(--teal);
       outline: none;
     }
 
-    .main-content { padding: 28px 20px 56px; }
+    .workspace-main { padding: 28px 20px 56px; }
 
-    .error-alert {
+    .alert-box {
       display: none;
-      background-color: var(--red-bg);
+      background-color: var(--red-soft);
       color: var(--red-text);
       border: 1px solid var(--red-border);
       border-radius: var(--radius-md);
@@ -305,95 +303,95 @@
       margin-bottom: 20px;
     }
 
-    .results-panel {
+    .results-card {
       display: none;
-      background-color: var(--surface-card);
-      border: 1px solid #D3E0D8;
+      background-color: var(--white);
+      border: 1px solid #D7E0EC;
       border-radius: var(--radius-lg);
       padding: 24px;
-      box-shadow: 0 6px 24px rgba(16, 37, 31, 0.06);
+      box-shadow: var(--shadow-card);
       margin-bottom: 24px;
     }
 
-    .verdict-banner {
+    .verdict-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       padding: 16px 18px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--neutral-border);
-      background-color: var(--neutral-bg);
+      border: 1px solid var(--unknown-border);
+      background-color: var(--unknown-bg);
       margin-bottom: 14px;
     }
 
-    .verdict-banner.low { background-color: var(--green-safe-bg); border-color: var(--green-safe-border); }
-    .verdict-banner.medium { background-color: var(--amber-bg); border-color: var(--amber-border); }
-    .verdict-banner.high { background-color: var(--red-bg); border-color: var(--red-border); }
-    .verdict-banner.unknown { background-color: var(--neutral-bg); border-color: var(--neutral-border); }
+    .verdict-header.low { background-color: var(--green-soft); border-color: var(--green-border); }
+    .verdict-header.medium { background-color: var(--neutral-suspicious-bg); border-color: var(--neutral-suspicious-border); }
+    .verdict-header.high { background-color: var(--red-soft); border-color: var(--red-border); }
+    .verdict-header.unknown { background-color: var(--unknown-bg); border-color: var(--unknown-border); }
 
-    .verdict-badge { display: inline-block; font-size: 1rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-sm); }
-    .verdict-banner.low .verdict-badge { background-color: rgba(53, 208, 127, 0.22); color: var(--green-safe-text); }
-    .verdict-banner.medium .verdict-badge { background-color: rgba(244, 185, 66, 0.26); color: var(--amber-text); }
-    .verdict-banner.high .verdict-badge { background-color: rgba(230, 92, 92, 0.2); color: var(--red-text); }
-    .verdict-banner.unknown .verdict-badge { background-color: #DCE3DF; color: var(--neutral-text); }
+    .verdict-tag { display: inline-block; font-size: 1rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-sm); }
+    .verdict-header.low .verdict-tag { background-color: var(--green); color: var(--navy); }
+    .verdict-header.medium .verdict-tag { background-color: #D6DFEC; color: var(--neutral-suspicious-text); }
+    .verdict-header.high .verdict-tag { background-color: var(--red-risk); color: var(--white); }
+    .verdict-header.unknown .verdict-tag { background-color: #CFD7E2; color: var(--unknown-text); }
 
-    .score-pill {
-      font-size: 0.95rem;
+    .score-badge {
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--text-on-light);
-      background-color: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(16, 37, 31, 0.12);
+      color: var(--navy);
+      background-color: var(--white);
+      border: 1px solid #C8D3E3;
       padding: 6px 12px;
       border-radius: var(--radius-sm);
     }
 
-    .risk-meter-track {
+    .meter-track {
       width: 100%;
       height: 10px;
-      background-color: #E3ECE7;
+      background-color: #E5ECF5;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
     }
 
-    .risk-meter-fill {
+    .meter-bar {
       height: 100%;
       width: 0%;
-      background-color: var(--electric-green);
-      transition: width 0.3s ease, background-color 0.3s ease;
+      background-color: var(--green);
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
 
-    .disclaimer-note { margin: 0 0 22px; font-size: 0.82rem; color: var(--text-on-light-muted); }
+    .caution-note { margin: 0 0 20px; font-size: 0.82rem; color: var(--text-muted); }
 
-    .result-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid #E3ECE7; }
-    .result-section h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--text-on-light); }
+    .report-block { margin-top: 22px; padding-top: 20px; border-top: 1px solid #E3EAF3; }
+    .report-block h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--navy); }
 
-    .domain-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .domain-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
-    .domain-item {
-      border: 1px solid #D3E0D8;
+    .domain-card {
+      border: 1px solid #D7E0EC;
       border-left-width: 4px;
       border-radius: var(--radius-md);
       padding: 14px 16px;
-      background-color: #FAFDFB;
+      background-color: var(--cloud);
     }
 
-    .domain-item.verified { border-left-color: var(--electric-green); }
-    .domain-item.danger { border-left-color: var(--red-danger); }
-    .domain-item.warn { border-left-color: var(--amber-warn); }
+    .domain-card.verified { border-left-color: var(--green); }
+    .domain-card.danger { border-left-color: var(--red-risk); }
+    .domain-card.warn { border-left-color: var(--neutral-suspicious-border); }
 
-    .domain-status-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; display: inline-block; }
-    .domain-status-label.ok { color: var(--green-safe-text); }
-    .domain-status-label.bad { color: var(--red-text); }
-    .domain-status-label.caution { color: var(--amber-text); }
+    .domain-flag { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; display: inline-block; }
+    .domain-flag.ok { color: var(--green-text); }
+    .domain-flag.bad { color: var(--red-text); }
+    .domain-flag.neutral { color: var(--neutral-suspicious-text); }
 
-    .domain-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .domain-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; }
 
-    .domain-cell {
-      background-color: var(--surface-card);
-      border: 1px solid #DCE7E1;
+    .domain-box {
+      background-color: var(--white);
+      border: 1px solid #D7E0EC;
       border-radius: var(--radius-sm);
       padding: 9px 11px;
       font-family: var(--font-mono);
@@ -401,29 +399,29 @@
       word-break: break-word;
     }
 
-    .domain-cell-title {
+    .domain-box-caption {
       display: block;
       font-family: var(--font-body);
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      color: var(--text-on-light-muted);
+      color: var(--text-muted);
       margin-bottom: 3px;
     }
 
-    .domain-summary { margin: 0; font-size: 0.88rem; color: var(--text-on-light); }
-    .forensic-list { display: flex; flex-direction: column; gap: 10px; }
+    .domain-desc { margin: 0; font-size: 0.88rem; color: var(--navy); }
+    .forensic-stack { display: flex; flex-direction: column; gap: 10px; }
 
-    .forensic-row {
-      border: 1px solid #DCE7E1;
+    .forensic-card {
+      border: 1px solid #D7E0EC;
       border-radius: var(--radius-md);
       padding: 12px 14px;
-      background-color: #FAFDFB;
+      background-color: var(--cloud);
     }
 
-    .forensic-row.flagged { border-color: var(--red-border); background-color: var(--red-bg); }
+    .forensic-card.flagged { border-color: var(--red-border); background-color: var(--red-soft); }
 
-    .forensic-line-head {
+    .forensic-line {
       display: flex;
       align-items: baseline;
       gap: 8px;
@@ -433,66 +431,67 @@
       word-break: break-word;
     }
 
-    .line-tag-flag { color: var(--red-text); font-weight: 700; flex-shrink: 0; }
-    .line-tag-ok { color: var(--green-safe-text); font-weight: 700; flex-shrink: 0; }
+    .badge-flag { color: var(--red-text); font-weight: 700; flex-shrink: 0; }
+    .badge-ok { color: var(--green-text); font-weight: 700; flex-shrink: 0; }
 
-    .forensic-notes { margin: 4px 0 0; padding-left: 18px; font-size: 0.86rem; color: var(--text-on-light-muted); }
-    .forensic-row.flagged .forensic-notes { color: var(--red-text); }
+    .forensic-notes { margin: 4px 0 0; padding-left: 18px; font-size: 0.86rem; color: var(--text-muted); }
+    .forensic-card.flagged .forensic-notes { color: var(--red-text); }
 
-    .countermeasures-list { margin: 0; padding-left: 20px; }
-    .countermeasures-list li { margin-bottom: 8px; font-size: 0.92rem; color: var(--text-on-light); }
+    .steps-list { margin: 0; padding-left: 20px; }
+    .steps-list li { margin-bottom: 8px; font-size: 0.92rem; color: var(--navy); }
 
-    details.telemetry-drawer {
+    details.json-box {
       margin-top: 20px;
-      border: 1px solid #DCE7E1;
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-md);
-      background-color: var(--bg-forest);
-      color: var(--soft-white);
+      background-color: var(--navy);
+      color: var(--white);
       padding: 12px 14px;
     }
 
-    details.telemetry-drawer summary {
+    details.json-box summary {
       cursor: pointer;
-      font-family: var(--font-display);
+      font-family: var(--font-heading);
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--mint-green);
+      color: var(--teal);
     }
 
-    pre.telemetry-json {
+    pre.json-output {
       margin: 12px 0 0;
       padding: 14px;
-      background-color: var(--bg-forest-deep);
-      border: 1px solid var(--border-forest);
+      background-color: var(--navy-deep);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-sm);
-      color: var(--mint-green);
+      color: var(--green);
       font-family: var(--font-mono);
       font-size: 0.8rem;
       overflow-x: auto;
       line-height: 1.5;
     }
 
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
 
-    .info-card {
-      background-color: var(--surface-card);
-      border: 1px solid #D3E0D8;
+    .feature-card {
+      background-color: var(--white);
+      border: 1px solid #D7E0EC;
       border-radius: var(--radius-md);
       padding: 18px;
+      box-shadow: var(--shadow-card);
     }
 
-    .info-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--text-on-light); }
-    .info-card p { margin: 0; font-size: 0.88rem; color: var(--text-on-light-muted); }
+    .feature-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
+    .feature-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
     .site-footer {
-      background-color: var(--bg-forest);
-      color: var(--mint-green);
-      border-top: 1px solid var(--border-forest);
+      background-color: var(--navy);
+      color: var(--cloud);
+      border-top: 1px solid var(--navy-border);
       padding: 20px;
       font-size: 0.85rem;
     }
 
-    .footer-inner {
+    .footer-wrap {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
@@ -502,138 +501,138 @@
       gap: 12px;
     }
 
-    .footer-brand { font-family: var(--font-display); font-weight: 700; color: var(--soft-white); }
+    .footer-brand { font-family: var(--font-heading); font-weight: 700; color: var(--white); }
 
     @media (max-width: 640px) {
-      .scanner-card, .results-panel { padding: 16px; }
-      .btn-scan, .btn-reset { width: 100%; }
+      .scanner-panel, .results-card { padding: 16px; }
+      .btn-primary-teal, .btn-secondary-ghost { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="#scanner" aria-label="ALETRO Home">
-        <svg class="aletro-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALETRO shield and scan lens logo">
-          <path d="M22 3L37 9.2V21.4C37 30.8 30.6 38.6 22 41C13.4 38.6 7 30.8 7 21.4V9.2L22 3Z" fill="#17332B" stroke="#35D07F" stroke-width="2.2" />
-          <circle cx="20.5" cy="20.5" r="6.2" stroke="#35D07F" stroke-width="2.2" />
-          <line x1="25.2" y1="25.2" x2="30.5" y2="30.5" stroke="#A6E9BD" stroke-width="2.4" stroke-linecap="round" />
+  <header class="top-header">
+    <div class="header-wrap">
+      <a class="brand-link" href="#scanner" aria-label="ALETRO — Think Before You Trust.">
+        <svg class="aletro-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALETRO geometric shield and scanning lens logo">
+          <path d="M22 3L37 9.2V21.4C37 30.8 30.6 38.6 22 41C13.4 38.6 7 30.8 7 21.4V9.2L22 3Z" fill="#172747" stroke="#27D6C0" stroke-width="2.2" />
+          <circle cx="20.5" cy="20.5" r="6" stroke="#27D6C0" stroke-width="2.2" />
+          <line x1="25" y1="25" x2="30.2" y2="30.2" stroke="#70D69B" stroke-width="2.4" stroke-linecap="round" />
         </svg>
-        <div class="brand-title-group">
-          <span class="brand-name">ALETRO</span>
+        <div class="brand-meta">
+          <span class="brand-wordmark">ALETRO</span>
           <span class="brand-tagline">Think Before You Trust.</span>
         </div>
       </a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a class="nav-link" href="#scanner">Scanner</a>
-        <a class="nav-link" href="#results-section">Intelligence</a>
-        <a class="nav-link" href="#how-it-works">How It Works</a>
+      <nav class="nav-bar" aria-label="Main navigation">
+        <a class="nav-item active" href="#scanner">Scanner</a>
+        <a class="nav-item" href="#results-section">Results</a>
+        <a class="nav-item" href="#how-it-works">How It Works</a>
       </nav>
     </div>
   </header>
 
-  <section id="scanner" class="hero-band">
-    <div class="page-container">
-      <div class="hero-intro">
-        <div class="hero-eyebrow">ALETRO Scam Intelligence</div>
+  <section id="scanner" class="scanner-hero">
+    <div class="container">
+      <div class="hero-copy">
+        <div class="hero-kicker">ALETRO Scam Intelligence</div>
         <h1>Stay One Step Ahead of Scams.</h1>
         <p>Analyse suspicious messages, links and sender information before you trust them.</p>
       </div>
 
-      <div class="scanner-card">
-        <div class="scanner-top-bar">
-          <span class="scanner-card-label">Payload Inspection Input</span>
-          <div class="samples-bar" role="group" aria-label="Sample payloads">
-            <span class="samples-caption">Sample payloads:</span>
-            <button type="button" class="sample-chip" data-sender="VM-SBIBNK" data-sample="URGENT: Your SBI account will be blocked tonight due to pending KYC.
+      <div class="scanner-panel">
+        <div class="scanner-toolbar">
+          <span class="panel-heading">Payload Inspection Input</span>
+          <div class="samples-group" role="group" aria-label="Sample payloads">
+            <span class="samples-label">Samples:</span>
+            <button type="button" class="sample-btn" data-sender="VM-SBIBNK" data-sample="URGENT: Your SBI account will be blocked tonight due to pending KYC.
 Verify immediately at https://sbi-kyc-update.xyz/login or share OTP.">KYC Spoof</button>
-            <button type="button" class="sample-chip" data-sender="+919876543210" data-sample="India Post: Your parcel is on hold due to customs clearance fee.
+            <button type="button" class="sample-btn" data-sender="+919876543210" data-sample="India Post: Your parcel is on hold due to customs clearance fee.
 Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digit Sender</button>
-            <button type="button" class="sample-chip" data-sender="AD-BLUDRT" data-sample="Your Amazon/BlueDart order #402-881920 is out for delivery today. Share OTP 4829 with the delivery agent only upon receiving your package.">Legit Delivery OTP</button>
-            <button type="button" class="sample-chip" data-sender="IRCTCi" data-sample="Your ticket PNR 4521890123 is confirmed. Download e-ticket at https://www.irctc.co.in">Official IRCTC</button>
+            <button type="button" class="sample-btn" data-sender="AD-BLUDRT" data-sample="Your Amazon/BlueDart order #402-881920 is out for delivery today. Share OTP 4829 with the delivery agent only upon receiving your package.">Legit Delivery OTP</button>
+            <button type="button" class="sample-btn" data-sender="IRCTCi" data-sample="Your ticket PNR 4521890123 is confirmed. Download e-ticket at https://www.irctc.co.in">Official IRCTC</button>
           </div>
         </div>
 
         <form id="intel-form" novalidate>
-          <div class="form-stack">
-            <div class="field-group">
-              <label for="sender-input">Sender Header / Phone Number <span class="field-hint">(optional)</span></label>
+          <div class="input-grid">
+            <div class="input-field">
+              <label for="sender-input">Sender Header / Phone Number <span class="optional-tag">(optional)</span></label>
               <input type="text" id="sender-input" placeholder="e.g., VM-SBIBNK, AD-HDFCBK, or +919876543210" autocomplete="off" />
             </div>
-            <div class="field-group">
-              <label for="message-input">Suspicious SMS / WhatsApp / URL Payload <span class="field-hint">(required)</span></label>
-              <textarea id="message-input" placeholder="Paste full message text or suspicious URL here. Links are checked offline without visiting them..."></textarea>
+            <div class="input-field">
+              <label for="message-input">Suspicious SMS / WhatsApp / URL Payload <span class="optional-tag">(required)</span></label>
+              <textarea id="message-input" placeholder="Paste full message text or suspicious URL here. Links are inspected offline without visiting them..."></textarea>
             </div>
           </div>
-          <div class="scanner-actions">
-            <button type="submit" class="btn-scan" id="scan-btn">Execute Threat Scan</button>
-            <button type="button" class="btn-reset" id="clear-btn">Reset Terminal</button>
+          <div class="action-bar">
+            <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
+            <button type="button" class="btn-secondary-ghost" id="clear-btn">Reset Terminal</button>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <main class="main-content">
-    <div class="page-container">
-      <div id="error-banner" class="error-alert" role="alert"></div>
+  <main class="workspace-main">
+    <div class="container">
+      <div id="error-banner" class="alert-box" role="alert"></div>
 
-      <section id="results-section" class="results-panel" aria-live="polite">
-        <div id="verdict-banner" class="verdict-banner unknown">
-          <span id="verdict-badge" class="verdict-badge">AWAITING SCAN</span>
-          <span id="score-readout" class="score-pill">Threat Score: 0</span>
+      <section id="results-section" class="results-card" aria-live="polite">
+        <div id="verdict-banner" class="verdict-header unknown">
+          <span id="verdict-badge" class="verdict-tag">UNKNOWN — AWAITING SCAN</span>
+          <span id="score-readout" class="score-badge">Threat Score: 0 / 10</span>
         </div>
 
-        <div class="risk-meter-track" aria-hidden="true">
-          <div id="meter-fill" class="risk-meter-fill"></div>
+        <div class="meter-track" aria-hidden="true">
+          <div id="meter-fill" class="meter-bar"></div>
         </div>
 
-        <p class="disclaimer-note">
-          Rule-based offline inspection only. Zero detected warning signs never guarantees a message, sender, or website is safe.
+        <p class="caution-note">
+          Offline pattern and domain inspection only. No detected warning signs does not guarantee a message, link, or sender is safe.
         </p>
 
-        <div id="domain-section" class="result-section">
-          <h2>Link &amp; Official-Domain Comparison</h2>
-          <div id="domain-grid" class="domain-cards"></div>
+        <div id="domain-section" class="report-block">
+          <h2>Domain Comparison</h2>
+          <div id="domain-grid" class="domain-list"></div>
         </div>
 
-        <div class="result-section">
-          <h2>Line-by-Line Forensic Breakdown</h2>
-          <div id="line-list" class="forensic-list"></div>
+        <div class="report-block">
+          <h2>Forensic Breakdown</h2>
+          <div id="line-list" class="forensic-stack"></div>
         </div>
 
-        <div class="result-section">
+        <div class="report-block">
           <h2>Recommended Countermeasures</h2>
-          <ul id="steps-list" class="countermeasures-list"></ul>
+          <ul id="steps-list" class="steps-list"></ul>
         </div>
 
-        <details class="telemetry-drawer">
+        <details class="json-box">
           <summary>Structured Telemetry JSON</summary>
-          <pre id="raw-json" class="telemetry-json"></pre>
+          <pre id="raw-json" class="json-output"></pre>
         </details>
       </section>
 
-      <section id="how-it-works" class="info-grid" aria-label="How ALETRO works">
-        <article class="info-card">
-          <h2>Offline Domain Matching</h2>
-          <p>Compares extracted URLs and hostnames against trusted domains for Indian banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>
+      <section id="how-it-works" class="features-grid" aria-label="How ALETRO works">
+        <article class="feature-card">
+          <h2>Official Domain Comparison</h2>
+          <p>Checks extracted URLs and hostnames offline against trusted domains for banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>
         </article>
-        <article class="info-card">
-          <h2>Sender &amp; Pattern Checks</h2>
-          <p>Flags 10-digit personal numbers claiming institutional authority, urgency pressure, high-risk actions, APK references, and common scam templates.</p>
+        <article class="feature-card">
+          <h2>Sender &amp; Threat Signals</h2>
+          <p>Inspects 10-digit personal numbers claiming institutional authority, urgency triggers, risky actions, APK mentions, and common scam templates.</p>
         </article>
-        <article class="info-card">
-          <h2>Actionable Guidance</h2>
-          <p>Breaks down findings line by line, generates structured telemetry JSON, and provides practical safety steps before you respond or pay.</p>
+        <article class="feature-card">
+          <h2>Line-by-Line Forensics</h2>
+          <p>Shows line-by-line findings, recommended countermeasures, and structured JSON telemetry so you can review every signal clearly.</p>
         </article>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-wrap">
       <div><span class="footer-brand">ALETRO</span> — Think Before You Trust.</div>
-      <div>Offline Scam &amp; Link Domain Intelligence</div>
+      <div>Scam Intelligence and Prevention Platform</div>
     </div>
   </footer>
 
@@ -933,6 +932,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
       return {
         brand: "ALETRO", tagline: "Think Before You Trust.", verdict, score,
+        score_out_of_10: Math.min(score, 10),
         link_reports: linkReports, line_breakdown: lineBreakdown,
         safe_steps: buildSafeSteps(verdict, categoryHits, linkReports)
       };
@@ -955,22 +955,23 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     const rawJson = document.getElementById("raw-json");
 
     function renderReport(report) {
-      scoreReadout.textContent = `Threat Score: ${report.score}`;
-      verdictBanner.className = "verdict-banner";
-      meterFill.style.width = `${Math.min(100, Math.max(8, report.score * 12))}%`;
+      const displayScore = Math.min(report.score, 10);
+      scoreReadout.textContent = `Threat Score: ${displayScore} / 10`;
+      verdictBanner.className = "verdict-header";
+      meterFill.style.width = `${Math.min(100, displayScore * 10)}%`;
 
       if (report.score >= 5) {
         verdictBanner.classList.add("high");
         verdictBadge.textContent = `HIGH RISK — ${report.verdict}`;
-        meterFill.style.backgroundColor = "var(--red-danger)";
+        meterFill.style.backgroundColor = "var(--red-risk)";
       } else if (report.score >= 2) {
         verdictBanner.classList.add("medium");
         verdictBadge.textContent = `SUSPICIOUS — ${report.verdict}`;
-        meterFill.style.backgroundColor = "var(--amber-warn)";
+        meterFill.style.backgroundColor = "var(--neutral-suspicious-border)";
       } else {
         verdictBanner.classList.add("low");
         verdictBadge.textContent = `LOW RISK — ${report.verdict}`;
-        meterFill.style.backgroundColor = "var(--electric-green)";
+        meterFill.style.backgroundColor = "var(--green)";
       }
 
       domainGrid.innerHTML = "";
@@ -982,16 +983,16 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           const card = document.createElement("div");
           const isVerified = lr.status === "verified_official";
           const isDanger = lr.status === "impersonation" || lr.status === "fake_or_hidden";
-          card.className = `domain-item ${isVerified ? "verified" : isDanger ? "danger" : "warn"}`;
-          const statusClass = isVerified ? "ok" : isDanger ? "bad" : "caution";
-          const statusText = isVerified ? "[OFFICIAL DOMAIN MATCH]" : isDanger ? "[DOMAIN MISMATCH / SPOOF RISK]" : "[UNVERIFIED LINK]";
+          card.className = `domain-card ${isVerified ? "verified" : isDanger ? "danger" : "warn"}`;
+          const flagClass = isVerified ? "ok" : isDanger ? "bad" : "neutral";
+          const flagLabel = isVerified ? "[OFFICIAL DOMAIN MATCH]" : isDanger ? "[DOMAIN MISMATCH]" : "[UNVERIFIED DOMAIN]";
           card.innerHTML = `
-            <span class="domain-status-label ${statusClass}">${statusText}</span>
-            <div class="domain-comparison">
-              <div class="domain-cell"><span class="domain-cell-title">Detected Host</span><span>${lr.host}</span></div>
-              <div class="domain-cell"><span class="domain-cell-title">Official Domain(s)</span><span>${lr.official_expected}</span></div>
+            <span class="domain-flag ${flagClass}">${flagLabel}</span>
+            <div class="domain-pair">
+              <div class="domain-box"><span class="domain-box-caption">Extracted Host</span><span>${lr.host}</span></div>
+              <div class="domain-box"><span class="domain-box-caption">Official Domain(s)</span><span>${lr.official_expected}</span></div>
             </div>
-            <p class="domain-summary">${lr.detail}</p>
+            <p class="domain-desc">${lr.detail}</p>
           `;
           domainGrid.appendChild(card);
         });
@@ -999,16 +1000,16 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
       lineList.innerHTML = "";
       report.line_breakdown.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = `forensic-row ${item.flagged ? "flagged" : ""}`;
-        const tagHtml = item.flagged
-          ? `<span class="line-tag-flag">[FLAG] Line ${item.line_no}:</span>`
-          : `<span class="line-tag-ok">[OK] Line ${item.line_no}:</span>`;
-        row.innerHTML = `
-          <div class="forensic-line-head">${tagHtml}<span>${item.text}</span></div>
+        const card = document.createElement("div");
+        card.className = `forensic-card ${item.flagged ? "flagged" : ""}`;
+        const tag = item.flagged
+          ? `<span class="badge-flag">[FLAG] Line ${item.line_no}:</span>`
+          : `<span class="badge-ok">[OK] Line ${item.line_no}:</span>`;
+        card.innerHTML = `
+          <div class="forensic-line">${tag}<span>${item.text}</span></div>
           <ul class="forensic-notes">${item.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
         `;
-        lineList.appendChild(row);
+        lineList.appendChild(card);
       });
 
       stepsList.innerHTML = report.safe_steps.map((s) => `<li>${s}</li>`).join("");
@@ -1016,10 +1017,10 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       resultsSection.style.display = "block";
     }
 
-    document.querySelectorAll(".sample-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        senderInput.value = chip.dataset.sender || "";
-        messageInput.value = chip.dataset.sample || "";
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        senderInput.value = btn.dataset.sender || "";
+        messageInput.value = btn.dataset.sample || "";
         errorBanner.style.display = "none";
         renderReport(analyzeMessage(messageInput.value, senderInput.value));
       });
@@ -1032,7 +1033,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         errorBanner.textContent = "Please enter a suspicious SMS, WhatsApp message, or URL before running a scan.";
         errorBanner.style.display = "block";
         resultsSection.style.display = "none";
-        verdictBanner.className = "verdict-banner unknown";
+        verdictBanner.className = "verdict-header unknown";
         verdictBadge.textContent = "UNKNOWN — INPUT REQUIRED";
         return;
       }
@@ -1045,11 +1046,11 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       messageInput.value = "";
       errorBanner.style.display = "none";
       resultsSection.style.display = "none";
-      verdictBanner.className = "verdict-banner unknown";
-      verdictBadge.textContent = "AWAITING SCAN";
-      scoreReadout.textContent = "Threat Score: 0";
+      verdictBanner.className = "verdict-header unknown";
+      verdictBadge.textContent = "UNKNOWN — AWAITING SCAN";
+      scoreReadout.textContent = "Threat Score: 0 / 10";
       meterFill.style.width = "0%";
-      meterFill.style.backgroundColor = "var(--electric-green)";
+      meterFill.style.backgroundColor = "var(--green)";
     });
   </script>
 </body>
