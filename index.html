@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scam &amp; Link Domain Verifier</title>
+  <title>SENTINEL // Official Scam &amp; Link Intelligence Engine</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #161b22;
-      --muted: #57606a;
-      --border: #d0d7de;
-      --accent: #0969da;
-      --accent-hover: #0550ae;
-      --danger-bg: #ffebe9;
-      --danger-border: #cf222e;
-      --danger-text: #a40e26;
-      --warn-bg: #fff8c5;
-      --warn-border: #9a6700;
-      --warn-text: #7d4e00;
-      --safe-bg: #dafbe1;
-      --safe-border: #1a7f37;
-      --safe-text: #116329;
+      --bg-void: #050a14;
+      --bg-panel: #0b1426;
+      --bg-input: #070e1c;
+      --bg-elevated: #101e38;
+      --border-blue: #1d355e;
+      --border-glow: #2563eb;
+      --blue-primary: #2563eb;
+      --blue-bright: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.12);
+      --green-code: #00e676;
+      --green-dim: #059669;
+      --green-soft: rgba(0, 230, 118, 0.12);
+      --amber-warn: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --red-danger: #ff3b5c;
+      --red-soft: rgba(255, 59, 92, 0.14);
+      --text-main: #e2e8f0;
+      --text-muted: #7e95b8;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", "Consolas", monospace;
     }
 
     * {
@@ -30,90 +34,219 @@
 
     body {
       margin: 0;
-      padding: 24px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(0, 230, 118, 0.08), transparent 40%),
+        linear-gradient(rgba(29, 53, 94, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 53, 94, 0.18) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
     }
 
-    .container {
-      max-width: 860px;
+    /* Top Intelligence Header */
+    .topbar {
+      background: rgba(7, 14, 28, 0.92);
+      border-bottom: 1px solid var(--border-blue);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
       margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    header {
-      margin-bottom: 20px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.75rem;
+    .brand-shield {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-primary), #0284c7);
+      border: 1px solid var(--blue-bright);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--green-code);
+      box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
     }
 
-    header p {
+    .brand h1 {
       margin: 0;
-      color: var(--muted);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fafc;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .brand h1 span {
+      color: var(--green-code);
+      font-family: var(--font-mono);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: var(--green-code);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-code);
+      box-shadow: 0 0 8px var(--green-code);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-blue);
       border-radius: 12px;
       padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(29, 53, 94, 0.7);
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+    }
+
+    /* Preset Sample Chips */
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .samples-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-blue);
+      color: var(--blue-bright);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--green-code);
+      color: var(--green-code);
+      background: rgba(0, 230, 118, 0.08);
+    }
+
+    /* Form Controls */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
     label {
       display: block;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    label span {
+      color: var(--green-code);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-blue);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     textarea {
-      width: 100%;
-      min-height: 130px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.98rem;
+      min-height: 120px;
       resize: vertical;
-      color: var(--text);
+      line-height: 1.5;
     }
 
+    input[type="text"]:focus,
     textarea:focus {
-      outline: 2px solid rgba(9, 105, 218, 0.25);
-      border-color: var(--accent);
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      align-items: center;
-    }
-
-    .presets span {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: #f6f8fa;
-      color: var(--text);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .chip:hover {
-      background: #eaeef2;
+      outline: none;
+      border-color: var(--green-code);
+      box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.14);
     }
 
     .actions {
@@ -123,468 +256,890 @@
       margin-top: 16px;
     }
 
-    button.primary {
-      background: var(--accent);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-primary), #1d4ed8);
+      border: 1px solid var(--blue-bright);
       color: #ffffff;
-      border: none;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
       border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
       cursor: pointer;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
+      transition: all 0.15s ease;
     }
 
-    button.primary:hover:not(:disabled) {
-      background: var(--accent-hover);
+    .btn-primary:hover {
+      border-color: var(--green-code);
+      box-shadow: 0 0 22px rgba(0, 230, 118, 0.3);
     }
 
-    button.secondary {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-blue);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
       padding: 10px 16px;
-      font-size: 0.95rem;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    button.secondary:hover:not(:disabled) {
-      background: #f6f8fa;
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--blue-bright);
+      color: var(--blue-bright);
     }
 
-    button:disabled {
-      opacity: 0.6;
+    .btn-secondary:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .alert {
+    .error-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 1px solid var(--red-danger);
+      color: #fecdd3;
       padding: 12px 14px;
       border-radius: 8px;
-      border: 1px solid var(--danger-border);
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    /* Results Section */
+    .results-section {
       display: none;
     }
 
-    .result-card {
-      display: none;
-    }
-
-    .verdict-row {
+    .verdict-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .verdict-badge {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .verdict-badge.high {
+      background: var(--red-soft);
+      border: 1px solid var(--red-danger);
+      color: var(--red-danger);
+    }
+
+    .verdict-badge.medium {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-warn);
+      color: var(--amber-warn);
+    }
+
+    .verdict-badge.low {
+      background: var(--green-soft);
+      border: 1px solid var(--green-code);
+      color: var(--green-code);
+    }
+
+    .score-readout {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
+      color: var(--blue-bright);
     }
 
-    .badge.high {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-blue);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
     }
 
-    .badge.medium {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease, background-color 0.35s ease;
     }
 
-    .badge.low {
-      background: var(--safe-bg);
-      border-color: var(--safe-border);
-      color: var(--safe-text);
+    /* Domain Comparison Cards */
+    .domain-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .score-text {
-      font-weight: 600;
-      color: var(--muted);
+    .domain-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-blue);
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 14px;
     }
 
-    .section {
-      margin-top: 14px;
+    .domain-card.verified {
+      border-left-color: var(--green-code);
     }
 
-    .section h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
+    .domain-card.danger {
+      border-left-color: var(--red-danger);
     }
 
-    ul {
-      margin: 6px 0 0;
-      padding-left: 20px;
+    .domain-card.warn {
+      border-left-color: var(--amber-warn);
     }
 
-    li {
+    .domain-compare-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 8px 0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .domain-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(29, 53, 94, 0.8);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .domain-box-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .domain-detail {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    /* Line-by-Line Forensic Table */
+    .line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .line-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .line-item.flagged {
+      border-color: rgba(255, 59, 92, 0.55);
+      background: rgba(255, 59, 92, 0.04);
+    }
+
+    .line-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
       margin-bottom: 6px;
     }
 
+    .tag-flag {
+      color: var(--red-danger);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-ok {
+      color: var(--green-code);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .line-raw {
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .line-notes {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .line-item.flagged .line-notes {
+      color: #fda4af;
+    }
+
+    /* Safe Next Steps */
+    .steps-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .steps-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Directory Reference Drawer */
+    details {
+      margin-top: 14px;
+      border-top: 1px solid rgba(29, 53, 94, 0.7);
+      padding-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--blue-bright);
+    }
+
     pre {
-      background: #f6f8fa;
-      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border: 1px solid var(--border-blue);
       border-radius: 8px;
       padding: 12px;
       overflow-x: auto;
-      font-size: 0.85rem;
-      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--green-code);
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Scam &amp; Link Domain Verifier</h1>
-      <p>Paste a suspicious SMS, WhatsApp message, or link below to inspect it safely via <code>scam_checker.py</code>.</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-shield">&gt;_</div>
+        <div>
+          <h1>SENTINEL <span>// SCAM INTEL</span></h1>
+          <p>Offline Forensic Text &amp; Official Domain Verification Engine</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>ZERO-CLICK SANDBOX ACTIVE</span>
+      </div>
+    </div>
+  </header>
 
-    <div class="card">
-      <form id="analyze-form">
-        <label for="message-input">Message or Link to Check</label>
-        <textarea
-          id="message-input"
-          placeholder="Example: Urgent: Your bank KYC will be blocked today. Update here: http://sbi-kyc-update-example.com"
-        ></textarea>
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">01 // Payload Inspection Input</span>
+        <div class="samples">
+          <span class="samples-label">LOAD SAMPLE:</span>
+          <button type="button" class="chip" data-sender="VM-SBIBNK" data-sample="URGENT: Your SBI account will be blocked tonight due to pending KYC.
+Verify immediately at https://sbi-kyc-update.xyz/login or share OTP.">KYC Spoof</button>
+          <button type="button" class="chip" data-sender="+919876543210" data-sample="India Post: Your parcel is on hold due to customs clearance fee.
+Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digit Sender</button>
+          <button type="button" class="chip" data-sender="AD-BLUDRT" data-sample="Your Amazon/BlueDart order #402-881920 is out for delivery today. Share OTP 4829 with the delivery agent only upon receiving your package.">Legit Delivery OTP</button>
+          <button type="button" class="chip" data-sender="IRCTCi" data-sample="Your ticket PNR 4521890123 is confirmed. Download e-ticket at https://www.irctc.co.in">Official IRCTC</button>
+        </div>
+      </div>
 
-        <div class="presets">
-          <span>Try sample:</span>
-          <button type="button" class="chip" data-sample="URGENT: Your bank account KYC is suspended today. Click http://hdfc-kyc-verify-now.example to avoid block.">KYC Scam</button>
-          <button type="button" class="chip" data-sample="Your BlueDart delivery OTP is 482910. Share with executive only at doorstep.">Delivery OTP</button>
-          <button type="button" class="chip" data-sample="Your parcel is on hold due to unpaid customs fee. Pay at http://indiapost-track-fee.example">Fake Parcel Link</button>
-          <button type="button" class="chip" data-sample="Your ticket confirmation is available on https://www.irctc.co.in.">Safe Official</button>
+      <form id="intel-form">
+        <div class="field-grid">
+          <div>
+            <label for="sender-input">SENDER HEADER / PHONE NUMBER <span>(OPTIONAL)</span></label>
+            <input
+              type="text"
+              id="sender-input"
+              placeholder="e.g., VM-SBIBNK, AD-HDFCBK, or +919876543210"
+              autocomplete="off"
+            />
+          </div>
+
+          <div>
+            <label for="message-input">SUSPICIOUS SMS / WHATSAPP / URL PAYLOAD <span>*</span></label>
+            <textarea
+              id="message-input"
+              placeholder="Paste full message text or suspicious URL here. Links are inspected lexically and never visited..."
+            ></textarea>
+          </div>
         </div>
 
         <div class="actions">
-          <button type="submit" class="primary" id="analyze-btn">Analyze Message</button>
-          <button type="button" class="secondary" id="clear-btn">Clear</button>
-          <button type="button" class="secondary" id="copy-btn" disabled>Copy Result</button>
+          <button type="submit" class="btn-primary">EXECUTE THREAT SCAN</button>
+          <button type="button" class="btn-secondary" id="clear-btn">RESET TERMINAL</button>
+          <button type="button" class="btn-secondary" id="copy-btn" disabled>COPY JSON REPORT</button>
         </div>
       </form>
-    </div>
+    </section>
 
-    <div id="error-alert" class="alert" role="alert"></div>
+    <div id="error-banner" class="error-banner" role="alert"></div>
 
-    <div id="result-card" class="card result-card">
-      <div class="verdict-row">
-        <div>
-          <span id="verdict-badge" class="badge medium">Analysis Result</span>
-        </div>
-        <div id="score-display" class="score-text"></div>
+    <section id="results-section" class="panel results-section">
+      <div class="panel-header">
+        <span class="panel-title">02 // Threat Assessment &amp; Domain Intelligence</span>
+        <span id="score-readout" class="score-readout">THREAT SCORE: 0 / 10+</span>
       </div>
 
-      <p id="summary-text"></p>
-
-      <div id="details-container"></div>
-
-      <div class="section">
-        <details>
-          <summary style="cursor: pointer; font-weight: 600;">Raw JSON Response from Backend</summary>
-          <pre id="raw-json"></pre>
-        </details>
+      <div class="verdict-header">
+        <span id="verdict-badge" class="verdict-badge low">LIKELY LEGITIMATE (LOW RISK)</span>
       </div>
-    </div>
-  </div>
+
+      <div class="meter-track">
+        <div id="meter-fill" class="meter-fill"></div>
+      </div>
+
+      <div id="domain-section">
+        <div class="panel-title" style="margin-bottom: 10px;">LINK &amp; OFFICIAL DOMAIN COMPARISON</div>
+        <div id="domain-grid" class="domain-grid"></div>
+      </div>
+
+      <div class="panel-title" style="margin-bottom: 10px;">LINE-BY-LINE FORENSIC BREAKDOWN</div>
+      <div id="line-list" class="line-list"></div>
+
+      <div class="panel-title" style="margin-bottom: 10px;">RECOMMENDED COUNTERMEASURES</div>
+      <ul id="steps-list" class="steps-list"></ul>
+
+      <details>
+        <summary>VIEW STRUCTURED TELEMETRY JSON</summary>
+        <pre id="raw-json"></pre>
+      </details>
+    </section>
+  </main>
 
   <script>
-    const form = document.getElementById("analyze-form");
-    const input = document.getElementById("message-input");
-    const analyzeBtn = document.getElementById("analyze-btn");
-    const clearBtn = document.getElementById("clear-btn");
-    const copyBtn = document.getElementById("copy-btn");
-    const errorAlert = document.getElementById("error-alert");
-    const resultCard = document.getElementById("result-card");
-    const verdictBadge = document.getElementById("verdict-badge");
-    const scoreDisplay = document.getElementById("score-display");
-    const summaryText = document.getElementById("summary-text");
-    const detailsContainer = document.getElementById("details-container");
-    const rawJson = document.getElementById("raw-json");
-
+    // Exact mirror of OFFICIAL_DOMAINS from scam_checker.py
     const OFFICIAL_DOMAINS = {
-      sbi: ["onlinesbi.sbi", "sbi.co.in"],
-      hdfc: ["hdfcbank.com"],
-      icici: ["icicibank.com"],
-      axis: ["axisbank.com"],
-      irctc: ["irctc.co.in"],
-      indiapost: ["indiapost.gov.in"],
-      bluedart: ["bluedart.com"],
-      amazon: ["amazon.in", "amazon.com"],
-      flipkart: ["flipkart.com"],
-      google: ["google.com"]
+      "sbi": ["sbi.co.in", "onlinesbi.sbi", "sbicard.com"],
+      "hdfc": ["hdfcbank.com", "hdfc.com"],
+      "icici": ["icicibank.com"],
+      "axis": ["axisbank.com"],
+      "kotak": ["kotak.com", "kotakbank.com"],
+      "canara": ["canarabank.com"],
+      "pnb": ["pnbindia.in"],
+      "bob": ["bankofbaroda.in"],
+      "paytm": ["paytm.com"],
+      "phonepe": ["phonepe.com"],
+      "gpay": ["pay.google.com", "google.com"],
+      "npci": ["npci.org.in", "bhimupi.org.in"],
+      "upi": ["npci.org.in", "bhimupi.org.in"],
+      "irctc": ["irctc.co.in"],
+      "uidai": ["uidai.gov.in"],
+      "aadhaar": ["uidai.gov.in"],
+      "epfo": ["epfindia.gov.in"],
+      "income tax": ["incometax.gov.in", "incometaxindia.gov.in"],
+      "india post": ["indiapost.gov.in"],
+      "speed post": ["indiapost.gov.in"],
+      "tneb": ["tnebnet.org", "tangedco.org"],
+      "bescom": ["bescom.karnataka.gov.in"],
+      "msedcl": ["mahadiscom.in"],
+      "parivahan": ["parivahan.gov.in", "echallan.parivahan.gov.in"],
+      "challan": ["parivahan.gov.in", "echallan.parivahan.gov.in"],
+      "rto": ["parivahan.gov.in"],
+      "amazon": ["amazon.in", "amazon.com"],
+      "flipkart": ["flipkart.com"],
+      "dhl": ["dhl.com"],
+      "bluedart": ["bluedart.com"]
     };
 
-    let lastResult = null;
+    const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "rb.gy", "cutt.ly"];
+    const SUSPICIOUS_TLDS = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".loan", ".work", ".live", ".online"];
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        input.value = chip.dataset.sample || "";
-        hideError();
-      });
-    });
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
 
-    clearBtn.addEventListener("click", () => {
-      input.value = "";
-      lastResult = null;
-      copyBtn.disabled = true;
-      resultCard.style.display = "none";
-      hideError();
-    });
+    function findUrls(text) {
+      const regex = /(?:https?:\/\/\S+|www\.\S+|\b[a-zA-Z0-9-]+\.(?:com|in|co\.in|org\.in|gov\.in|nic\.in|sbi|org|net|xyz|top|tk|ml|ga|cf|gq|info|ly|gl|click|live|online|example)(?:\/\S*)?)/gi;
+      return text.match(regex) || [];
+    }
 
-    copyBtn.addEventListener("click", async () => {
-      if (!lastResult) return;
+    function normalizeUrl(rawUrl) {
+      const cleaned = rawUrl.replace(/[.,;:!?)"']+$/, "");
+      if (/^https?:\/\//i.test(cleaned)) return cleaned;
+      return "http://" + cleaned;
+    }
+
+    function matchesOfficialDomain(host, allowedDomains) {
+      return allowedDomains.some((official) => host === official || host.endsWith("." + official));
+    }
+
+    function detectClaimedBrands(text) {
+      const lower = text.toLowerCase();
+      const claimed = [];
+      for (const brand of Object.keys(OFFICIAL_DOMAINS)) {
+        const pattern = new RegExp(`\\b${escapeRegExp(brand)}\\b`, "i");
+        if (pattern.test(lower)) {
+          claimed.push(brand);
+        }
+      }
+      return claimed;
+    }
+
+    function verifyLink(rawUrl, messageBrands) {
+      const normalized = normalizeUrl(rawUrl);
+      let host = "";
       try {
-        await navigator.clipboard.writeText(JSON.stringify(lastResult, null, 2));
-        const original = copyBtn.textContent;
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyBtn.textContent = original;
-        }, 1500);
+        host = new URL(normalized).hostname.toLowerCase();
       } catch {
-        showError("Could not copy result to clipboard.");
+        host = "";
       }
-    });
 
-    function showError(msg) {
-      errorAlert.textContent = msg;
-      errorAlert.style.display = "block";
-    }
+      if (!host) {
+        return {
+          raw_url: rawUrl,
+          host: rawUrl,
+          official_expected: "N/A (Malformed URL)",
+          status: "invalid",
+          points: 2,
+          detail: `Malformed URL '${rawUrl}' (+2)`
+        };
+      }
 
-    function hideError() {
-      errorAlert.textContent = "";
-      errorAlert.style.display = "none";
-    }
-
-    function extractDomains(text) {
-      const urlMatches = text.match(/\bhttps?:\/\/[^\s/$.?#].[^\s]*/gi) || [];
-      const bareMatches = text.match(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/gi) || [];
-      const domains = new Set();
-
-      for (const rawUrl of urlMatches) {
-        try {
-          const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, "");
-          if (host) domains.add(host);
-        } catch {
-          // ignore malformed URL
+      let matchedBrand = null;
+      for (const [brand, domains] of Object.entries(OFFICIAL_DOMAINS)) {
+        if (matchesOfficialDomain(host, domains)) {
+          matchedBrand = brand;
+          break;
         }
       }
 
-      for (const candidate of bareMatches) {
-        const clean = candidate.toLowerCase().replace(/^www\./, "");
-        if (!clean.endsWith(".py") && !clean.endsWith(".html") && !clean.endsWith(".js")) {
-          domains.add(clean);
-        }
+      const compactHost = host.replace(/-/g, "");
+      const urlBrands = Object.keys(OFFICIAL_DOMAINS).filter((b) =>
+        compactHost.includes(b.replace(/\s+/g, ""))
+      );
+      const relevantBrands = Array.from(new Set([...messageBrands, ...urlBrands]));
+
+      if (SHORTENERS.some((s) => host === s || host.endsWith("." + s))) {
+        const expected = relevantBrands.length
+          ? Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))).join(", ")
+          : "Direct unshortened official domain";
+        return {
+          raw_url: rawUrl,
+          host,
+          official_expected: expected,
+          status: "fake_or_hidden",
+          points: 3,
+          detail: `Link '${host}' uses a URL shortener to hide the real destination website (+3)`
+        };
       }
 
-      return Array.from(domains);
-    }
-
-    function analyzeInBrowser(messageText) {
-      const lower = messageText.toLowerCase();
-      let score = 0;
-      const flags = [];
-      const domainChecks = [];
-      const recommendations = [];
-
-      const hasUrgency = /\b(urgent|immediately|today|suspended|blocked|expire|within \d+ (hours?|mins?|minutes?)|final notice)\b/i.test(messageText);
-      const hasKycOrAccount = /\b(kyc|account|bank|pan|aadhaar|upi|pin|password|verify)\b/i.test(messageText);
-      const hasOtp = /\b(otp|one[- ]?time password|verification code)\b/i.test(messageText);
-      const hasParcelOrFee = /\b(parcel|package|courier|customs|delivery|fee|fine|undelivered)\b/i.test(messageText);
-      const hasRewardOrJob = /\b(lottery|prize|won|reward|cashback|part[- ]?time job|work from home)\b/i.test(messageText);
-
-      if (hasUrgency) {
-        score += 25;
-        flags.push("Urgency / pressure language detected (pushes quick action before verifying).");
+      if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+        return {
+          raw_url: rawUrl,
+          host,
+          official_expected: "Registered HTTPS domain name",
+          status: "fake_or_hidden",
+          points: 4,
+          detail: `Link '${host}' uses a raw IP address instead of a legitimate domain name (+4)`
+        };
       }
-      if (hasKycOrAccount) {
-        score += 25;
-        flags.push("Account / KYC / credential-related wording detected.");
-      }
-      if (hasOtp) {
-        const isDeliveryOtp = /\b(delivery|doorstep|executive|order)\b/i.test(messageText) && !/\b(share|send|forward)\b/i.test(lower);
-        if (isDeliveryOtp) {
-          score += 10;
-          flags.push("OTP mentioned in a delivery context — verify against your actual order status.");
+
+      if (relevantBrands.length > 0) {
+        const expectedDomains = Array.from(
+          new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))
+        );
+
+        if (matchesOfficialDomain(host, expectedDomains)) {
+          return {
+            raw_url: rawUrl,
+            host,
+            official_expected: expectedDomains.join(", "),
+            status: "verified_official",
+            points: 0,
+            detail: `Verified official domain '${host}' (matches trusted ${relevantBrands.join(", ").toUpperCase()} registry)`
+          };
         } else {
-          score += 30;
-          flags.push("OTP / verification code reference detected — never share OTPs with callers or links.");
-        }
-      }
-      if (hasParcelOrFee) {
-        score += 25;
-        flags.push("Parcel / courier / customs fee wording detected — common smishing lure.");
-      }
-      if (hasRewardOrJob) {
-        score += 25;
-        flags.push("Unrealistic reward, prize, or easy-money lure detected.");
-      }
-
-      const domains = extractDomains(messageText);
-      for (const dom of domains) {
-        let matchedBrand = null;
-        let isOfficial = false;
-
-        for (const [brand, officialList] of Object.entries(OFFICIAL_DOMAINS)) {
-          if (lower.includes(brand) || dom.includes(brand)) {
-            matchedBrand = brand;
-            if (officialList.some((off) => dom === off || dom.endsWith("." + off))) {
-              isOfficial = true;
-            }
-          }
-        }
-
-        if (dom.endsWith(".example") || dom.endsWith(".tk") || dom.endsWith(".ml") || dom.endsWith(".top") || dom.includes("-")) {
-          score += 20;
-        }
-
-        if (matchedBrand && !isOfficial) {
-          score += 30;
-          domainChecks.push(`${dom} — Unverified/lookalike domain mentioning "${matchedBrand.toUpperCase()}" (Official: ${OFFICIAL_DOMAINS[matchedBrand].join(", ")})`);
-        } else if (isOfficial) {
-          score = Math.max(0, score - 15);
-          domainChecks.push(`${dom} — Matches known official domain`);
-        } else {
-          domainChecks.push(`${dom} — Domain not in local official list; verify carefully before opening`);
+          const extraTldNote = SUSPICIOUS_TLDS.some((t) => host.endsWith(t))
+            ? " and uses a high-risk domain extension"
+            : "";
+          return {
+            raw_url: rawUrl,
+            host,
+            official_expected: expectedDomains.join(", "),
+            status: "impersonation",
+            points: 4,
+            detail: `FAKE / IMPERSONATION LINK '${host}'${extraTldNote} — claims ${relevantBrands.join(", ").toUpperCase()}, whose actual official domain is ${expectedDomains.join(", ")} (+4)`
+          };
         }
       }
 
-      if (domains.length === 0 && /\b(http|https|www\.|click here|link)\b/i.test(messageText)) {
-        score += 15;
-        flags.push("Link reference found without a clear full domain.");
+      if (matchedBrand) {
+        return {
+          raw_url: rawUrl,
+          host,
+          official_expected: OFFICIAL_DOMAINS[matchedBrand].join(", "),
+          status: "verified_official",
+          points: 0,
+          detail: `Verified official domain '${host}' (${matchedBrand.toUpperCase()})`
+        };
       }
 
-      score = Math.min(100, Math.max(0, score));
-
-      let verdict = "Low Risk";
-      if (score >= 65) {
-        verdict = "High Risk";
-      } else if (score >= 30) {
-        verdict = "Medium Risk";
+      if (SUSPICIOUS_TLDS.some((t) => host.endsWith(t))) {
+        return {
+          raw_url: rawUrl,
+          host,
+          official_expected: "Not in verified registry",
+          status: "unverified_risky",
+          points: 3,
+          detail: `Unverified link '${host}' uses a high-risk domain extension (+3)`
+        };
       }
-
-      if (score >= 65) {
-        recommendations.push("Do NOT click any links, download attachments, or reply with personal/OTP details.");
-        recommendations.push("Check your bank, courier, or service provider using their official app or website directly.");
-      } else if (score >= 30) {
-        recommendations.push("Verify the sender and domain independently before taking any action or paying fees.");
-      } else {
-        recommendations.push("No strong scam indicators found, but always double-check URLs and sender authenticity.");
-      }
-
-      const lines = messageText
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line, idx) => `Line ${idx + 1}: ${line}`);
 
       return {
-        verdict,
-        risk_score: score,
-        summary:
-          score >= 65
-            ? "Strong scam/phishing signals were detected in this message."
-            : score >= 30
-            ? "Some suspicious elements were found; verify independently before trusting."
-            : "Few or no scam indicators were detected in this message.",
-        patterns: flags.length ? flags : ["No high-risk scam patterns triggered."],
-        domains: domainChecks.length ? domainChecks : ["No domains detected in message."],
-        lines,
-        recommendations
+        raw_url: rawUrl,
+        host,
+        official_expected: "Not in trusted directory",
+        status: "unverified",
+        points: 1,
+        detail: `Unverified external link '${host}' — not in trusted official directory (+1)`
       };
     }
 
-    function setBadgeStyle(verdictLabel, score) {
-      verdictBadge.classList.remove("high", "medium", "low");
-      const text = String(verdictLabel || "").toLowerCase();
-      const numScore = Number(score);
-
-      if (text.includes("high") || (!Number.isNaN(numScore) && numScore >= 65)) {
-        verdictBadge.classList.add("high");
-      } else if (text.includes("low") || (!Number.isNaN(numScore) && numScore < 30)) {
-        verdictBadge.classList.add("low");
-      } else {
-        verdictBadge.classList.add("medium");
+    function buildSafeSteps(verdict, categoryHits, linkReports) {
+      const steps = [
+        "Never click links directly inside SMS or WhatsApp—type the verified official domain manually or use the official app.",
+        "Cross-check alerts via the official helpline printed on the back of your bank card, utility bill, or government portal."
+      ];
+      if (linkReports.some((r) => r.status === "impersonation")) {
+        steps.unshift("STOP: The link in this message does NOT match the actual official domain of the organization it impersonates.");
       }
+      if (categoryHits.has("Requested Action")) {
+        steps.push("Never share OTP, UPI PIN, or CVV, and never approve an incoming UPI collect request to receive money.");
+      }
+      if (verdict.startsWith("Definite Scam")) {
+        steps.push("Report fraudulent numbers and links on Chakshu (sancharsaathi.gov.in) or call India's Cybercrime Helpline 1930.");
+      }
+      return steps;
     }
 
-    function renderListSection(title, items) {
-      if (!items) return;
-      const arr = Array.isArray(items) ? items : [items];
-      if (arr.length === 0) return;
+    function analyzeMessage(message, sender = "") {
+      const lines = message.split(/\r?\n/);
+      const fullLower = message.toLowerCase();
+      const messageBrands = detectClaimedBrands(message);
 
-      const section = document.createElement("div");
-      section.className = "section";
+      const isDeliveryOtpContext =
+        /\b(out for delivery|delivery agent|package|parcel|order\s*#?\w+|upon receiving|doorstep)\b/i.test(fullLower) &&
+        /\b(upon receiving|after delivery|delivery agent|open box)\b/i.test(fullLower) &&
+        !/\b(bank|upi pin|mpin|cvv|kyc|account blocked|suspended|http|https|www\.)\b/i.test(fullLower);
 
-      const h3 = document.createElement("h3");
-      h3.textContent = title;
-      section.appendChild(h3);
+      let score = 0;
+      const lineBreakdown = [];
+      const categoryHits = new Set();
+      const linkReports = [];
 
-      const ul = document.createElement("ul");
-      arr.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = typeof item === "object" ? JSON.stringify(item) : String(item);
-        ul.appendChild(li);
+      const senderClean = (sender || "").trim();
+      if (senderClean) {
+        const is10Digit = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(senderClean);
+        const claimsInstitution =
+          messageBrands.length > 0 ||
+          /\b(bank|police|cyber|tax|electricity|customs|post|rto|challan)\b/i.test(message);
+
+        if (is10Digit && claimsInstitution) {
+          score += 3;
+          categoryHits.add("Sender Consistency");
+          lineBreakdown.push({
+            line_no: 0,
+            text: `Sender: ${senderClean}`,
+            flagged: true,
+            notes: [`Personal 10-digit mobile number '${senderClean}' is impersonating an official institution (+3)`]
+          });
+        }
+      }
+
+      lines.forEach((rawLine, index) => {
+        const lineText = rawLine.trim();
+        if (!lineText) return;
+
+        const lineNo = index + 1;
+        const lowerLine = lineText.toLowerCase();
+        const lineFindings = [];
+        const infoNotes = [];
+
+        // 1. Intent & Emotional Triggers
+        const strongPressure = lowerLine.match(
+          /\b(urgent|immediately|tonight|within \d+ hours?|24 hours|last warning|final notice|account (?:will be |is )?(?:blocked|suspended|deactivated|frozen)|legal action|warrant|arrest)\b/g
+        ) || [];
+        const threatToday =
+          /\btoday\b/.test(lowerLine) &&
+          /\b(blocked|suspended|deactivated|frozen|expired|overdue|penalty|fine|disconnected|last chance|final)\b/.test(lowerLine);
+
+        if (strongPressure.length > 0 || threatToday) {
+          const triggers = Array.from(
+            new Set([...strongPressure, ...(threatToday ? ["today (with deadline/threat)"] : [])])
+          );
+          score += 2;
+          categoryHits.add("Intent & Emotional Triggers");
+          lineFindings.push(`Urgency/pressure trigger (${triggers.join(", ")}) (+2)`);
+        } else if (/\btoday\b/.test(lowerLine)) {
+          infoNotes.push("Mentions 'today' in a routine scheduling context (+0)");
+        }
+
+        const greedMatches = lowerLine.match(
+          /\b(congratulations|won|winner|prize|lottery|cashback|gift card|free money|part[- ]?time job|earn \d+|daily income|work from home)\b/g
+        );
+        if (greedMatches) {
+          score += 2;
+          categoryHits.add("Intent & Emotional Triggers");
+          lineFindings.push(`Reward/job payout lure (${Array.from(new Set(greedMatches)).join(", ")}) (+2)`);
+        }
+
+        const authorityMatches = lowerLine.match(
+          /\b(police|cyber crime|cbi|customs|income tax|rbi|court|electricity board|tneb|post office|rto|traffic police)\b/g
+        );
+        if (authorityMatches) {
+          score += 1;
+          categoryHits.add("Intent & Emotional Triggers");
+          lineFindings.push(`Authority claim (${Array.from(new Set(authorityMatches)).join(", ")}) (+1)`);
+        }
+
+        // 2. Requested Action
+        const actionMatches = lowerLine.match(
+          /\b(share (?:your )?otp|enter otp|send otp|upi pin|mpin|cvv|atm pin|approve (?:collect|request)|install (?:the )?app|\.apk|download app|click (?:the )?(?:link|here)|call (?:this number|now)|pay (?:now|fee|fine|penalty))\b/g
+        );
+        if (actionMatches) {
+          const otpOnlyInDelivery =
+            isDeliveryOtpContext &&
+            actionMatches.every((m) => /^(share otp|share your otp|send otp|enter otp)/.test(m));
+
+          if (otpOnlyInDelivery) {
+            infoNotes.push("Doorstep delivery OTP note — verify code matches your official order app (+0)");
+          } else {
+            score += 3;
+            categoryHits.add("Requested Action");
+            lineFindings.push(`High-risk requested action (${Array.from(new Set(actionMatches)).join(", ")}) (+3)`);
+          }
+        }
+
+        if (/\.apk\b/.test(lowerLine)) {
+          score += 2;
+          categoryHits.add("Requested Action");
+          lineFindings.push("Direct Android .apk installer reference (+2)");
+        }
+
+        // 3. Link & Domain Verification
+        const urls = findUrls(lineText);
+        for (const u of urls) {
+          const linkRes = verifyLink(u, messageBrands);
+          linkReports.push(linkRes);
+          score += linkRes.points;
+          if (linkRes.points > 0) {
+            categoryHits.add("Link & Domain Inspection");
+            lineFindings.push(linkRes.detail);
+          } else {
+            infoNotes.push(linkRes.detail);
+          }
+        }
+
+        // 4. Known Scam Templates
+        if (/\b(kyc|re-?kyc|update kyc|pan card|aadhaar)\b/.test(lowerLine)) {
+          score += 2;
+          categoryHits.add("Known Scam Templates");
+          lineFindings.push("Fake KYC / identity update template (+2)");
+        }
+
+        if (/\b(electricity|power supply|bill unpaid|disconnected tonight|meter)\b/.test(lowerLine)) {
+          score += 2;
+          categoryHits.add("Known Scam Templates");
+          lineFindings.push("Electricity disconnection threat template (+2)");
+        }
+
+        if (/\b(customs|undelivered|package on hold|parcel on hold|airway bill|clearance fee)\b/.test(lowerLine)) {
+          score += 2;
+          categoryHits.add("Known Scam Templates");
+          lineFindings.push("Courier / customs parcel hold template (+2)");
+        }
+
+        if (/\b(challan|traffic fine|e-?challan|rto violation|vehicle penalty)\b/.test(lowerLine)) {
+          score += 2;
+          categoryHits.add("Known Scam Templates");
+          lineFindings.push("Fake traffic e-challan template (+2)");
+        }
+
+        lineBreakdown.push({
+          line_no: lineNo,
+          text: lineText,
+          flagged: lineFindings.length > 0,
+          notes: lineFindings.length > 0 ? [...lineFindings, ...infoNotes] : infoNotes.length > 0 ? infoNotes : ["No threat indicators detected on this line."]
+        });
       });
 
-      section.appendChild(ul);
-      detailsContainer.appendChild(section);
+      let verdict = "Likely Legitimate (Low Risk)";
+      if (score >= 5) {
+        verdict = "Definite Scam (High Risk)";
+      } else if (score >= 2) {
+        verdict = "Suspicious (Medium Risk)";
+      }
+
+      return {
+        verdict,
+        score,
+        link_reports: linkReports,
+        line_breakdown: lineBreakdown,
+        safe_steps: buildSafeSteps(verdict, categoryHits, linkReports)
+      };
     }
 
-    function renderResult(data) {
-      lastResult = data;
+    // UI Bindings
+    const form = document.getElementById("intel-form");
+    const senderInput = document.getElementById("sender-input");
+    const messageInput = document.getElementById("message-input");
+    const clearBtn = document.getElementById("clear-btn");
+    const copyBtn = document.getElementById("copy-btn");
+    const errorBanner = document.getElementById("error-banner");
+    const resultsSection = document.getElementById("results-section");
+    const scoreReadout = document.getElementById("score-readout");
+    const verdictBadge = document.getElementById("verdict-badge");
+    const meterFill = document.getElementById("meter-fill");
+    const domainSection = document.getElementById("domain-section");
+    const domainGrid = document.getElementById("domain-grid");
+    const lineList = document.getElementById("line-list");
+    const stepsList = document.getElementById("steps-list");
+    const rawJson = document.getElementById("raw-json");
+
+    let lastReport = null;
+
+    function renderReport(report) {
+      lastReport = report;
       copyBtn.disabled = false;
-      detailsContainer.innerHTML = "";
 
-      verdictBadge.textContent = String(data.verdict || "Analyzed");
-      setBadgeStyle(data.verdict, data.risk_score);
+      scoreReadout.textContent = `THREAT SCORE: ${report.score} / 10+`;
+      verdictBadge.className = "verdict-badge";
+      const pct = Math.min(100, Math.max(8, report.score * 10));
+      meterFill.style.width = `${pct}%`;
 
-      scoreDisplay.textContent =
-        data.risk_score !== undefined && data.risk_score !== null
-          ? `Risk Score: ${data.risk_score}/100`
-          : "";
+      if (report.score >= 5) {
+        verdictBadge.classList.add("high");
+        verdictBadge.textContent = `🚨 ${report.verdict}`;
+        meterFill.style.backgroundColor = "var(--red-danger)";
+      } else if (report.score >= 2) {
+        verdictBadge.classList.add("medium");
+        verdictBadge.textContent = `⚠️ ${report.verdict}`;
+        meterFill.style.backgroundColor = "var(--amber-warn)";
+      } else {
+        verdictBadge.classList.add("low");
+        verdictBadge.textContent = `✅ ${report.verdict}`;
+        meterFill.style.backgroundColor = "var(--green-code)";
+      }
 
-      summaryText.textContent = data.summary || "";
+      // Domain Comparison Cards
+      domainGrid.innerHTML = "";
+      if (report.link_reports.length === 0) {
+        domainSection.style.display = "none";
+      } else {
+        domainSection.style.display = "block";
+        report.link_reports.forEach((lr) => {
+          const card = document.createElement("div");
+          const isVerified = lr.status === "verified_official";
+          const isDanger = lr.status === "impersonation" || lr.status === "fake_or_hidden";
+          card.className = `domain-card ${isVerified ? "verified" : isDanger ? "danger" : "warn"}`;
 
-      renderListSection("Detected Patterns / Flags", data.patterns);
-      renderListSection("Links & Domain Verification", data.domains);
-      renderListSection("Line-by-Line Breakdown", data.lines);
-      renderListSection("Recommended Next Steps", data.recommendations);
+          const statusTag = isVerified
+            ? `<span class="tag-ok">[VERIFIED OFFICIAL]</span>`
+            : isDanger
+            ? `<span class="tag-flag">[FAKE / SPOOF DETECTED]</span>`
+            : `<span style="color: var(--amber-warn); font-family: var(--font-mono); font-weight: 700;">[UNVERIFIED DOMAIN]</span>`;
 
-      rawJson.textContent = JSON.stringify(data, null, 2);
-      resultCard.style.display = "block";
+          card.innerHTML = `
+            <div>${statusTag}</div>
+            <div class="domain-compare-row">
+              <div class="domain-box">
+                <span class="domain-box-label">Extracted Message Host</span>
+                <span style="color: ${isVerified ? "var(--green-code)" : "var(--red-danger)"};">${lr.host}</span>
+              </div>
+              <div class="domain-box">
+                <span class="domain-box-label">Actual Official Domain(s)</span>
+                <span style="color: var(--blue-bright);">${lr.official_expected}</span>
+              </div>
+            </div>
+            <div class="domain-detail">${lr.detail}</div>
+          `;
+          domainGrid.appendChild(card);
+        });
+      }
+
+      // Line-by-Line Breakdown
+      lineList.innerHTML = "";
+      report.line_breakdown.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = `line-item ${item.flagged ? "flagged" : ""}`;
+
+        const tagHtml = item.flagged
+          ? `<span class="tag-flag">[FLAG] L${item.line_no}:</span>`
+          : `<span class="tag-ok">[OK] L${item.line_no}:</span>`;
+
+        const notesHtml = item.notes.map((n) => `<li>${n}</li>`).join("");
+
+        div.innerHTML = `
+          <div class="line-top">
+            ${tagHtml}
+            <span class="line-raw">${item.text}</span>
+          </div>
+          <ul class="line-notes">${notesHtml}</ul>
+        `;
+        lineList.appendChild(div);
+      });
+
+      // Safe Countermeasures
+      stepsList.innerHTML = report.safe_steps.map((s) => `<li>${s}</li>`).join("");
+      rawJson.textContent = JSON.stringify(report, null, 2);
+      resultsSection.style.display = "block";
     }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        senderInput.value = chip.dataset.sender || "";
+        messageInput.value = chip.dataset.sample || "";
+        errorBanner.style.display = "none";
+        renderReport(analyzeMessage(messageInput.value, senderInput.value));
+      });
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      hideError();
-
-      const text = input.value.trim();
-      if (!text) {
-        showError("Please enter or paste a message or link before analyzing.");
+      const msg = messageInput.value.trim();
+      if (!msg) {
+        errorBanner.textContent = "ERROR: Payload buffer is empty. Paste a message or link to inspect.";
+        errorBanner.style.display = "block";
         return;
       }
+      errorBanner.style.display = "none";
+      renderReport(analyzeMessage(msg, senderInput.value));
+    });
 
-      analyzeBtn.disabled = true;
-      analyzeBtn.textContent = "Analyzing...";
+    clearBtn.addEventListener("click", () => {
+      senderInput.value = "";
+      messageInput.value = "";
+      lastReport = null;
+      copyBtn.disabled = true;
+      errorBanner.style.display = "none";
+      resultsSection.style.display = "none";
+    });
 
+    copyBtn.addEventListener("click", async () => {
+      if (!lastReport) return;
       try {
-        const payload = analyzeInBrowser(text);
-        renderResult(payload);
-      } catch (err) {
-        showError(err.message || "Unable to analyze message.");
-      } finally {
-        analyzeBtn.disabled = false;
-        analyzeBtn.textContent = "Analyze Message";
+        await navigator.clipboard.writeText(JSON.stringify(lastReport, null, 2));
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "COPIED TO CLIPBOARD";
+        setTimeout(() => (copyBtn.textContent = prev), 1500);
+      } catch {
+        errorBanner.textContent = "ERROR: Clipboard permission denied by browser.";
+        errorBanner.style.display = "block";
       }
     });
   </script>
