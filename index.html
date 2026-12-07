@@ -304,8 +304,8 @@
     }
 
     .results-card {
-      scroll-margin-top: 84px;
       display: none;
+      scroll-margin-top: 84px;
       background-color: var(--white);
       border: 1px solid #D7E0EC;
       border-radius: var(--radius-lg);
@@ -440,7 +440,8 @@
 
     .steps-list { margin: 0; padding-left: 20px; }
     .steps-list li { margin-bottom: 8px; font-size: 0.92rem; color: var(--navy); }
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
 
     .feature-card {
       background-color: var(--white);
@@ -474,8 +475,7 @@
     .footer-brand { font-family: var(--font-heading); font-weight: 700; color: var(--white); }
 
     @media (max-width: 640px) {
-      .scanner-panel, .results-card {
-      scroll-margin-top: 84px; padding: 16px; }
+      .scanner-panel, .results-card { padding: 16px; }
       .btn-primary-teal, .btn-secondary-ghost { width: 100%; }
     }
   </style>
@@ -576,7 +576,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           <h2>Recommended Countermeasures</h2>
           <ul id="steps-list" class="steps-list"></ul>
         </div>
-</section>
+      </section>
 
       <section id="how-it-works" class="features-grid" aria-label="How ALETRO works">
         <article class="feature-card">
@@ -589,7 +589,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         </article>
         <article class="feature-card">
           <h2>Line-by-Line Forensics</h2>
-          <p>Shows line-by-line findings, recommended countermeasures, and structured JSON telemetry so you can review every signal clearly.</p>
+          <p>Shows line-by-line findings and recommended countermeasures so you can review every signal clearly.</p>
         </article>
       </section>
     </div>
@@ -978,7 +978,8 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       });
 
       stepsList.innerHTML = report.safe_steps.map((s) => `<li>${s}</li>`).join("");
-      resultsSection.style.display = "block";`n      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      resultsSection.style.display = "block";
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     document.querySelectorAll(".sample-btn").forEach((btn) => {
