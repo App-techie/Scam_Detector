@@ -584,7 +584,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         <div class="actions">
           <button type="submit" class="btn-primary">EXECUTE THREAT SCAN</button>
           <button type="button" class="btn-secondary" id="clear-btn">RESET TERMINAL</button>
-          <button type="button" class="btn-secondary" id="copy-btn" disabled>COPY JSON REPORT</button>
+          <button type="button" class="btn-secondary" id="copy-btn">COPY JSON REPORT</button>
         </div>
       </form>
     </section>
@@ -1133,7 +1133,11 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     });
 
     copyBtn.addEventListener("click", async () => {
-      if (!lastReport) return;
+      if (!lastReport) {
+        errorBanner.textContent = "Run a threat scan first to generate a JSON report.";
+        errorBanner.style.display = "block";
+        return;
+      }
       try {
         await navigator.clipboard.writeText(JSON.stringify(lastReport, null, 2));
         const prev = copyBtn.textContent;
