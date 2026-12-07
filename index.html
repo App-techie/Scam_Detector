@@ -304,6 +304,7 @@
     }
 
     .results-card {
+      scroll-margin-top: 84px;
       display: none;
       background-color: var(--white);
       border: 1px solid #D7E0EC;
@@ -473,7 +474,8 @@
     .footer-brand { font-family: var(--font-heading); font-weight: 700; color: var(--white); }
 
     @media (max-width: 640px) {
-      .scanner-panel, .results-card { padding: 16px; }
+      .scanner-panel, .results-card {
+      scroll-margin-top: 84px; padding: 16px; }
       .btn-primary-teal, .btn-secondary-ghost { width: 100%; }
     }
   </style>
@@ -976,7 +978,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       });
 
       stepsList.innerHTML = report.safe_steps.map((s) => `<li>${s}</li>`).join("");
-      resultsSection.style.display = "block";
+      resultsSection.style.display = "block";`n      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     document.querySelectorAll(".sample-btn").forEach((btn) => {
