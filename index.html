@@ -584,7 +584,6 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         <div class="actions">
           <button type="submit" class="btn-primary">EXECUTE THREAT SCAN</button>
           <button type="button" class="btn-secondary" id="clear-btn">RESET TERMINAL</button>
-          <button type="button" class="btn-secondary" id="copy-btn">COPY JSON REPORT</button>
         </div>
       </form>
     </section>
@@ -1001,7 +1000,6 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     const senderInput = document.getElementById("sender-input");
     const messageInput = document.getElementById("message-input");
     const clearBtn = document.getElementById("clear-btn");
-    const copyBtn = document.getElementById("copy-btn");
     const errorBanner = document.getElementById("error-banner");
     const resultsSection = document.getElementById("results-section");
     const scoreReadout = document.getElementById("score-readout");
@@ -1017,7 +1015,6 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
     function renderReport(report) {
       lastReport = report;
-      copyBtn.disabled = false;
 
       scoreReadout.textContent = `THREAT SCORE: ${report.score} / 10+`;
       verdictBadge.className = "verdict-badge";
@@ -1127,26 +1124,8 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       senderInput.value = "";
       messageInput.value = "";
       lastReport = null;
-      copyBtn.disabled = true;
       errorBanner.style.display = "none";
       resultsSection.style.display = "none";
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      if (!lastReport) {
-        errorBanner.textContent = "Run a threat scan first to generate a JSON report.";
-        errorBanner.style.display = "block";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(lastReport, null, 2));
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "COPIED TO CLIPBOARD";
-        setTimeout(() => (copyBtn.textContent = prev), 1500);
-      } catch {
-        errorBanner.textContent = "ERROR: Clipboard permission denied by browser.";
-        errorBanner.style.display = "block";
-      }
     });
   </script>
 </body>
