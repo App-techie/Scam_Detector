@@ -1188,5 +1188,47 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   });
 })();
 </script>
+<script>
+/* ALETRO_UPI_APK_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function scoreUpiAndApk(text) {
+    let extra = 0;
+    const findings = [];
+    const upiMatches = text.match(/upi:\/\/pay\?[^\s"'<>]+/gi) || [];
+    if (upiMatches.length > 0) {
+      extra += 3;
+      findings.push(`Direct UPI payment URI detected (${upiMatches.length} link(s)) — verify merchant name and never approve collect requests to receive funds (+3)`);
+    }
+    const apkMatches = text.match(/(?:https?:\/\/\S+|www\.\S+|\S+\.apk\b)/gi) || [];
+    const directApk = apkMatches.filter((u) => /\.apk(?:[/?#]|$)/i.test(u));
+    if (directApk.length > 0) {
+      extra += 4;
+      findings.push(`Direct APK download link detected (${directApk.join(", ")}) — sideloaded apps outside official app stores frequently carry spyware/SMS stealers (+4)`);
+    }
+    return { extra, findings };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, findings } = scoreUpiAndApk(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[UPI / APK Payload Check]",
+        flagged: true,
+        notes: findings
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>
 </html>
