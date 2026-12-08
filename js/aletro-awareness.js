@@ -136,8 +136,8 @@
     if (!st) {
       st = document.createElement("style");
       st.id = "aletro-nav-sync-style";
-      document.head.appendChild(st);
     }
+    (document.body || document.head).appendChild(st);
     st.textContent =
       "html, body {" +
       "  background-color: #060D1C !important;" +
@@ -148,6 +148,10 @@
       "}" +
       "header, main, section, footer {" +
       "  box-sizing: border-box !important;" +
+      "}" +
+      "main {" +
+      "  padding-bottom: 0 !important;" +
+      "  margin-bottom: 0 !important;" +
       "}" +
       "header {" +
       "  padding-left: 48px !important;" +
@@ -208,183 +212,161 @@
       "  box-sizing: border-box !important;" +
       "  min-width: 0 !important;" +
       "}" +
-      ".aletro-equal-band {" +
+      "body .aletro-equal-band {" +
+      "  display: block !important;" +
       "  width: 100% !important;" +
       "  max-width: none !important;" +
       "  margin: 0 !important;" +
-      "  padding: 36px 48px !important;" +
+      "  padding: 40px 48px !important;" +
       "  border-left: none !important;" +
       "  border-right: none !important;" +
+      "  border-radius: 0 !important;" +
       "  color: #E2E8F0 !important;" +
       "}" +
-      "#aletro-hiw-enhanced {" +
+      "body #aletro-hiw-enhanced {" +
       "  background: linear-gradient(180deg, #071022 0%, #0B162C 100%) !important;" +
       "  border-top: 1px solid #1E293B !important;" +
       "  border-bottom: none !important;" +
       "}" +
-      "#aletro-about-us-section {" +
+      "body #aletro-about-us-section {" +
       "  background: #091122 !important;" +
       "  border-top: 1px solid #1E293B !important;" +
       "  border-bottom: 1px solid #1E293B !important;" +
-      "  border-radius: 0 !important;" +
       "  overflow: hidden !important;" +
       "  transition: background 0.2s ease !important;" +
       "}" +
-      ".aletro-equal-inner {" +
+      "body .aletro-equal-inner {" +
+      "  width: 100% !important;" +
       "  max-width: 1240px !important;" +
       "  margin: 0 auto !important;" +
+      "  padding: 0 !important;" +
       "}" +
-      ".aletro-equal-header {" +
+      "body .aletro-equal-header {" +
       "  display: flex !important;" +
       "  justify-content: space-between !important;" +
       "  align-items: center !important;" +
       "  gap: 16px !important;" +
-      "  margin-bottom: 20px !important;" +
+      "  min-height: 34px !important;" +
+      "  margin: 0 0 22px 0 !important;" +
+      "  padding: 0 !important;" +
       "  flex-wrap: wrap !important;" +
       "}" +
-      ".aletro-equal-grid {" +
+      "body .aletro-equal-grid {" +
       "  display: grid !important;" +
       "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
-      "  gap: 20px !important;" +
+      "  gap: 22px !important;" +
       "  width: 100% !important;" +
+      "  margin: 0 !important;" +
+      "  padding: 0 !important;" +
       "  align-items: stretch !important;" +
       "}" +
       "@media (max-width: 900px) {" +
-      "  .aletro-equal-grid { grid-template-columns: 1fr !important; }" +
-      "  .aletro-equal-band { padding: 28px 20px !important; }" +
+      "  body .aletro-equal-grid { grid-template-columns: 1fr !important; }" +
+      "  body .aletro-equal-band { padding: 28px 20px !important; }" +
       "  header { padding-left: 20px !important; padding-right: 20px !important; }" +
       "}" +
-      ".aletro-hiw-step {" +
-      "  position: relative;" +
-      "  display: flex;" +
-      "  flex-direction: column;" +
-      "  justify-content: space-between;" +
-      "  gap: 12px;" +
-      "  padding: 18px 20px;" +
-      "  border-radius: 12px;" +
-      "  background: #0F1A30;" +
-      "  border: 1px solid #1E293B;" +
-      "  border-left: 3px solid #334155;" +
-      "  cursor: pointer;" +
-      "  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;" +
+      "body .aletro-equal-card {" +
+      "  display: flex !important;" +
+      "  flex-direction: column !important;" +
+      "  justify-content: space-between !important;" +
+      "  gap: 14px !important;" +
+      "  min-height: 196px !important;" +
+      "  padding: 20px 22px !important;" +
+      "  margin: 0 !important;" +
+      "  border-radius: 12px !important;" +
+      "  background: #0F1A30 !important;" +
+      "  border: 1px solid #1E293B !important;" +
+      "  border-left: 3px solid #334155 !important;" +
+      "  cursor: pointer !important;" +
+      "  overflow-wrap: break-word !important;" +
+      "  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease !important;" +
       "}" +
-      ".aletro-hiw-step:hover {" +
-      "  transform: translateY(-2px);" +
-      "  border-color: rgba(45, 212, 191, 0.55);" +
-      "  border-left-color: #2DD4BF;" +
-      "  background: #13223E;" +
+      "body .aletro-equal-card:hover {" +
+      "  transform: translateY(-2px) !important;" +
+      "  border-color: rgba(45, 212, 191, 0.55) !important;" +
+      "  border-left-color: #2DD4BF !important;" +
+      "  background: #13223E !important;" +
       "}" +
-      ".aletro-hiw-step.is-active {" +
-      "  border-color: #2DD4BF;" +
-      "  border-left: 3px solid #5EEAD4;" +
-      "  background: #152646;" +
-      "  box-shadow: 0 10px 24px rgba(2, 8, 23, 0.35);" +
+      "body .aletro-equal-card.is-active," +
+      "body .aletro-equal-card.is-selected {" +
+      "  border-color: #2DD4BF !important;" +
+      "  border-left: 3px solid #5EEAD4 !important;" +
+      "  background: #152646 !important;" +
+      "  box-shadow: 0 10px 24px rgba(2, 8, 23, 0.35) !important;" +
       "}" +
-      ".aletro-hiw-num {" +
-      "  font-size: 0.72rem;" +
-      "  font-weight: 700;" +
-      "  letter-spacing: 0.06em;" +
-      "  color: #94A3B8;" +
+      "body .aletro-equal-kicker {" +
+      "  font-size: 0.72rem !important;" +
+      "  font-weight: 700 !important;" +
+      "  letter-spacing: 0.06em !important;" +
+      "  color: #94A3B8 !important;" +
       "}" +
-      ".aletro-hiw-step.is-active .aletro-hiw-num," +
-      ".aletro-hiw-step:hover .aletro-hiw-num {" +
-      "  color: #5EEAD4;" +
+      "body .aletro-equal-card.is-active .aletro-equal-kicker," +
+      "body .aletro-equal-card.is-selected .aletro-equal-kicker," +
+      "body .aletro-equal-card:hover .aletro-equal-kicker {" +
+      "  color: #5EEAD4 !important;" +
       "}" +
-      ".aletro-hiw-step-title {" +
-      "  font-size: 0.98rem;" +
-      "  font-weight: 700;" +
-      "  color: #F8FAFC;" +
-      "  margin: 0;" +
-      "  transition: color 0.16s ease;" +
+      "body .aletro-equal-card-title {" +
+      "  font-size: 0.98rem !important;" +
+      "  font-weight: 700 !important;" +
+      "  color: #F8FAFC !important;" +
+      "  margin: 0 !important;" +
+      "  transition: color 0.16s ease !important;" +
       "}" +
-      ".aletro-hiw-step.is-active .aletro-hiw-step-title," +
-      ".aletro-hiw-step:hover .aletro-hiw-step-title {" +
-      "  color: #5EEAD4;" +
+      "body .aletro-equal-card.is-active .aletro-equal-card-title," +
+      "body .aletro-equal-card.is-selected .aletro-equal-card-title," +
+      "body .aletro-equal-card:hover .aletro-equal-card-title {" +
+      "  color: #5EEAD4 !important;" +
       "}" +
-      ".aletro-hiw-step-copy {" +
-      "  margin: 0;" +
-      "  font-size: 0.84rem;" +
-      "  line-height: 1.58;" +
-      "  color: #CBD5E1;" +
+      "body .aletro-equal-card-copy {" +
+      "  margin: 0 !important;" +
+      "  font-size: 0.84rem !important;" +
+      "  line-height: 1.58 !important;" +
+      "  color: #CBD5E1 !important;" +
       "}" +
-      ".aletro-hiw-inspector {" +
-      "  margin-top: 20px;" +
-      "  padding: 16px 20px;" +
-      "  border-radius: 12px;" +
-      "  background: #081121;" +
-      "  border: 1px solid #1E293B;" +
-      "  display: grid;" +
-      "  grid-template-columns: repeat(2, minmax(0, 1fr));" +
-      "  gap: 20px;" +
-      "  align-items: center;" +
+      "body .aletro-equal-card-foot {" +
+      "  font-size: 0.74rem !important;" +
+      "  font-weight: 600 !important;" +
+      "  color: #5EEAD4 !important;" +
+      "}" +
+      "body .aletro-equal-bottom-bar {" +
+      "  width: 100% !important;" +
+      "  margin: 22px 0 0 0 !important;" +
+      "  padding: 16px 22px !important;" +
+      "  border-radius: 12px !important;" +
+      "  background: #081121 !important;" +
+      "  border: 1px solid #1E293B !important;" +
+      "}" +
+      "body .aletro-hiw-inspector {" +
+      "  display: grid !important;" +
+      "  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;" +
+      "  gap: 22px !important;" +
+      "  align-items: center !important;" +
+      "}" +
+      "body .aletro-about-footer-bar {" +
+      "  display: flex !important;" +
+      "  justify-content: space-between !important;" +
+      "  align-items: center !important;" +
+      "  gap: 22px !important;" +
+      "  flex-wrap: wrap !important;" +
       "}" +
       "@media (max-width: 900px) {" +
-      "  .aletro-hiw-inspector { grid-template-columns: 1fr; gap: 14px; }" +
+      "  body .aletro-hiw-inspector { grid-template-columns: 1fr !important; gap: 14px !important; }" +
       "}" +
-      ".aletro-about-pill {" +
-      "  padding: 6px 12px;" +
-      "  border-radius: 999px;" +
-      "  border: 1px solid rgba(94, 234, 212, 0.35);" +
-      "  background: #111D35;" +
-      "  color: #CBD5E1;" +
-      "  font-size: 0.78rem;" +
-      "  font-weight: 600;" +
-      "  cursor: pointer;" +
-      "  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;" +
+      "body .aletro-about-pill {" +
+      "  padding: 6px 12px !important;" +
+      "  border-radius: 999px !important;" +
+      "  border: 1px solid rgba(94, 234, 212, 0.35) !important;" +
+      "  background: #111D35 !important;" +
+      "  color: #CBD5E1 !important;" +
+      "  font-size: 0.78rem !important;" +
+      "  font-weight: 600 !important;" +
+      "  cursor: pointer !important;" +
+      "  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;" +
       "}" +
-      ".aletro-about-pill:hover, .aletro-about-pill.is-selected {" +
-      "  color: #5EEAD4;" +
-      "  border-color: #2DD4BF;" +
-      "  background: rgba(13, 148, 136, 0.2);" +
-      "}" +
-      ".aletro-about-card {" +
-      "  padding: 18px 20px;" +
-      "  border-radius: 12px;" +
-      "  background: #111D35;" +
-      "  border: 1px solid #1E293B;" +
-      "  cursor: pointer;" +
-      "  overflow-wrap: break-word;" +
-      "  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;" +
-      "}" +
-      ".aletro-about-card .aletro-card-title {" +
-      "  font-size: 0.94rem;" +
-      "  font-weight: 700;" +
-      "  color: #FFFFFF;" +
-      "  margin-bottom: 8px;" +
-      "  transition: color 0.16s ease;" +
-      "}" +
-      ".aletro-about-card .aletro-card-copy {" +
-      "  margin: 0;" +
-      "  font-size: 0.84rem;" +
-      "  line-height: 1.58;" +
-      "  color: #CBD5E1;" +
-      "  transition: color 0.16s ease;" +
-      "}" +
-      ".aletro-about-card:hover {" +
-      "  transform: translateY(-2px);" +
-      "  border-color: #2DD4BF;" +
-      "  background: #142442;" +
-      "}" +
-      ".aletro-about-card:hover .aletro-card-title, .aletro-about-card.is-selected .aletro-card-title {" +
-      "  color: #5EEAD4;" +
-      "}" +
-      ".aletro-about-card:hover .aletro-card-copy {" +
-      "  color: #E2E8F0;" +
-      "}" +
-      ".aletro-about-card.is-selected {" +
-      "  border-color: #2DD4BF;" +
-      "}" +
-      ".aletro-about-footer-bar {" +
-      "  margin-top: 20px;" +
-      "  padding: 16px 20px;" +
-      "  border-radius: 12px;" +
-      "  background: #111D35;" +
-      "  border: 1px solid #1E293B;" +
-      "  display: flex;" +
-      "  justify-content: space-between;" +
-      "  align-items: center;" +
-      "  gap: 20px;" +
-      "  flex-wrap: wrap;" +
+      "body .aletro-about-pill:hover, body .aletro-about-pill.is-selected {" +
+      "  color: #5EEAD4 !important;" +
+      "  border-color: #2DD4BF !important;" +
+      "  background: rgba(13, 148, 136, 0.2) !important;" +
       "}" +
       "footer {" +
       "  margin-top: 0 !important;" +
@@ -397,7 +379,7 @@
   }
 
   function hideLegacyHowItWorksAndGaps() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("section, div, main"));
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("section, div"));
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (!el || el.id === "aletro-hiw-enhanced" || el.id === "aletro-about-us-section" || el.contains(document.getElementById("aletro-hiw-enhanced"))) {
@@ -416,9 +398,9 @@
     for (var j = 0; j < allSections.length; j++) {
       var sec = allSections[j];
       if (sec.id === "aletro-hiw-enhanced" || sec.id === "aletro-about-us-section") continue;
-      var textLen = (sec.textContent || "").trim().length;
-      var rect = sec.getBoundingClientRect();
-      if (textLen === 0 && rect.height > 20) {
+      if (sec.querySelector("textarea, input, form")) continue;
+      var visibleText = (sec.innerText || sec.textContent || "").replace(/\s+/g, "");
+      if (visibleText.length === 0) {
         sec.classList.add("aletro-legacy-hiw-hidden");
       }
     }
@@ -446,49 +428,49 @@
     if (!existing) {
       existing = document.createElement("section");
       existing.id = "aletro-hiw-enhanced";
-      existing.className = "aletro-equal-band";
-      existing.innerHTML =
-        '<div class="aletro-equal-inner">' +
-        '  <div class="aletro-equal-header">' +
-        '    <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;letter-spacing:-0.01em;">How It Works</h2>' +
-        '    <span style="font-size:0.78rem;color:#94A3B8;">Select a pipeline stage to inspect a live sample &amp; rule</span>' +
-        "  </div>" +
-        '  <div class="aletro-equal-grid">' +
-        '    <div class="aletro-hiw-step is-active" data-hiw="domain">' +
-        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
-        '        <span class="aletro-hiw-num">01 // DOMAIN CHECK</span>' +
-        '        <h3 class="aletro-hiw-step-title">Official Domain Comparison</h3>' +
-        '        <p class="aletro-hiw-step-copy">Checks extracted URLs and hostnames offline against trusted domains for banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>' +
-        "      </div>" +
-        '      <div style="font-size:0.74rem;color:#5EEAD4;font-weight:600;">Inspect domain check -&gt;</div>' +
-        "    </div>" +
-        '    <div class="aletro-hiw-step" data-hiw="signals">' +
-        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
-        '        <span class="aletro-hiw-num">02 // SIGNAL SCAN</span>' +
-        '        <h3 class="aletro-hiw-step-title">Sender &amp; Threat Signals</h3>' +
-        '        <p class="aletro-hiw-step-copy">Inspects 10-digit personal numbers claiming institutional authority, urgency triggers, risky actions, APK mentions, and common scam templates.</p>' +
-        "      </div>" +
-        '      <div style="font-size:0.74rem;color:#5EEAD4;font-weight:600;">Inspect threat signals -&gt;</div>' +
-        "    </div>" +
-        '    <div class="aletro-hiw-step" data-hiw="forensics">' +
-        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
-        '        <span class="aletro-hiw-num">03 // CLEAR BREAKDOWN</span>' +
-        '        <h3 class="aletro-hiw-step-title">Line-by-Line Forensics</h3>' +
-        '        <p class="aletro-hiw-step-copy">Shows line-by-line findings and recommended countermeasures so you can review every signal clearly.</p>' +
-        "      </div>" +
-        '      <div style="font-size:0.74rem;color:#5EEAD4;font-weight:600;">Inspect line breakdown -&gt;</div>' +
-        "    </div>" +
-        "  </div>" +
-        '  <div id="aletro-hiw-inspector" class="aletro-hiw-inspector"></div>' +
-        "</div>";
-
-      if (aboutSec && aboutSec.parentElement) {
-        aboutSec.parentElement.insertBefore(existing, aboutSec);
-      } else {
-        document.body.appendChild(existing);
-      }
-      renderHiwInspector("domain");
     }
+    existing.className = "aletro-equal-band";
+    existing.innerHTML =
+      '<div class="aletro-equal-inner">' +
+      '  <div class="aletro-equal-header">' +
+      '    <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;letter-spacing:-0.01em;">How It Works</h2>' +
+      '    <span style="font-size:0.78rem;color:#94A3B8;">Select a pipeline stage to inspect a live sample &amp; rule</span>' +
+      "  </div>" +
+      '  <div class="aletro-equal-grid">' +
+      '    <div class="aletro-equal-card aletro-hiw-step is-active" data-hiw="domain">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">01 // DOMAIN CHECK</span>' +
+      '        <h3 class="aletro-equal-card-title">Official Domain Comparison</h3>' +
+      '        <p class="aletro-equal-card-copy">Checks extracted URLs and hostnames offline against trusted domains for banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Inspect domain check -&gt;</div>' +
+      "    </div>" +
+      '    <div class="aletro-equal-card aletro-hiw-step" data-hiw="signals">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">02 // SIGNAL SCAN</span>' +
+      '        <h3 class="aletro-equal-card-title">Sender &amp; Threat Signals</h3>' +
+      '        <p class="aletro-equal-card-copy">Inspects 10-digit personal numbers claiming institutional authority, urgency triggers, risky actions, APK mentions, and common scam templates.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Inspect threat signals -&gt;</div>' +
+      "    </div>" +
+      '    <div class="aletro-equal-card aletro-hiw-step" data-hiw="forensics">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">03 // CLEAR BREAKDOWN</span>' +
+      '        <h3 class="aletro-equal-card-title">Line-by-Line Forensics</h3>' +
+      '        <p class="aletro-equal-card-copy">Shows line-by-line findings and recommended countermeasures so you can review every signal clearly.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Inspect line breakdown -&gt;</div>' +
+      "    </div>" +
+      "  </div>" +
+      '  <div id="aletro-hiw-inspector" class="aletro-equal-bottom-bar aletro-hiw-inspector"></div>' +
+      "</div>";
+
+    if (aboutSec && aboutSec.parentElement) {
+      aboutSec.parentElement.insertBefore(existing, aboutSec);
+    } else if (!existing.parentElement) {
+      document.body.appendChild(existing);
+    }
+    renderHiwInspector("domain");
 
     if (!existing.dataset.hiwBound) {
       existing.dataset.hiwBound = "1";
@@ -622,52 +604,63 @@
     if (!sec) {
       sec = document.createElement("section");
       sec.id = "aletro-about-us-section";
-      sec.className = "aletro-equal-band";
-      sec.innerHTML =
-        '<div class="aletro-equal-inner">' +
-        '  <div class="aletro-equal-header">' +
-        '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-        '      <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;letter-spacing:-0.01em;">About ALETRO</h2>' +
-        '      <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
-        '      <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
-        '      <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
-        "    </div>" +
-        '    <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
-        "  </div>" +
-        '  <div class="aletro-equal-grid">' +
-        '    <div class="aletro-about-card is-selected" data-pillar="who">' +
-        '      <div class="aletro-card-title">Who Are We</div>' +
-        '      <p class="aletro-card-copy">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
-        "    </div>" +
-        '    <div class="aletro-about-card" data-pillar="why">' +
-        '      <div class="aletro-card-title">Why We Are Here</div>' +
-        '      <p class="aletro-card-copy">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
-        "    </div>" +
-        '    <div class="aletro-about-card" data-pillar="what">' +
-        '      <div class="aletro-card-title">What We Will Do</div>' +
-        '      <p class="aletro-card-copy">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
-        "    </div>" +
-        "  </div>" +
-        '  <div class="aletro-about-footer-bar">' +
-        '    <span id="aletro-about-fun-note" style="font-size:0.82rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
-        '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-        '      <span style="font-size:0.78rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
-        '      <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
-        '      <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
-        '      <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
-        "    </div>" +
-        "  </div>" +
-        "</div>";
-
-      var footer = document.querySelector("footer");
-      if (footer && footer.parentElement) {
-        footer.parentElement.insertBefore(sec, footer);
-      } else {
-        document.body.appendChild(sec);
-      }
-    } else if (!sec.classList.contains("aletro-equal-band")) {
-      sec.classList.add("aletro-equal-band");
     }
+    sec.className = "aletro-equal-band";
+    sec.innerHTML =
+      '<div class="aletro-equal-inner">' +
+      '  <div class="aletro-equal-header">' +
+      '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+      '      <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;letter-spacing:-0.01em;">About ALETRO</h2>' +
+      '      <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
+      '      <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
+      '      <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
+      "    </div>" +
+      '    <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
+      "  </div>" +
+      '  <div class="aletro-equal-grid">' +
+      '    <div class="aletro-equal-card aletro-about-card is-selected" data-pillar="who">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">01 // MISSION</span>' +
+      '        <h3 class="aletro-equal-card-title">Who Are We</h3>' +
+      '        <p class="aletro-equal-card-copy">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Explore mission -&gt;</div>' +
+      "    </div>" +
+      '    <div class="aletro-equal-card aletro-about-card" data-pillar="why">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">02 // PURPOSE</span>' +
+      '        <h3 class="aletro-equal-card-title">Why We Are Here</h3>' +
+      '        <p class="aletro-equal-card-copy">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Explore purpose -&gt;</div>' +
+      "    </div>" +
+      '    <div class="aletro-equal-card aletro-about-card" data-pillar="what">' +
+      '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+      '        <span class="aletro-equal-kicker">03 // COMMITMENT</span>' +
+      '        <h3 class="aletro-equal-card-title">What We Will Do</h3>' +
+      '        <p class="aletro-equal-card-copy">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
+      "      </div>" +
+      '      <div class="aletro-equal-card-foot">Explore commitment -&gt;</div>' +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="aletro-equal-bottom-bar aletro-about-footer-bar">' +
+      '    <span id="aletro-about-fun-note" style="font-size:0.82rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
+      '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+      '      <span style="font-size:0.78rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
+      '      <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
+      '      <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
+      '      <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
+      "    </div>" +
+      "  </div>" +
+      "</div>";
+
+    var footer = document.querySelector("footer");
+    if (footer && footer.parentElement) {
+      footer.parentElement.insertBefore(sec, footer);
+    } else if (!sec.parentElement) {
+      document.body.appendChild(sec);
+    }
+
     bindAboutInteractiveEffect(sec);
     return sec;
   }
@@ -1018,5 +1011,9 @@
   } else {
     init();
   }
+  window.addEventListener("load", function () {
+    injectNavSyncStyles();
+    hideLegacyHowItWorksAndGaps();
+  });
   setTimeout(init, 600);
 })();
