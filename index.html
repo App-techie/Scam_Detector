@@ -535,6 +535,13 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
               <textarea id="message-input" placeholder="Paste full message text or suspicious URL here. Links are inspected offline without visiting them..."></textarea>
             </div>
           </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #243963;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+  <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:#F4F7FB;cursor:pointer;">
+    <input type="checkbox" id="trail-toggle" style="accent-color:#27D6C0;width:16px;height:16px;" />
+    <span>Cross-Channel Trail Mode (correlate multi-step scams across DM &rarr; SMS &rarr; UPI)</span>
+  </label>
+  <button type="button" id="clear-trail-btn" class="btn-secondary-ghost" style="padding:6px 12px;font-size:0.78rem;display:none;">Clear Trail (0)</button>
+</div>
           <div class="action-bar">
             <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
             <button type="button" class="btn-secondary-ghost" id="clear-btn">Reset Terminal</button>
@@ -1024,6 +1031,57 @@ const CONFUSABLE_MAP = { "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": 
 function normalizeConfusables(str) { return str.normalize("NFKC").split("").map((ch) => CONFUSABLE_MAP[ch] || ch).join(""); }
 function hasHomoglyphOrPunycode(rawHost, asciiHost) { return asciiHost.includes("xn--") || /[^\x00-\x7F]/.test(rawHost); }
 function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; const freq = {}; for (const ch of str) freq[ch] = (freq[ch] || 0) + 1; let h = 0; for (const n of Object.values(freq)) { const p = n / str.length; h -= p * Math.log2(p); } return h; }
+</script>
+<script>
+(function () {
+  let channelTrail = [];
+  const trailToggle = document.getElementById("trail-toggle");
+  const clearTrailBtn = document.getElementById("clear-trail-btn");
+  const formEl = document.getElementById("intel-form");
+  const msgEl = document.getElementById("message-input");
+  const sndEl = document.getElementById("sender-input");
+  if (!trailToggle || !formEl) return;
+
+  trailToggle.addEventListener("change", () => {
+    clearTrailBtn.style.display = trailToggle.checked ? "inline-block" : "none";
+    if (!trailToggle.checked) {
+      channelTrail = [];
+      clearTrailBtn.textContent = "Clear Trail (0)";
+    }
+  });
+
+  clearTrailBtn.addEventListener("click", () => {
+    channelTrail = [];
+    clearTrailBtn.textContent = "Clear Trail (0)";
+  });
+
+  formEl.addEventListener("submit", () => {
+    if (!trailToggle.checked) return;
+    const msg = (msgEl.value || "").trim();
+    if (!msg) return;
+    const snd = (sndEl.value || "").trim();
+    channelTrail.push({ sender: snd, message: msg, ts: Date.now() });
+    clearTrailBtn.textContent = `Clear Trail (${channelTrail.length})`;
+
+    if (channelTrail.length > 1) {
+      const combinedText = channelTrail.map((item, idx) => `[Step ${idx + 1}] ${item.message}`).join("\n");
+      const combinedSender = channelTrail.map((item) => item.sender).filter(Boolean).slice(-1)[0] || "";
+      const baseReport = analyzeMessage(combinedText, combinedSender);
+      const trailBonus = Math.min(3, channelTrail.length - 1);
+      baseReport.score += trailBonus;
+      baseReport.score_out_of_10 = Math.min(baseReport.score, 10);
+      if (baseReport.score >= 5) baseReport.verdict = "Definite Scam (High Risk)";
+      else if (baseReport.score >= 2) baseReport.verdict = "Suspicious (Medium Risk)";
+      baseReport.line_breakdown.unshift({
+        line_no: 0,
+        text: `Cross-Channel Trail (${channelTrail.length} linked steps)`,
+        flagged: true,
+        notes: [`Multi-channel escalation detected across ${channelTrail.length} sequential messages (+${trailBonus})`]
+      });
+      renderReport(baseReport);
+    }
+  });
+})();
 </script>
 </body>
 </html>
