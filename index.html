@@ -622,6 +622,12 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           <h2>Recommended Countermeasures</h2>
           <ul id="steps-list" class="steps-list"></ul>
         </div>
+      
+      <div id="aletro-explainability-card" class="results-card" style="display:none;border-left:5px solid #27D6C0;margin-top:18px;">
+        <h2 style="margin:0 0 8px;font-size:1.05rem;">Category Breakdown &amp; Explainability Summary</h2>
+        <p id="aletro-explain-lead" style="margin:0 0 12px;font-size:0.88rem;color:#4B5B73;"></p>
+        <div id="aletro-category-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+      </div>
       </section>
 
       <section id="how-it-works" class="features-grid" aria-label="How ALETRO works">
@@ -1504,6 +1510,46 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     });
   }
   syncStatus();
+})();
+</script>
+<script>
+/* ALETRO_EXPLAINABILITY_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  function buildCategories(report) {
+    const items = Array.isArray(report.line_breakdown) ? report.line_breakdown : [];
+    const links = Array.isArray(report.link_reports) ? report.link_reports : [];
+    const allNotes = items.flatMap((x) => Array.isArray(x.notes) ? x.notes : []).join(" ").toLowerCase();
+
+    const buckets = [
+      { name: "Domain, Homoglyph & Link Hygiene", hits: links.filter((l) => l.status && l.status !== "verified_official").length + (/homoglyph|punycode|entropy|hosted form|abused/i.test(allNotes) ? 1 : 0) },
+      { name: "UPI, APK & Financial Lures", hits: /upi|apk|profit|crypto|refund|kyc|transfer|otp/i.test(allNotes) ? 1 : 0 },
+      { name: "Long-Con & Deepfake / Voice Signals", hits: /long-con|deepfake|voice|impersonat/i.test(allNotes) ? 1 : 0 },
+      { name: "Sender, Trail & False-Positive Guard", hits: /trail|sender|dlt|stale-label|official indian domain/i.test(allNotes) ? 1 : 0 }
+    ];
+    return buckets;
+  }
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-explainability-card");
+    const lead = document.getElementById("aletro-explain-lead");
+    const rows = document.getElementById("aletro-category-rows");
+    if (!card || !lead || !rows || !report) return;
+
+    const cats = buildCategories(report);
+    const totalScore = report.score_out_of_10 ?? report.score ?? 0;
+    lead.textContent = `Verdict: ${report.verdict || "Evaluated"} (${totalScore}/10). Signals below show why this score was assigned so you can verify before acting.`;
+    rows.innerHTML = cats.map((b) => {
+      const active = b.hits > 0;
+      const borderCol = active ? "#D97706" : "#243963";
+      const badgeText = active ? `${b.hits} signal(s) triggered` : "No trigger in this group";
+      return `<div style="padding:10px 12px;border-radius:8px;background:#101C35;border:1px solid ${borderCol};color:#F4F7FB;font-size:0.82rem;"><div style="font-weight:600;margin-bottom:4px;">${b.name}</div><div style="color:#27D6C0;">${badgeText}</div></div>`;
+    }).join("");
+    card.style.display = "block";
+  };
 })();
 </script>
 </body>
