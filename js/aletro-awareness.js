@@ -1179,3 +1179,136 @@
     observeResultsChanges();
   }, 700);
 })();
+
+(function () {
+  var FORENSICS_CSS =
+    "body #results-section, body #results-section.results-card {" +
+    "  background: linear-gradient(180deg, #0B1528 0%, #070E1C 100%) !important;" +
+    "  background-color: #091122 !important;" +
+    "  color: #E2E8F0 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 16px !important;" +
+    "  padding: 28px 32px !important;" +
+    "  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.5) !important;" +
+    "}" +
+    "body #results-section h2, body #results-section h3, body #results-section h4 {" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section p, body #results-section li, body #results-section span {" +
+    "  color: inherit;" +
+    "}" +
+    "body #results-section .verdict-header, body #results-section #verdict-banner {" +
+    "  background: rgba(225, 29, 72, 0.14) !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 12px !important;" +
+    "  color: #FFE4E6 !important;" +
+    "}" +
+    "body #results-section .verdict-tag, body #results-section #verdict-badge {" +
+    "  background: #E11D48 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FDA4AF !important;" +
+    "  border-radius: 8px !important;" +
+    "}" +
+    "body #results-section #verdict-score, body #results-section .score-pill, body #results-section [class*='score'] {" +
+    "  background: #0F1C34 !important;" +
+    "  color: #FDA4AF !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 10px !important;" +
+    "}" +
+    "body #results-section .report-block, body #results-section #domain-section {" +
+    "  border-top-color: #1E293B !important;" +
+    "}" +
+    "body #results-section .domain-card, body #results-section #domain-grid > div {" +
+    "  background: #0E1A30 !important;" +
+    "  background-color: #0E1A30 !important;" +
+    "  border: 1px solid #23324D !important;" +
+    "  border-left: 4px solid #F43F5E !important;" +
+    "  border-radius: 12px !important;" +
+    "  padding: 18px 20px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .domain-card.verified {" +
+    "  border-left-color: #2DD4BF !important;" +
+    "}" +
+    "body #results-section .domain-card.warn {" +
+    "  border-left-color: #F59E0B !important;" +
+    "}" +
+    "body #results-section .domain-flag {" +
+    "  color: #FDA4AF !important;" +
+    "}" +
+    "body #results-section .domain-box, body #results-section .domain-pair > div {" +
+    "  background: #060D1C !important;" +
+    "  background-color: #060D1C !important;" +
+    "  border: 1px solid #263654 !important;" +
+    "  border-radius: 10px !important;" +
+    "  padding: 12px 14px !important;" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section .domain-box-caption {" +
+    "  color: #94A3B8 !important;" +
+    "}" +
+    "body #results-section .domain-desc {" +
+    "  color: #CBD5E1 !important;" +
+    "}" +
+    "@media (max-width: 768px) {" +
+    "  body #results-section, body #results-section.results-card { padding: 18px 16px !important; }" +
+    "}";
+
+  function scrubLightInlineStyles(root) {
+    if (!root) return;
+    var nodes = root.querySelectorAll("*");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.style) continue;
+      var bg = (el.style.backgroundColor || "").replace(/\s+/g, "").toLowerCase();
+      var bgImg = (el.style.background || "").replace(/\s+/g, "").toLowerCase();
+      if (bg === "#fff" || bg === "#ffffff" || bg === "white" || bg === "rgb(255,255,255)" || bg === "#f8fafc" || bg === "rgb(248,250,252)") {
+        el.style.setProperty("background-color", "#0D192F", "important");
+        el.style.setProperty("color", "#F8FAFC", "important");
+      }
+      if (bgImg.indexOf("#fff") !== -1 || bgImg.indexOf("rgb(255,255,255)") !== -1 || bgImg.indexOf("white") !== -1) {
+        el.style.setProperty("background", "#0D192F", "important");
+        el.style.setProperty("color", "#F8FAFC", "important");
+      }
+    }
+  }
+
+  function applyResultsForensicsTheme() {
+    var st = document.getElementById("aletro-results-forensics-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "aletro-results-forensics-style";
+    }
+    (document.body || document.head).appendChild(st);
+    if (st.textContent !== FORENSICS_CSS) {
+      st.textContent = FORENSICS_CSS;
+    }
+    scrubLightInlineStyles(document.getElementById("results-section"));
+  }
+
+  function observeResultsForensics() {
+    if (window.__ALETRO_RESULTS_OBS__ || typeof MutationObserver === "undefined") return;
+    window.__ALETRO_RESULTS_OBS__ = true;
+    var target = document.getElementById("results-section") || document.body;
+    if (!target) return;
+    var obs = new MutationObserver(function () {
+      applyResultsForensicsTheme();
+    });
+    obs.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyResultsForensicsTheme();
+      observeResultsForensics();
+    });
+  } else {
+    applyResultsForensicsTheme();
+    observeResultsForensics();
+  }
+  window.addEventListener("load", function () {
+    applyResultsForensicsTheme();
+    observeResultsForensics();
+  });
+  setInterval(applyResultsForensicsTheme, 1200);
+})();
