@@ -553,6 +553,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
             <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
                         <button type="button" class="btn-secondary-ghost" id="quick-paste-btn">Paste &amp; Scan</button>
                         <button type="button" class="btn-secondary-ghost" id="pause-check-btn">Pause &amp; Verify</button>
+                        <button type="button" class="btn-secondary-ghost" id="dpdp-privacy-btn">Privacy &amp; DPDP</button>
             <button type="button" class="btn-secondary-ghost" id="clear-btn">Reset Terminal</button>
           </div>
         
@@ -575,6 +576,17 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           <li><strong>Recovery &amp; reporting (India):</strong> If money or details were already shared, contact your bank immediately, report on Chakshu (<code>sancharsaathi.gov.in</code>), and call cybercrime helpline <strong>1930</strong>.</li>
         </ul>
         <button type="button" class="btn-secondary-ghost" id="close-pause-btn" style="color:#101C35;border-color:#243963;">Close Checklist</button>
+      </div>
+
+            <div id="dpdp-compliance-panel" class="results-card" style="display:none;border-left:5px solid #27D6C0;margin-bottom:20px;">
+        <h2 style="margin:0 0 8px;font-size:1.05rem;">Privacy, Minimal-Data &amp; DPDP Compliance Summary</h2>
+        <p style="margin:0 0 10px;font-size:0.9rem;color:#4B5B73;">ALETRO is engineered around local-first processing, strict data minimization, and transparency aligned with India's Digital Personal Data Protection (DPDP) framework:</p>
+        <ul class="steps-list" style="margin-bottom:12px;">
+          <li><strong>Local-First &amp; Zero-Upload Default:</strong> Message text, sender headers, clipboard scans, and QR/image checks run locally in your browser without uploading personal messages or scraping contacts.</li>
+          <li><strong>Purpose Limitation &amp; Minimal Collection:</strong> Only the text or URL you explicitly supply is evaluated during an active scan—no call logs, address books, ad trackers, or data-broker monetization.</li>
+          <li><strong>User Control &amp; Erasure:</strong> Clicking <em>Reset Terminal</em> or closing the tab clears session state immediately; if any optional backend/account feature is ever enabled later, explicit notice, consent, and erasure rights apply.</li>
+        </ul>
+        <button type="button" class="btn-secondary-ghost" id="close-dpdp-btn" style="color:#101C35;border-color:#243963;">Close Summary</button>
       </div>
 
       <section id="results-section" class="results-card" aria-live="polite">
@@ -1383,6 +1395,21 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     }
     return report;
   };
+})();
+</script>
+<script>
+(function () {
+  const dpdpPrivacyBtn = document.getElementById("dpdp-privacy-btn");
+  const closeDpdpBtn = document.getElementById("close-dpdp-btn");
+  const dpdpPanel = document.getElementById("dpdp-compliance-panel");
+  if (!dpdpPrivacyBtn || !closeDpdpBtn || !dpdpPanel) return;
+  dpdpPrivacyBtn.addEventListener("click", () => {
+    dpdpPanel.style.display = "block";
+    dpdpPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  closeDpdpBtn.addEventListener("click", () => {
+    dpdpPanel.style.display = "none";
+  });
 })();
 </script>
 </body>
