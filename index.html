@@ -544,8 +544,11 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 </div>
           <div class="action-bar">
             <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
+                        <button type="button" class="btn-secondary-ghost" id="quick-paste-btn">Paste &amp; Scan</button>
             <button type="button" class="btn-secondary-ghost" id="clear-btn">Reset Terminal</button>
           </div>
+        
+        <div id="privacy-shield-pill" style="margin-top:10px;font-size:0.78rem;color:#70D69B;font-weight:500;">&#128274; Zero-Upload Privacy Mode: 100% local in-browser scan &bull; No contact scraping &bull; No data stored</div>
         </form>
       </div>
     </div>
@@ -1079,6 +1082,34 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
         notes: [`Multi-channel escalation detected across ${channelTrail.length} sequential messages (+${trailBonus})`]
       });
       renderReport(baseReport);
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  const quickPasteBtn = document.getElementById("quick-paste-btn");
+  const msgEl = document.getElementById("message-input");
+  const sndEl = document.getElementById("sender-input");
+  const formEl = document.getElementById("intel-form");
+  const errEl = document.getElementById("error-banner");
+  if (!quickPasteBtn || !msgEl || !formEl) return;
+
+  quickPasteBtn.addEventListener("click", async () => {
+    try {
+      const clipText = await navigator.clipboard.readText();
+      if (!clipText || !clipText.trim()) {
+        errEl.textContent = "Clipboard is empty—copy a suspicious message or link first, then click Paste & Scan.";
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+      msgEl.value = clipText.trim();
+      formEl.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    } catch {
+      msgEl.focus();
+      errEl.textContent = "Browser blocked automatic clipboard read—press Ctrl+V in the box above and click Analyse Threat.";
+      errEl.style.display = "block";
     }
   });
 })();
