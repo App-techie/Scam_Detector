@@ -1882,6 +1882,55 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_AUTHORITY_IMPERSONATION_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectAuthorityImpersonation(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const authorityTerms = [
+      "police", "cyber cell", "cyber crime", "cbi", "ed ", "enforcement directorate",
+      "ncb", "narcotics", "income tax", "it department", "gst notice", "tax evasion",
+      "customs", "parcel seized", "illegal parcel", "drugs found", "money laundering",
+      "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
+      "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
+    ];
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedAuthorities.length > 0) {
+      const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
+      extra += hasCoercionOrPayment ? 4 : 3;
+      notes.push(`Law-enforcement, tax, customs, or court impersonation signal (${Array.from(new Set(matchedAuthorities)).join(", ")}) — Indian police, courts, customs, and tax agencies never conduct "digital arrests" or demand money/OTP over calls or chat (+${hasCoercionOrPayment ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectAuthorityImpersonation(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Police, Cyber Cell, Tax, Customs & Court Impersonation Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
@@ -2013,6 +2062,55 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_AUTHORITY_IMPERSONATION_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectAuthorityImpersonation(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const authorityTerms = [
+      "police", "cyber cell", "cyber crime", "cbi", "ed ", "enforcement directorate",
+      "ncb", "narcotics", "income tax", "it department", "gst notice", "tax evasion",
+      "customs", "parcel seized", "illegal parcel", "drugs found", "money laundering",
+      "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
+      "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
+    ];
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedAuthorities.length > 0) {
+      const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
+      extra += hasCoercionOrPayment ? 4 : 3;
+      notes.push(`Law-enforcement, tax, customs, or court impersonation signal (${Array.from(new Set(matchedAuthorities)).join(", ")}) — Indian police, courts, customs, and tax agencies never conduct "digital arrests" or demand money/OTP over calls or chat (+${hasCoercionOrPayment ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectAuthorityImpersonation(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Police, Cyber Cell, Tax, Customs & Court Impersonation Check]",
         flagged: true,
         notes
       });
@@ -2314,6 +2412,55 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_AUTHORITY_IMPERSONATION_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectAuthorityImpersonation(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const authorityTerms = [
+      "police", "cyber cell", "cyber crime", "cbi", "ed ", "enforcement directorate",
+      "ncb", "narcotics", "income tax", "it department", "gst notice", "tax evasion",
+      "customs", "parcel seized", "illegal parcel", "drugs found", "money laundering",
+      "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
+      "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
+    ];
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedAuthorities.length > 0) {
+      const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
+      extra += hasCoercionOrPayment ? 4 : 3;
+      notes.push(`Law-enforcement, tax, customs, or court impersonation signal (${Array.from(new Set(matchedAuthorities)).join(", ")}) — Indian police, courts, customs, and tax agencies never conduct "digital arrests" or demand money/OTP over calls or chat (+${hasCoercionOrPayment ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectAuthorityImpersonation(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Police, Cyber Cell, Tax, Customs & Court Impersonation Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
@@ -2445,6 +2592,55 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_AUTHORITY_IMPERSONATION_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectAuthorityImpersonation(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const authorityTerms = [
+      "police", "cyber cell", "cyber crime", "cbi", "ed ", "enforcement directorate",
+      "ncb", "narcotics", "income tax", "it department", "gst notice", "tax evasion",
+      "customs", "parcel seized", "illegal parcel", "drugs found", "money laundering",
+      "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
+      "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
+    ];
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedAuthorities.length > 0) {
+      const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
+      extra += hasCoercionOrPayment ? 4 : 3;
+      notes.push(`Law-enforcement, tax, customs, or court impersonation signal (${Array.from(new Set(matchedAuthorities)).join(", ")}) — Indian police, courts, customs, and tax agencies never conduct "digital arrests" or demand money/OTP over calls or chat (+${hasCoercionOrPayment ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectAuthorityImpersonation(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Police, Cyber Cell, Tax, Customs & Court Impersonation Check]",
         flagged: true,
         notes
       });
