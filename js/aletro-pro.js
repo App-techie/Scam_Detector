@@ -40,12 +40,59 @@
     return { extra, notes: findings };
   }
 
+  function detectIndicAndImpersonationLures(text) {
+    const raw = String(text || "");
+    const lower = raw.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const tamilHits = [];
+    if (/[\u0B80-\u0BFF]/.test(raw)) {
+      if (/(கணக்கு|வங்கி|முடக்கப்படும்|நிறுத்தப்படும்|உடனடியாக|ரகசிய\s*எண்|ஓடிபி|பணம்|பரிசு|காவல்துறை|சைபர்|கைது)/i.test(raw)) {
+        tamilHits.push("Tamil script urgency/banking/authority alert");
+      }
+    }
+
+    const hindiHits = [];
+    if (/[\u0900-\u097F]/.test(raw)) {
+      if (/(खाता|बैंक|बंद|तुरंत|ओटीपी|पिन|रिफंड|लॉटरी|पुलिस|साइबर|कस्टम्स|गिरफ्तारी|नौकरी|लोन)/i.test(raw)) {
+        hindiHits.push("Hindi script urgency/banking/authority alert");
+      }
+    }
+
+    if (tamilHits.length || hindiHits.length) {
+      extra += 2;
+      notes.push("Indic script scam cue detected (" + tamilHits.concat(hindiHits).join(", ") + ") — verify claims via official apps or helplines (+2)");
+    }
+
+    const authorityMatch = raw.match(/\b(police|cyber\s*cell|cyber\s*crime|cbi|enforcement\s*directorate|customs|parcel|digital\s*arrest|court|warrant|income\s*tax|gst\s*notice)\b/gi) || [];
+    if (authorityMatch.length > 0) {
+      extra += 3;
+      notes.push("Authority/agency impersonation signal (" + Array.from(new Set(authorityMatch.map((m) => m.toLowerCase()))).join(", ") + ") — legitimate agencies do not conduct digital arrests or demand urgent transfers over calls/chat (+3)");
+    }
+
+    const lureMatch = raw.match(/\b(part[\s-]?time\s*job|work\s*from\s*home|zero\s*cibil|instant\s*loan|registration\s*fee|processing\s*fee|gift\s*card|crypto\s*voucher|usdt)\b/gi) || [];
+    if (lureMatch.length > 0) {
+      extra += 2;
+      notes.push("Job/loan/upfront-fee or voucher lure detected (" + Array.from(new Set(lureMatch.map((m) => m.toLowerCase()))).join(", ") + ") (+2)");
+    }
+
+    const fileMatch = raw.match(/(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|zip|rar)\b/gi) || [];
+    if (fileMatch.length > 0 || /\b(anydesk|teamviewer|rustdesk|share\s*(?:your\s*)?screen|screen\s*shar(?:e|ing))\b/i.test(lower)) {
+      extra += 3;
+      const label = fileMatch.length > 0 ? fileMatch.join(", ") : "remote-access / screen-sharing prompt";
+      notes.push("High-risk executable/package or remote-control prompt (" + label + ") — never sideload unverified files or share screen (+3)");
+    }
+
+    return { extra, notes };
+  }
+
   function classifyScamCategory(text) {
     const t = String(text || "").toLowerCase();
-    if (/\b(police|cyber cell|cbi|enforcement directorate|customs|parcel|digital arrest|court|warrant|income tax|gst)\b/i.test(t)) return "Authority / Impersonation";
-    if (/\b(upi:\/\/|qr|scan|otp|pin|cvv|kyc|bank|account blocked|suspended|refund)\b/i.test(t)) return "Banking / UPI / KYC Fraud";
-    if (/\b(part[\s-]?time|work from home|job|loan|zero cibil|crypto|usdt|investment|profit)\b/i.test(t)) return "Job / Loan / Investment Lure";
-    if (/\b(\.apk|anydesk|teamviewer|screen share|remote)\b/i.test(t)) return "Malware / Remote Access";
+    if (/\b(police|cyber\s*cell|cbi|enforcement\s*directorate|customs|parcel|digital\s*arrest|court|warrant|income\s*tax|gst|காவல்துறை|சைபர்|पुलिस|साइबर|कस्टम्स)\b/i.test(t)) return "Authority / Impersonation";
+    if (/\b(upi:\/\/|qr|scan|otp|pin|cvv|kyc|bank|account\s*blocked|suspended|refund|खाता|बैंक|कணக்கு|வங்கி)\b/i.test(t)) return "Banking / UPI / KYC Fraud";
+    if (/\b(part[\s-]?time|work\s*from\s*home|job|loan|zero\s*cibil|crypto|usdt|investment|profit|नौकरी|लोन)\b/i.test(t)) return "Job / Loan / Investment Lure";
+    if (/\b(\.apk|\.exe|\.zip|anydesk|teamviewer|screen\s*shar(?:e|ing)|remote)\b/i.test(t)) return "Malware / Remote Access";
     return "General Suspicious Message / Link";
   }
 
@@ -182,8 +229,12 @@
     window.analyzeMessage = function (message, sender) {
       const rep = origAnalyze(message, sender);
       const upi = parseUpiIntents(message || "");
-      if (upi.extra > 0 && rep && typeof rep === "object") {
-        const nextScore = Math.min(10, Number(rep.score_out_of_10 ?? rep.score ?? 0) + upi.extra);
+      const extraDetections = detectIndicAndImpersonationLures(message || "");
+      const combinedExtra = (upi.extra || 0) + (extraDetections.extra || 0);
+      const combinedNotes = (upi.notes || []).concat(extraDetections.notes || []);
+
+      if (combinedExtra > 0 && rep && typeof rep === "object") {
+        const nextScore = Math.min(10, Number(rep.score_out_of_10 ?? rep.score ?? 0) + combinedExtra);
         rep.score = nextScore;
         rep.score_out_of_10 = nextScore;
         if (nextScore >= 5) rep.verdict = "Definite Scam (High Risk)";
@@ -191,9 +242,9 @@
         if (Array.isArray(rep.line_breakdown)) {
           rep.line_breakdown.push({
             line_no: rep.line_breakdown.length + 1,
-            text: "[UPI URI & Payment Payload Inspector]",
+            text: "[UPI URI, Indic Script, Impersonation & Lure Module]",
             flagged: true,
-            notes: upi.notes
+            notes: combinedNotes
           });
         }
       }
