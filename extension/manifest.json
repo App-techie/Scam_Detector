@@ -1,0 +1,14 @@
+﻿{
+  "manifest_version": 3,
+  "name": "ALETRO Scam Intelligence Scanner",
+  "version": "1.0.0",
+  "description": "Local-first scam, UPI, APK, impersonation, and phishing text scanner for Indian cyber safety (1930 & Chakshu).",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Scan with ALETRO",
+    "default_popup": "popup.html"
+  }
+}
