@@ -545,6 +545,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           <div class="action-bar">
             <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
                         <button type="button" class="btn-secondary-ghost" id="quick-paste-btn">Paste &amp; Scan</button>
+                        <button type="button" class="btn-secondary-ghost" id="pause-check-btn">Pause &amp; Verify</button>
             <button type="button" class="btn-secondary-ghost" id="clear-btn">Reset Terminal</button>
           </div>
         
@@ -557,6 +558,17 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
   <main class="workspace-main">
     <div class="container">
       <div id="error-banner" class="alert-box" role="alert"></div>
+
+            <div id="pause-modal-banner" class="results-card" style="display:none;border-left:5px solid #27D6C0;margin-bottom:20px;">
+        <h2 style="margin:0 0 8px;font-size:1.05rem;">Pause &amp; Second-Opinion Check</h2>
+        <p style="margin:0 0 10px;font-size:0.9rem;color:#4B5B73;">High-pressure urgency, "digital arrest" claims, romance/investment lures, and instant payments are designed to rush you. Take 60 seconds and check these before acting:</p>
+        <ul class="steps-list" style="margin-bottom:12px;">
+          <li><strong>Step back from deadlines:</strong> Official banks, police, courts, and utilities do not force instant UPI/card/gift-card transfers or video interrogations.</li>
+          <li><strong>Verify independently:</strong> Call a trusted family member or check the official number from a bank statement, bill, or government portal—never a number from the message.</li>
+          <li><strong>Recovery &amp; reporting (India):</strong> If money or details were already shared, contact your bank immediately, report on Chakshu (<code>sancharsaathi.gov.in</code>), and call cybercrime helpline <strong>1930</strong>.</li>
+        </ul>
+        <button type="button" class="btn-secondary-ghost" id="close-pause-btn" style="color:#101C35;border-color:#243963;">Close Checklist</button>
+      </div>
 
       <section id="results-section" class="results-card" aria-live="polite">
         <div id="verdict-banner" class="verdict-header unknown">
@@ -1111,6 +1123,21 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       errEl.textContent = "Browser blocked automatic clipboard read—press Ctrl+V in the box above and click Analyse Threat.";
       errEl.style.display = "block";
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  const openBtn = document.getElementById("pause-check-btn");
+  const closeBtn = document.getElementById("close-pause-btn");
+  const box = document.getElementById("pause-modal-banner");
+  if (!openBtn || !closeBtn || !box) return;
+  openBtn.addEventListener("click", () => {
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  closeBtn.addEventListener("click", () => {
+    box.style.display = "none";
   });
 })();
 </script>
