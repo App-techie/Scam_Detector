@@ -1950,6 +1950,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2002,6 +2072,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     } else {
       card.style.display = "none";
     }
+  };
+})();
+</script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
   };
 })();
 </script>
@@ -2188,6 +2328,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2240,6 +2450,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     } else {
       card.style.display = "none";
     }
+  };
+})();
+</script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
   };
 })();
 </script>
@@ -2580,6 +2860,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2632,6 +2982,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     } else {
       card.style.display = "none";
     }
+  };
+})();
+</script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
   };
 })();
 </script>
@@ -2818,6 +3238,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2870,6 +3360,76 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     } else {
       card.style.display = "none";
     }
+  };
+})();
+</script>
+<script>
+/* ALETRO_DLT_SENDER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndDlt(message, sender) {
+    const rawSender = String(sender || "").trim();
+    const msg = String(message || "");
+    const notes = [];
+    let extra = 0;
+
+    if (!rawSender) return { extra, notes };
+
+    const upperSender = rawSender.toUpperCase();
+    const hasDltSuffix = /^([A-Z]{2})-([A-Z0-9]{4,9})$/.test(upperSender);
+    const dltPurposeMap = {
+      P: "Promotional",
+      S: "Service (Implicit/Explicit)",
+      T: "Transactional",
+      G: "Government"
+    };
+
+    if (hasDltSuffix) {
+      const m = upperSender.match(/^([A-Z]{2})-([A-Z0-9]{4,9})$/);
+      const prefix = m[1];
+      const purposeChar = prefix.slice(1);
+      const purposeLabel = dltPurposeMap[purposeChar] || "Registered Header";
+      notes.push(`DLT header format detected ('${rawSender}', type: ${purposeLabel}) — verify header brand matches message claims (+0)`);
+
+      const claimsBankOrGov = /\b(sbi|hdfc|icici|axis|kotak|bank|upi|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber|post|parivahan)\b/i.test(msg);
+      if (prefix.startsWith("P") && claimsBankOrGov) {
+        extra += 2;
+        notes.push(`Promotional SMS header ('${rawSender}') used alongside bank/government/UPI urgency — high spoofing risk (+2)`);
+      }
+    } else {
+      const isPlainMobile = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(rawSender.replace(/\s+/g, ""));
+      const claimsOfficialOrg = /\b(sbi|hdfc|icici|axis|kotak|yono|bank|rbi|uidai|aadhaar|epfo|income tax|gst|police|cyber cell|customs|india post|parivahan|tangedco|tneb)\b/i.test(msg);
+      if (isPlainMobile && claimsOfficialOrg) {
+        extra += 3;
+        notes.push(`Personal/mobile sender ('${rawSender}') claims to represent a bank, government body, or utility — official alerts rarely originate from raw mobile numbers (+3)`);
+      } else if (/^[\x00-\x7F]+$/.test(rawSender) && /[^\w\s@.+:-]/.test(rawSender)) {
+        extra += 2;
+        notes.push(`Unusual characters in sender ID ('${rawSender}') — check for homoglyph or spoofed display name (+2)`);
+      }
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const effectiveSender = sender || (document.getElementById("sender-input")?.value || "");
+    const { extra, notes } = inspectSenderAndDlt(message || "", effectiveSender);
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
   };
 })();
 </script>
