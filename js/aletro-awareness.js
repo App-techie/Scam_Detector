@@ -115,7 +115,11 @@
       "  gap: 10px !important;" +
       "  flex-wrap: wrap !important;" +
       "}" +
-      ".aletro-top-nav-btn {" +
+      "body .aletro-top-nav-btn," +
+      "body .aletro-top-nav-btn.is-active," +
+      "body .aletro-top-nav-btn.active," +
+      "body .aletro-top-nav-btn.current," +
+      "body .aletro-top-nav-btn.selected {" +
       "  border: 1px solid #2DD4BF !important;" +
       "  border-radius: 10px !important;" +
       "  padding: 9px 18px !important;" +
@@ -126,6 +130,8 @@
       "  color: #5EEAD4 !important;" +
       "  background: rgba(13, 148, 136, 0.14) !important;" +
       "  box-shadow: none !important;" +
+      "  text-shadow: none !important;" +
+      "  filter: none !important;" +
       "  text-decoration: none !important;" +
       "  cursor: pointer !important;" +
       "  display: inline-flex !important;" +
@@ -135,21 +141,13 @@
       "  white-space: nowrap !important;" +
       "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;" +
       "}" +
-      ".aletro-top-nav-btn:hover {" +
+      "body .aletro-top-nav-btn:hover," +
+      "body .aletro-top-nav-btn.is-active:hover," +
+      "body .aletro-top-nav-btn.active:hover," +
+      "body .aletro-top-nav-btn.current:hover," +
+      "body .aletro-top-nav-btn.selected:hover {" +
       "  color: #99F6E4 !important;" +
       "  background: rgba(13, 148, 136, 0.24) !important;" +
-      "  border-color: #5EEAD4 !important;" +
-      "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 0 18px rgba(45, 212, 191, 0.38) !important;" +
-      "}" +
-      ".aletro-top-nav-btn.is-active {" +
-      "  color: #5EEAD4 !important;" +
-      "  background: rgba(13, 148, 136, 0.18) !important;" +
-      "  border: 1px solid #2DD4BF !important;" +
-      "  box-shadow: none !important;" +
-      "}" +
-      ".aletro-top-nav-btn.is-active:hover {" +
-      "  color: #99F6E4 !important;" +
-      "  background: rgba(13, 148, 136, 0.26) !important;" +
       "  border-color: #5EEAD4 !important;" +
       "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 0 18px rgba(45, 212, 191, 0.38) !important;" +
       "}";
@@ -186,6 +184,7 @@
     for (var j = 0; j < navItems.length; j++) {
       (function (item) {
         item.classList.remove("active", "current", "selected");
+        item.style.removeProperty("box-shadow");
         item.classList.add("aletro-top-nav-btn");
         if (item.parentElement) {
           item.parentElement.style.display = "inline-flex";
