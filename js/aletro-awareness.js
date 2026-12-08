@@ -6,51 +6,48 @@
     {
       id: "upi-refund",
       title: "UPI Refund & QR",
-      category: "UPI Fraud",
-      desc: "Fake refund links or QR codes asking for a UPI PIN.",
+      desc: "Refund links or QR codes asking for your UPI PIN.",
       sender: "VM-REFUND",
       message: "Your Rs.1,250 refund is pending. Open upi://pay?pa=refundclaim@okicici&pn=RefundDesk&am=1250 and enter your UPI PIN to receive the refund.",
       clues: ["UPI PIN", "refundclaim@okicici"],
-      clueNote: "You never enter a UPI PIN to receive money?that PIN authorizes a payment out.",
+      clueNote: "You never enter a UPI PIN to receive money?that PIN sends money out.",
       safeBtn: "Check official app instead",
       safeMsg: "Refunds never need a UPI PIN. Check your order or bank app directly.",
       trapBtn: "Enter UPI PIN to claim",
-      trapMsg: "Entering a UPI PIN sends money out. If money was lost, call 1930 immediately.",
+      trapMsg: "Typing a UPI PIN approves a payment out. If money was lost, call 1930 right away.",
       flags: [
         "UPI PIN is only for sending money or approving a debit.",
-        "Unverified UPI ID claiming to be an instant refund desk."
+        "Unverified UPI ID claiming to be a refund desk."
       ],
       safeSteps: [
-        "Never type a UPI PIN to receive cashback or refunds.",
-        "Verify payee name and ID before approving any request."
+        "Never enter your UPI PIN to receive refunds or cashback.",
+        "Verify payee details inside your official app before approving."
       ]
     },
     {
       id: "digital-arrest",
       title: "Digital Arrest Call",
-      category: "Impersonation",
-      desc: "Fake police or customs video calls demanding secrecy and money.",
+      desc: "Video calls claiming police or customs action and demanding secrecy.",
       sender: "+919900112244",
       message: "Cyber Cell & Customs alert: A parcel was seized under your ID. Stay on video call, tell no one, and pay Rs.25,000 clearance fee.",
       clues: ["Stay on video call", "tell no one", "Rs.25,000 clearance fee"],
-      clueNote: "There is no 'digital arrest' on video call, and officials do not demand clearance transfers.",
+      clueNote: "There is no 'digital arrest' on video call, and agencies do not ask for clearance transfers.",
       safeBtn: "Hang up and verify independently",
-      safeMsg: "Hanging up breaks the pressure. Law enforcement does not collect clearance fees over calls.",
+      safeMsg: "Hanging up breaks the pressure. Law enforcement does not demand clearance fees over calls.",
       trapBtn: "Stay on call and pay fee",
-      trapMsg: "Scammers use fear and isolation to push transfers. Disconnect and call 1930 if money moved.",
+      trapMsg: "Scammers use fear and secrecy to push transfers. Disconnect and call 1930 if money moved.",
       flags: [
-        "Threats of 'digital arrest' or parcel seizure over video/phone.",
-        "Pressure to stay isolated or keep the call secret."
+        "Claims of 'digital arrest' or parcel seizure over a call.",
+        "Pressure to stay on camera or hide the call from others."
       ],
       safeSteps: [
-        "Disconnect suspicious calls and verify via official channels.",
-        "Call 1930 or visit cybercrime.gov.in right away if funds were sent."
+        "Disconnect suspicious calls and verify through official channels.",
+        "Call 1930 or visit cybercrime.gov.in immediately if funds were sent."
       ]
     },
     {
       id: "tanglish-kyc",
       title: "Urgent KYC & OTP",
-      category: "Phishing",
       desc: "Urgent account-block alerts in English or Tanglish with links or OTP asks.",
       sender: "+919840112233",
       message: "Ungal bank account inniki block aagum! Udane KYC update pannunga illana OTP share pannunga: hxxps://sbi-kyc-verify.xyz/login",
@@ -59,10 +56,10 @@
       safeBtn: "Open official bank app directly",
       safeMsg: "Banks do not ask for OTPs or send KYC links via unverified domains.",
       trapBtn: "Open link and share OTP",
-      trapMsg: "Fake pages capture credentials and OTPs immediately. Lock banking access and alert your bank.",
+      trapMsg: "Fake pages capture login details and OTPs live. Lock banking access and contact your bank.",
       flags: [
-        "Artificial urgency ('inniki / udane') to rush your action.",
-        "Non-official domain and request to share an OTP."
+        "Urgent deadline ('inniki / udane') meant to rush you.",
+        "Non-official link and request to share an OTP."
       ],
       safeSteps: [
         "Never share OTP, PIN, or CVV with anyone.",
@@ -72,8 +69,7 @@
     {
       id: "apk-screenshare",
       title: "APK & Screen Share",
-      category: "Malware",
-      desc: "Unexpected APK downloads or screen-sharing requests from support.",
+      desc: "Unexpected APK files or screen-sharing requests from support.",
       sender: "AD-SUPPRT",
       message: "Install KYC_Update.apk or enable screen sharing / AnyDesk so we can complete your verification.",
       clues: ["KYC_Update.apk", "screen sharing", "AnyDesk"],
@@ -81,7 +77,7 @@
       safeBtn: "Refuse APK and screen share",
       safeMsg: "Never install APK files from chat or share your screen during support requests.",
       trapBtn: "Install APK or share screen",
-      trapMsg: "Turn on Airplane Mode immediately if an APK was installed or screen shared, then call 1930.",
+      trapMsg: "Turn on Airplane Mode right away if an APK was installed or screen shared, then call 1930.",
       flags: [
         "APK files shared outside official app stores.",
         "Requests to share your screen or install remote-access tools."
@@ -95,8 +91,6 @@
 
   var mode = "picker";
   var selectedId = null;
-  var xp = 0;
-  var done = {};
 
   function esc(s) {
     return String(s || "")
@@ -113,40 +107,32 @@
       var idx = out.toLowerCase().indexOf(c.toLowerCase());
       if (idx !== -1) {
         var match = out.slice(idx, idx + c.length);
-        var span = '<span data-action="clue" data-clue="' + c + '" style="background:rgba(45,212,191,0.16);color:#99F6E4;border-bottom:1px solid #2DD4BF;border-radius:4px;padding:1px 4px;cursor:pointer;">' + match + "</span>";
+        var span = '<span data-action="clue" data-clue="' + c + '" style="color:#5EEAD4;border-bottom:1px dashed #2DD4BF;cursor:pointer;">' + match + "</span>";
         out = out.slice(0, idx) + span + out.slice(idx + c.length);
       }
     }
     return out;
   }
 
-  function updateHeaderXp() {
-    var el = document.getElementById("aletro-xp-badge");
-    if (el) el.textContent = xp + " / 100 XP";
-  }
-
   function render() {
-    var navRow = document.getElementById("aletro-scenario-tabs");
+    var topBar = document.getElementById("aletro-scenario-tabs");
     var body = document.getElementById("aletro-scenario-body");
     if (!body) return;
 
     if (mode === "picker" || !selectedId) {
-      if (navRow) navRow.innerHTML = "";
+      if (topBar) topBar.innerHTML = "";
       var cards = "";
       for (var i = 0; i < MODULES.length; i++) {
         var m = MODULES[i];
-        var completed = !!done[m.id];
         cards +=
-          '<button type="button" data-action="open-mod" data-id="' + m.id + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:12px;border:1px solid ' +
-          (completed ? "#14B8A6" : "#1E293B") + ';background:#0B1426;color:#F8FAFC;cursor:pointer;text-align:left;">' +
-          '  <span style="font-size:0.72rem;color:#5EEAD4;font-weight:600;">' + esc(m.category) + (completed ? " - Done" : "") + "</span>" +
+          '<button type="button" data-action="open-mod" data-id="' + m.id + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:10px;border:1px solid #1E293B;background:#0B1426;color:#F8FAFC;cursor:pointer;text-align:left;">' +
           '  <span style="font-size:0.95rem;font-weight:700;color:#FFFFFF;">' + esc(m.title) + "</span>" +
           '  <span style="font-size:0.8rem;line-height:1.45;color:#94A3B8;">' + esc(m.desc) + "</span>" +
           "</button>";
       }
       body.innerHTML =
-        '<div style="font-size:0.9rem;font-weight:600;color:#E2E8F0;margin-bottom:12px;">Choose a module to begin:</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">' + cards + "</div>";
+        '<div style="font-size:0.88rem;color:#CBD5E1;margin-bottom:12px;">Select a module to learn how it works and how to stay safe:</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">' + cards + "</div>";
       return;
     }
 
@@ -158,10 +144,10 @@
       }
     }
 
-    if (navRow) {
-      navRow.innerHTML =
-        '<button type="button" data-action="back" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0F172A;color:#E2E8F0;font-size:0.8rem;font-weight:600;cursor:pointer;"><- All Modules</button>' +
-        '<span style="font-size:0.82rem;color:#94A3B8;align-self:center;">' + esc(mod.title) + "</span>";
+    if (topBar) {
+      topBar.innerHTML =
+        '<button type="button" data-action="back" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0F172A;color:#E2E8F0;font-size:0.8rem;font-weight:600;cursor:pointer;"><- Back</button>' +
+        '<span style="font-size:0.95rem;font-weight:700;color:#FFFFFF;">' + esc(mod.title) + "</span>";
     }
 
     var flagsHtml = "";
@@ -175,20 +161,20 @@
     }
 
     body.innerHTML =
-      '<div style="font-size:0.78rem;color:#94A3B8;margin-bottom:8px;">Sender: <strong style="color:#E2E8F0;">' + esc(mod.sender) + "</strong> (tap highlighted text for a note)</div>" +
-      '<div style="padding:12px 14px;border-radius:10px;background:#0B1426;border:1px solid #1E293B;font-size:0.88rem;line-height:1.65;color:#F1F5F9;margin-bottom:12px;">"' + highlightText(mod) + '"</div>' +
-      '<div id="aletro-interactive-banner" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.82rem;line-height:1.5;margin-bottom:12px;"></div>' +
+      '<div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">From: ' + esc(mod.sender) + "</div>" +
+      '<p style="margin:0 0 12px 0;font-size:0.9rem;line-height:1.65;color:#F1F5F9;">"' + highlightText(mod) + '"</p>' +
+      '<div id="aletro-interactive-banner" style="display:none;padding:10px 12px;border-radius:8px;font-size:0.82rem;line-height:1.5;margin-bottom:12px;"></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">' +
-      '  <button type="button" data-action="safe" style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid #0D9488;background:#0F292A;color:#CCFBF1;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:left;">' + esc(mod.safeBtn) + " (+25 XP)</button>" +
-      '  <button type="button" data-action="trap" style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid #9F1239;background:#2A0A14;color:#FFE4E6;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:left;">' + esc(mod.trapBtn) + "</button>" +
+      '  <button type="button" data-action="safe" style="flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid #0D9488;background:#0F292A;color:#CCFBF1;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:left;">' + esc(mod.safeBtn) + "</button>" +
+      '  <button type="button" data-action="trap" style="flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid #9F1239;background:#2A0A14;color:#FFE4E6;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:left;">' + esc(mod.trapBtn) + "</button>" +
       "</div>" +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">' +
-      '  <div style="padding:12px;border-radius:10px;background:#0B1426;border:1px solid #1E293B;">' +
-      '    <div style="font-size:0.8rem;font-weight:700;color:#FCA5A5;margin-bottom:6px;">Red Flags</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">' +
+      "  <div>" +
+      '    <div style="font-size:0.8rem;font-weight:700;color:#FCA5A5;margin-bottom:4px;">Red Flags</div>' +
       '    <ul style="margin:0;padding-left:16px;font-size:0.8rem;line-height:1.5;color:#CBD5E1;">' + flagsHtml + "</ul>" +
       "  </div>" +
-      '  <div style="padding:12px;border-radius:10px;background:#0B1426;border:1px solid #1E293B;">' +
-      '    <div style="font-size:0.8rem;font-weight:700;color:#5EEAD4;margin-bottom:6px;">Stay Safe</div>' +
+      "  <div>" +
+      '    <div style="font-size:0.8rem;font-weight:700;color:#5EEAD4;margin-bottom:4px;">How to Stay Safe</div>' +
       '    <ul style="margin:0;padding-left:16px;font-size:0.8rem;line-height:1.5;color:#CBD5E1;">' + stepsHtml + "</ul>" +
       "  </div>" +
       "</div>";
@@ -237,17 +223,12 @@
       }
       if (act === "safe") {
         var sMod = MODULES.find(function (m) { return m.id === selectedId; }) || MODULES[0];
-        if (!done[sMod.id]) {
-          done[sMod.id] = true;
-          xp = Math.min(100, xp + 25);
-          updateHeaderXp();
-        }
-        showNote("#062E26", "#10B981", "#ECFDF5", "<strong>Safe choice:</strong> " + esc(sMod.safeMsg));
+        showNote("#062E26", "#10B981", "#ECFDF5", "<strong>Safe move:</strong> " + esc(sMod.safeMsg));
         return;
       }
       if (act === "trap") {
         var tMod = MODULES.find(function (m) { return m.id === selectedId; }) || MODULES[0];
-        showNote("#310A16", "#F43F5E", "#FFE4E6", "<strong>Risky choice:</strong> " + esc(tMod.trapMsg));
+        showNote("#310A16", "#F43F5E", "#FFE4E6", "<strong>Why it is risky:</strong> " + esc(tMod.trapMsg));
         return;
       }
       el = el.parentElement;
@@ -306,18 +287,15 @@
         "align-items:center;justify-content:center;";
 
       modal.innerHTML =
-        '<div style="width:100%;max-width:740px;background:#091122;color:#F8FAFC;border:1px solid #1E293B;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.6);font-family:inherit;">' +
-        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
-        '    <h2 style="margin:0;font-size:1.15rem;color:#FFFFFF;">Scam Awareness</h2>' +
-        '    <div style="display:flex;align-items:center;gap:10px;">' +
-        '      <span id="aletro-xp-badge" style="font-size:0.78rem;font-weight:700;color:#5EEAD4;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);padding:4px 10px;border-radius:999px;">0 / 100 XP</span>' +
-        '      <button type="button" id="aletro-close-awareness" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:0.8rem;font-weight:600;">Close</button>' +
-        '    </div>' +
+        '<div style="width:100%;max-width:700px;background:#091122;color:#F8FAFC;border:1px solid #1E293B;border-radius:14px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.6);font-family:inherit;">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">' +
+        '    <h2 style="margin:0;font-size:1.1rem;color:#FFFFFF;">Scam Awareness</h2>' +
+        '    <button type="button" id="aletro-close-awareness" style="background:#1E293B;color:#F8FAFC;border:1px solid #334155;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:0.8rem;font-weight:600;">Close</button>' +
         '  </div>' +
-        '  <div id="aletro-scenario-tabs" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;"></div>' +
-        '  <div id="aletro-scenario-body" style="background:#111D35;border:1px solid #1E293B;border-radius:12px;padding:16px;"></div>' +
-        '  <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#0B1426;border:1px solid #1E293B;font-size:0.8rem;color:#94A3B8;">' +
-        '    Report fraud: <a href="tel:1930" style="color:#5EEAD4;font-weight:600;">1930</a> / <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;font-weight:600;">cybercrime.gov.in</a> &amp; <a href="https://sancharsaathi.gov.in/sfc" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;font-weight:600;">Sanchar Saathi Chakshu</a>.' +
+        '  <div id="aletro-scenario-tabs" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"></div>' +
+        '  <div id="aletro-scenario-body" style="background:#111D35;border:1px solid #1E293B;border-radius:10px;padding:16px;"></div>' +
+        '  <div style="margin-top:12px;font-size:0.8rem;color:#94A3B8;">' +
+        '    Help: <a href="tel:1930" style="color:#5EEAD4;font-weight:600;">1930</a> / <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;font-weight:600;">cybercrime.gov.in</a> &amp; <a href="https://sancharsaathi.gov.in/sfc" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;font-weight:600;">Sanchar Saathi Chakshu</a>.' +
         '  </div>' +
         '</div>';
 
