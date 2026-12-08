@@ -2020,6 +2020,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2137,6 +2193,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
         flagged: true,
         notes
       });
@@ -2398,6 +2510,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2515,6 +2683,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
         flagged: true,
         notes
       });
@@ -2930,6 +3154,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -3047,6 +3327,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
         flagged: true,
         notes
       });
@@ -3308,6 +3644,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -3425,6 +3817,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: `[SMS Header / DLT & Sender Spoof Check: ${effectiveSender || "N/A"}]`,
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_RISKY_FILE_DOWNLOAD_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRiskyFileDownloads(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const highRiskExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(apk|xapk|apks|exe|msi|scr|bat|cmd|ps1|vbs|js|jar|iso|img|dmg|pkg)\b/gi;
+    const archiveMacroExtRx = /(?:https?:\/\/[^\s"'<>)]+|[\w.-]+)\.(zip|rar|7z|tar|gz|docm|xlsm|pptm|hta|lnk)\b/gi;
+
+    const highRiskMatches = Array.from(new Set((t.match(highRiskExtRx) || []).map((m) => m.trim())));
+    const archiveMatches = Array.from(new Set((t.match(archiveMacroExtRx) || []).map((m) => m.trim())));
+
+    if (highRiskMatches.length > 0) {
+      extra += 4;
+      notes.push(`Direct executable / Android package file detected (${highRiskMatches.join(", ")}) — never install .apk, .exe, or script files sent via SMS, WhatsApp, or email (+4)`);
+    }
+
+    if (archiveMatches.length > 0) {
+      extra += 2;
+      notes.push(`Archive or macro-enabled attachment/link detected (${archiveMatches.join(", ")}) — archives and macro documents are frequently used to bypass email/chat filters (+2)`);
+    }
+
+    const sideloadCue = /\b(install (?:this )?(?:app|apk|file|update)|enable unknown sources|allow from this source|sideload|download (?:the )?(?:apk|app|form|file)|apk file)\b/i.test(lower);
+    if (sideloadCue && highRiskMatches.length === 0) {
+      extra += 2;
+      notes.push(`Sideload / manual app installation prompt detected — only install apps from Google Play Store or Apple App Store (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRiskyFileDownloads(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[APK, EXE, ZIP & Risky File-Download Check]",
         flagged: true,
         notes
       });
