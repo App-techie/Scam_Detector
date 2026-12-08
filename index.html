@@ -1412,5 +1412,55 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   });
 })();
 </script>
+<script>
+/* ALETRO_OFFICIAL_FP_GUARD */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+  const trustedIndianRoots = [".gov.in", ".nic.in", "sbi.co.in", "onlinesbi.sbi", "sbicard.com", "hdfcbank.com", "icicibank.com", "axisbank.com", "kotak.com", "kotakbank.com", "canarabank.com", "pnbindia.in", "bankofbaroda.in", "paytm.com", "phonepe.com", "pay.google.com", "npci.org.in", "bhimupi.org.in", "irctc.co.in", "uidai.gov.in", "epfindia.gov.in", "incometax.gov.in", "indiapost.gov.in", "tnebnet.org", "tangedco.org", "bescom.karnataka.gov.in", "mahadiscom.in", "parivahan.gov.in", "echallan.parivahan.gov.in", "amazon.in", "flipkart.com"];
+
+  function isTrustedIndianDomain(host) {
+    const h = String(host || "").toLowerCase();
+    return trustedIndianRoots.some((d) => d.startsWith(".") ? h.endsWith(d) : (h === d || h.endsWith("." + d)));
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const notes = [];
+    let relief = 0;
+
+    if (Array.isArray(report.link_reports)) {
+      report.link_reports.forEach((lr) => {
+        const cleanHost = String(lr.host || "").split(" ")[0].toLowerCase();
+        if (isTrustedIndianDomain(cleanHost)) {
+          notes.push(`Official Indian domain verified ('${cleanHost}') — reduces false-positive collateral damage on legitimate portals.`);
+          if (lr.status === "verified_official" && report.score > 0) {
+            relief += 1;
+          }
+        }
+      });
+    }
+
+    if (relief > 0) {
+      report.score = Math.max(0, report.score - relief);
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      else report.verdict = "Likely Legitimate (Low Risk)";
+      notes.push(`False-positive guard applied (-${relief} point(s) for verified official destination without spoof mismatch).`);
+    } else {
+      notes.push("False-positive protection active: legitimate delivery/order context and official Indian portals are cross-checked before escalating severity.");
+    }
+
+    report.line_breakdown.push({
+      line_no: (report.line_breakdown.length || 0) + 1,
+      text: "[Official Indian Domain & False-Positive Guard]",
+      flagged: false,
+      notes
+    });
+    return report;
+  };
+})();
+</script>
 </body>
 </html>
