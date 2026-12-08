@@ -102,39 +102,44 @@
   }
 
   function injectNavSyncStyles() {
-    if (document.getElementById("aletro-nav-sync-style")) return;
-    var st = document.createElement("style");
-    st.id = "aletro-nav-sync-style";
+    var st = document.getElementById("aletro-nav-sync-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "aletro-nav-sync-style";
+      document.head.appendChild(st);
+    }
     st.textContent =
+      "header a, header button, nav a, nav button, #aletro-nav-awareness-btn {" +
+      "  border-radius: 10px !important;" +
+      "  padding: 7px 14px !important;" +
+      "  font-size: 0.88rem !important;" +
+      "  line-height: 1.25 !important;" +
+      "  text-decoration: none !important;" +
+      "}" +
       ".aletro-top-nav-btn {" +
-      "  background: transparent;" +
-      "  color: #CBD5E1;" +
-      "  border: 1px solid transparent;" +
-      "  border-radius: 10px;" +
-      "  padding: 7px 14px;" +
-      "  font-family: inherit;" +
-      "  font-size: 0.88rem;" +
-      "  font-weight: 500;" +
-      "  line-height: 1.25;" +
-      "  text-decoration: none;" +
-      "  cursor: pointer;" +
-      "  display: inline-flex;" +
-      "  align-items: center;" +
-      "  justify-content: center;" +
-      "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;" +
+      "  background: rgba(15, 23, 42, 0.35) !important;" +
+      "  color: #E2E8F0 !important;" +
+      "  border: 1px solid rgba(45, 212, 191, 0.38) !important;" +
+      "  border-radius: 10px !important;" +
+      "  padding: 7px 14px !important;" +
+      "  font-weight: 500 !important;" +
+      "  cursor: pointer !important;" +
+      "  display: inline-flex !important;" +
+      "  align-items: center !important;" +
+      "  justify-content: center !important;" +
+      "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease !important;" +
       "}" +
       ".aletro-top-nav-btn:hover {" +
-      "  color: #F8FAFC;" +
-      "  background: rgba(45, 212, 191, 0.08);" +
-      "  border-color: rgba(45, 212, 191, 0.28);" +
+      "  color: #FFFFFF !important;" +
+      "  background: rgba(45, 212, 191, 0.14) !important;" +
+      "  border-color: #2DD4BF !important;" +
       "}" +
       ".aletro-top-nav-btn.is-active {" +
-      "  color: #5EEAD4;" +
-      "  background: rgba(15, 118, 110, 0.24);" +
-      "  border-color: rgba(45, 212, 191, 0.65);" +
-      "  font-weight: 600;" +
+      "  color: #5EEAD4 !important;" +
+      "  background: rgba(15, 118, 110, 0.24) !important;" +
+      "  border: 1px solid #2DD4BF !important;" +
+      "  font-weight: 600 !important;" +
       "}";
-    document.head.appendChild(st);
   }
 
   function setActiveNav(targetEl) {
