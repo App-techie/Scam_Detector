@@ -1328,5 +1328,62 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_LONGCON_DEEPFAKE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectLongConAndDeepfake(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const longConPatterns = [
+      /\b(keep this (?:a )?secret|don't tell (?:your )?(?:family|parents|bank)|our special bond|soulmate|trust me (?:completely|blindly)|never met in person)\b/i,
+      /\b(crypto (?:signal|pool|arbitrage)|forex (?:bot|vip)|guaranteed (?:daily |monthly )?(?:profit|return)|insider (?:tip|trading)|pig butchering|task (?:commission|payout))\b/i,
+      /\b(relocation fee|customs gift|emergency medical (?:fund|transfer)|stranded abroad|wire (?:transfer|funds))\b/i
+    ];
+
+    const longConHits = longConPatterns.filter((rx) => rx.test(lower));
+    if (longConHits.length > 0) {
+      extra += 3;
+      notes.push(`Long-con manipulation / romance or investment lure detected (${longConHits.length} pattern match(es)) — slow down and verify independently with a trusted contact (+3)`);
+    }
+
+    const deepfakePatterns = [
+      /\b(voice note only|can't talk live|bad connection on call|ai voice|voice clone|deepfake|video call (?:glitch|blurry|freezing))\b/i,
+      /\b(impersonat(?:e|ing)|pretend to be|ceo fraud|boss asking for (?:gift card|urgent transfer|wire)|relative in trouble)\b/i
+    ];
+
+    const deepfakeHits = deepfakePatterns.filter((rx) => rx.test(lower));
+    if (deepfakeHits.length > 0) {
+      extra += 3;
+      notes.push(`Deepfake / voice-clone or executive/family impersonation script signal (${deepfakeHits.length} pattern match(es)) — confirm via a known callback number or separate channel (+3)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectLongConAndDeepfake(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Long-Con & Deepfake / Voice-Clone Script Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>
 </html>
