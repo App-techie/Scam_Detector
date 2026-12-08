@@ -1230,5 +1230,60 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_SENDER_STALE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function inspectSenderAndStaleRisk(sender, report) {
+    const s = (sender || "").trim();
+    const notes = [];
+    let extra = 0;
+
+    if (s) {
+      const is10Digit = /^(?:\+91[\s-]?)?[6-9]\d{9}$/.test(s);
+      const isDltHeader = /^[A-Z]{2}-[A-Z0-9]{4,8}$/.test(s);
+      const isShortCode = /^\d{4,8}$/.test(s);
+
+      if (isDltHeader) {
+        notes.push(`DLT-style header '${s}' detected — verify message text and links still match the claimed brand (spoofed headers still require link verification) (+0).`);
+      } else if (isShortCode) {
+        notes.push(`Numeric shortcode '${s}' detected — confirm against official bank/service alerts before acting (+0).`);
+      } else if (is10Digit) {
+        notes.push(`Standard 10-digit/mobile number '${s}' detected — recycled SIMs and stale crowd-labels can misclassify reassigned numbers; verify independently (+1).`);
+        extra += 1;
+      } else {
+        notes.push(`Non-standard sender identifier '${s}' — treat unsolicited claims cautiously until verified via official channels (+1).`);
+        extra += 1;
+      }
+    } else {
+      notes.push("No sender header or number supplied — stale/unverified context assumed; verify source channel directly (+0).");
+    }
+
+    notes.push("Stale-Label Hygiene Note: Crowdsourced spam/safe tags can become outdated when phone numbers are recycled or domains change hands; rely on current behavioral & domain signals.");
+
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+    }
+
+    report.line_breakdown.push({
+      line_no: (report.line_breakdown.length || 0) + 1,
+      text: "[Sender & Stale-Label Hygiene]",
+      flagged: extra > 0,
+      notes
+    });
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return inspectSenderAndStaleRisk(sender, report);
+  };
+})();
+</script>
 </body>
 </html>
