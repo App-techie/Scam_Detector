@@ -1835,6 +1835,53 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_QR_GIFT_CRYPTO_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectQrGiftAndCryptoVouchers(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const qrPaymentHit = /\b(scan (?:the |this )?qr|qr code|scan to (?:receive|get|claim|refund)|pay via qr)\b/i.test(lower);
+    if (qrPaymentHit) {
+      const hasReceiveOrRefund = /\b(receive|get|claim|refund|cashback|reward|prize|refunddesk)\b/i.test(lower) || /upi:\/\/pay\?/i.test(t);
+      extra += hasReceiveOrRefund ? 3 : 2;
+      notes.push(`QR code payment / scan lure detected — scanning a QR code or entering a UPI PIN authorizes sending money, never receiving funds (+${hasReceiveOrRefund ? 3 : 2})`);
+    }
+
+    const voucherCryptoHit = /\b(gift card|itunes card|google play (?:card|code|voucher)|amazon (?:gift )?card|steam (?:wallet|card)|crypto voucher|bitcoin voucher|usdt|wallet address|0x[a-f0-9]{16,})\b/i.test(lower);
+    if (voucherCryptoHit) {
+      extra += 3;
+      notes.push(`Gift card or crypto voucher / wallet payment lure detected — irreversible voucher codes and crypto transfers are common untraceable payment demands (+3)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectQrGiftAndCryptoVouchers(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
@@ -1919,6 +1966,53 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Upfront Fee, Job Offer & Instant Loan Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_QR_GIFT_CRYPTO_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectQrGiftAndCryptoVouchers(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const qrPaymentHit = /\b(scan (?:the |this )?qr|qr code|scan to (?:receive|get|claim|refund)|pay via qr)\b/i.test(lower);
+    if (qrPaymentHit) {
+      const hasReceiveOrRefund = /\b(receive|get|claim|refund|cashback|reward|prize|refunddesk)\b/i.test(lower) || /upi:\/\/pay\?/i.test(t);
+      extra += hasReceiveOrRefund ? 3 : 2;
+      notes.push(`QR code payment / scan lure detected — scanning a QR code or entering a UPI PIN authorizes sending money, never receiving funds (+${hasReceiveOrRefund ? 3 : 2})`);
+    }
+
+    const voucherCryptoHit = /\b(gift card|itunes card|google play (?:card|code|voucher)|amazon (?:gift )?card|steam (?:wallet|card)|crypto voucher|bitcoin voucher|usdt|wallet address|0x[a-f0-9]{16,})\b/i.test(lower);
+    if (voucherCryptoHit) {
+      extra += 3;
+      notes.push(`Gift card or crypto voucher / wallet payment lure detected — irreversible voucher codes and crypto transfers are common untraceable payment demands (+3)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectQrGiftAndCryptoVouchers(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
         flagged: true,
         notes
       });
@@ -2173,6 +2267,53 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_QR_GIFT_CRYPTO_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectQrGiftAndCryptoVouchers(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const qrPaymentHit = /\b(scan (?:the |this )?qr|qr code|scan to (?:receive|get|claim|refund)|pay via qr)\b/i.test(lower);
+    if (qrPaymentHit) {
+      const hasReceiveOrRefund = /\b(receive|get|claim|refund|cashback|reward|prize|refunddesk)\b/i.test(lower) || /upi:\/\/pay\?/i.test(t);
+      extra += hasReceiveOrRefund ? 3 : 2;
+      notes.push(`QR code payment / scan lure detected — scanning a QR code or entering a UPI PIN authorizes sending money, never receiving funds (+${hasReceiveOrRefund ? 3 : 2})`);
+    }
+
+    const voucherCryptoHit = /\b(gift card|itunes card|google play (?:card|code|voucher)|amazon (?:gift )?card|steam (?:wallet|card)|crypto voucher|bitcoin voucher|usdt|wallet address|0x[a-f0-9]{16,})\b/i.test(lower);
+    if (voucherCryptoHit) {
+      extra += 3;
+      notes.push(`Gift card or crypto voucher / wallet payment lure detected — irreversible voucher codes and crypto transfers are common untraceable payment demands (+3)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectQrGiftAndCryptoVouchers(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
@@ -2257,6 +2398,53 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Upfront Fee, Job Offer & Instant Loan Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_QR_GIFT_CRYPTO_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectQrGiftAndCryptoVouchers(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const qrPaymentHit = /\b(scan (?:the |this )?qr|qr code|scan to (?:receive|get|claim|refund)|pay via qr)\b/i.test(lower);
+    if (qrPaymentHit) {
+      const hasReceiveOrRefund = /\b(receive|get|claim|refund|cashback|reward|prize|refunddesk)\b/i.test(lower) || /upi:\/\/pay\?/i.test(t);
+      extra += hasReceiveOrRefund ? 3 : 2;
+      notes.push(`QR code payment / scan lure detected — scanning a QR code or entering a UPI PIN authorizes sending money, never receiving funds (+${hasReceiveOrRefund ? 3 : 2})`);
+    }
+
+    const voucherCryptoHit = /\b(gift card|itunes card|google play (?:card|code|voucher)|amazon (?:gift )?card|steam (?:wallet|card)|crypto voucher|bitcoin voucher|usdt|wallet address|0x[a-f0-9]{16,})\b/i.test(lower);
+    if (voucherCryptoHit) {
+      extra += 3;
+      notes.push(`Gift card or crypto voucher / wallet payment lure detected — irreversible voucher codes and crypto transfers are common untraceable payment demands (+3)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectQrGiftAndCryptoVouchers(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[QR Scan Payment & Gift Card / Crypto Voucher Check]",
         flagged: true,
         notes
       });
