@@ -109,6 +109,35 @@
     }
   }
 
+  function applyNavLinkStyle(btn) {
+    btn.className = "";
+    btn.style.cssText = [
+      "background:rgba(45,212,191,0.08);",
+      "color:#F1F5F9;",
+      "border:1px solid rgba(45,212,191,0.45);",
+      "border-radius:8px;",
+      "padding:6px 12px;",
+      "font-size:0.86rem;",
+      "font-weight:500;",
+      "line-height:1.25;",
+      "cursor:pointer;",
+      "display:inline-flex;",
+      "align-items:center;",
+      "vertical-align:middle;",
+      "transition:background 0.15s ease,color 0.15s ease,border-color 0.15s ease;"
+    ].join("");
+    btn.addEventListener("mouseenter", () => {
+      btn.style.background = "rgba(45,212,191,0.18)";
+      btn.style.borderColor = "#2DD4BF";
+      btn.style.color = "#FFFFFF";
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.background = "rgba(45,212,191,0.08)";
+      btn.style.borderColor = "rgba(45,212,191,0.45)";
+      btn.style.color = "#F1F5F9";
+    });
+  }
+
   function injectNavAndModal() {
     let navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
@@ -124,11 +153,7 @@
       });
 
       if (scannerEl && scannerEl.parentElement) {
-        if (scannerEl.className) {
-          navBtn.className = scannerEl.className;
-        } else {
-          navBtn.style.cssText = "background:transparent;color:#E2E8F0;border:1px solid #334155;border-radius:8px;padding:6px 12px;font-size:0.88rem;font-weight:500;cursor:pointer;";
-        }
+        applyNavLinkStyle(navBtn);
         scannerEl.parentElement.insertBefore(navBtn, scannerEl.nextSibling);
       } else {
         navBtn.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9998;background:#0F766E;color:#FFFFFF;border:1px solid #2DD4BF;border-radius:999px;padding:10px 16px;font-size:0.85rem;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.4);";
