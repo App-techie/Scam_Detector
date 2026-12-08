@@ -10,7 +10,7 @@
       sender: "VM-REFUND",
       message: "Your Rs.1,250 refund is pending. Open upi://pay?pa=refundclaim@okicici&pn=RefundDesk&am=1250 and enter your UPI PIN to receive the refund.",
       clues: ["UPI PIN", "refundclaim@okicici"],
-      clueNote: "You never enter a UPI PIN to receive money?that PIN sends money out.",
+      clueNote: "You never enter a UPI PIN to receive money--that PIN sends money out.",
       safeBtn: "Check official app instead",
       safeMsg: "Refunds never need a UPI PIN. Check your order or bank app directly.",
       trapBtn: "Enter UPI PIN to claim",
@@ -91,6 +91,7 @@
 
   var mode = "picker";
   var selectedId = null;
+  var navItems = [];
 
   function esc(s) {
     return String(s || "")
@@ -98,6 +99,88 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function injectNavSyncStyles() {
+    if (document.getElementById("aletro-nav-sync-style")) return;
+    var st = document.createElement("style");
+    st.id = "aletro-nav-sync-style";
+    st.textContent =
+      ".aletro-top-nav-btn {" +
+      "  background: transparent;" +
+      "  color: #CBD5E1;" +
+      "  border: 1px solid transparent;" +
+      "  border-radius: 10px;" +
+      "  padding: 7px 14px;" +
+      "  font-family: inherit;" +
+      "  font-size: 0.88rem;" +
+      "  font-weight: 500;" +
+      "  line-height: 1.25;" +
+      "  text-decoration: none;" +
+      "  cursor: pointer;" +
+      "  display: inline-flex;" +
+      "  align-items: center;" +
+      "  justify-content: center;" +
+      "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;" +
+      "}" +
+      ".aletro-top-nav-btn:hover {" +
+      "  color: #F8FAFC;" +
+      "  background: rgba(45, 212, 191, 0.08);" +
+      "  border-color: rgba(45, 212, 191, 0.28);" +
+      "}" +
+      ".aletro-top-nav-btn.is-active {" +
+      "  color: #5EEAD4;" +
+      "  background: rgba(15, 118, 110, 0.24);" +
+      "  border-color: rgba(45, 212, 191, 0.65);" +
+      "  font-weight: 600;" +
+      "}";
+    document.head.appendChild(st);
+  }
+
+  function setActiveNav(targetEl) {
+    for (var i = 0; i < navItems.length; i++) {
+      navItems[i].classList.remove("is-active");
+    }
+    if (targetEl) {
+      targetEl.classList.add("is-active");
+    }
+  }
+
+  function setupTopNavUniformity(awarenessBtn) {
+    var labels = ["Scanner", "Awareness", "Results", "How It Works"];
+    var all = Array.prototype.slice.call(document.querySelectorAll("a, button"));
+    var matched = [];
+
+    for (var i = 0; i < labels.length; i++) {
+      var lbl = labels[i];
+      if (lbl === "Awareness" && awarenessBtn) {
+        matched.push(awarenessBtn);
+        continue;
+      }
+      var found = all.find(function (el) {
+        if (el === awarenessBtn) return false;
+        return (el.textContent || "").trim() === lbl && el.offsetHeight > 0;
+      });
+      if (found) matched.push(found);
+    }
+
+    navItems = matched;
+    for (var j = 0; j < navItems.length; j++) {
+      (function (item) {
+        item.classList.remove("active", "current", "selected");
+        item.classList.add("aletro-top-nav-btn");
+        item.addEventListener("click", function () {
+          setActiveNav(item);
+        });
+      })(navItems[j]);
+    }
+
+    var scannerItem = navItems.find(function (el) {
+      return (el.textContent || "").trim() === "Scanner";
+    });
+    if (scannerItem) {
+      setActiveNav(scannerItem);
+    }
   }
 
   function highlightText(mod) {
@@ -190,11 +273,21 @@
     b.innerHTML = html;
   }
 
+  function restoreScannerActive() {
+    var scannerItem = navItems.find(function (el) {
+      return (el.textContent || "").trim() === "Scanner";
+    });
+    if (scannerItem) {
+      setActiveNav(scannerItem);
+    }
+  }
+
   function handleClick(e) {
     var modal = document.getElementById("aletro-awareness-modal");
     if (!modal) return;
     if (e.target === modal) {
       modal.style.display = "none";
+      restoreScannerActive();
       return;
     }
 
@@ -202,6 +295,7 @@
     while (el && el !== modal) {
       if (el.id === "aletro-close-awareness") {
         modal.style.display = "none";
+        restoreScannerActive();
         return;
       }
       var act = el.getAttribute ? el.getAttribute("data-action") : null;
@@ -236,17 +330,14 @@
   }
 
   function init() {
+    injectNavSyncStyles();
+
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
       navBtn = document.createElement("button");
       navBtn.type = "button";
       navBtn.id = "aletro-nav-awareness-btn";
       navBtn.textContent = "Awareness";
-      navBtn.style.cssText =
-        "background:rgba(45,212,191,0.12);color:#F1F5F9;" +
-        "border:1px solid rgba(45,212,191,0.5);border-radius:999px;" +
-        "padding:6px 14px;font-size:0.86rem;font-weight:600;cursor:pointer;" +
-        "display:inline-flex;align-items:center;gap:6px;vertical-align:middle;";
 
       var all = document.querySelectorAll("a, button, span, div");
       var scanner = null;
@@ -267,8 +358,11 @@
       }
     }
 
+    setupTopNavUniformity(navBtn);
+
     navBtn.onclick = function (ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
+      setActiveNav(navBtn);
       var modal = document.getElementById("aletro-awareness-modal");
       if (modal) {
         mode = "picker";
