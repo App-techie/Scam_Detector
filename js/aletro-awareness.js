@@ -146,12 +146,17 @@
       "  padding: 0 !important;" +
       "  overflow-x: hidden !important;" +
       "}" +
-      "header, main, section, footer {" +
+      "header, main, section, footer, .container, .workspace-main {" +
       "  box-sizing: border-box !important;" +
       "}" +
-      "main {" +
-      "  padding-bottom: 0 !important;" +
-      "  margin-bottom: 0 !important;" +
+      "main.workspace-main {" +
+      "  padding: 0 0 40px 0 !important;" +
+      "  margin: 0 !important;" +
+      "}" +
+      "main.workspace-main > .container {" +
+      "  max-width: 1240px !important;" +
+      "  margin: 0 auto !important;" +
+      "  padding: 0 48px !important;" +
       "}" +
       "header {" +
       "  padding-left: 48px !important;" +
@@ -215,30 +220,25 @@
       "body .aletro-equal-band {" +
       "  display: block !important;" +
       "  width: 100% !important;" +
-      "  max-width: none !important;" +
-      "  margin: 0 !important;" +
-      "  padding: 40px 48px !important;" +
-      "  border-left: none !important;" +
-      "  border-right: none !important;" +
-      "  border-radius: 0 !important;" +
+      "  max-width: 1240px !important;" +
+      "  margin: 32px auto 0 auto !important;" +
+      "  padding: 36px 40px !important;" +
+      "  border-radius: 16px !important;" +
+      "  border: 1px solid #1E293B !important;" +
       "  color: #E2E8F0 !important;" +
       "}" +
       "body #aletro-hiw-enhanced {" +
       "  background: linear-gradient(180deg, #071022 0%, #0B162C 100%) !important;" +
-      "  border-top: 1px solid #1E293B !important;" +
-      "  border-bottom: none !important;" +
       "}" +
       "body #aletro-about-us-section {" +
       "  background: #091122 !important;" +
-      "  border-top: 1px solid #1E293B !important;" +
-      "  border-bottom: 1px solid #1E293B !important;" +
       "  overflow: hidden !important;" +
-      "  transition: background 0.2s ease !important;" +
+      "  transition: background 0.2s ease, border-color 0.2s ease !important;" +
       "}" +
       "body .aletro-equal-inner {" +
       "  width: 100% !important;" +
-      "  max-width: 1240px !important;" +
-      "  margin: 0 auto !important;" +
+      "  max-width: 100% !important;" +
+      "  margin: 0 !important;" +
       "  padding: 0 !important;" +
       "}" +
       "body .aletro-equal-header {" +
@@ -254,7 +254,7 @@
       "body .aletro-equal-grid {" +
       "  display: grid !important;" +
       "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
-      "  gap: 22px !important;" +
+      "  gap: 20px !important;" +
       "  width: 100% !important;" +
       "  margin: 0 !important;" +
       "  padding: 0 !important;" +
@@ -262,7 +262,8 @@
       "}" +
       "@media (max-width: 900px) {" +
       "  body .aletro-equal-grid { grid-template-columns: 1fr !important; }" +
-      "  body .aletro-equal-band { padding: 28px 20px !important; }" +
+      "  body .aletro-equal-band { width: calc(100% - 40px) !important; margin: 24px 20px 0 20px !important; padding: 24px 20px !important; }" +
+      "  main.workspace-main > .container { padding: 0 20px !important; }" +
       "  header { padding-left: 20px !important; padding-right: 20px !important; }" +
       "}" +
       "body .aletro-equal-card {" +
@@ -330,7 +331,7 @@
       "}" +
       "body .aletro-equal-bottom-bar {" +
       "  width: 100% !important;" +
-      "  margin: 22px 0 0 0 !important;" +
+      "  margin: 20px 0 0 0 !important;" +
       "  padding: 16px 22px !important;" +
       "  border-radius: 12px !important;" +
       "  background: #081121 !important;" +
@@ -339,14 +340,14 @@
       "body .aletro-hiw-inspector {" +
       "  display: grid !important;" +
       "  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;" +
-      "  gap: 22px !important;" +
+      "  gap: 20px !important;" +
       "  align-items: center !important;" +
       "}" +
       "body .aletro-about-footer-bar {" +
       "  display: flex !important;" +
       "  justify-content: space-between !important;" +
       "  align-items: center !important;" +
-      "  gap: 22px !important;" +
+      "  gap: 20px !important;" +
       "  flex-wrap: wrap !important;" +
       "}" +
       "@media (max-width: 900px) {" +
@@ -368,14 +369,30 @@
       "  border-color: #2DD4BF !important;" +
       "  background: rgba(13, 148, 136, 0.2) !important;" +
       "}" +
-      "footer {" +
-      "  margin-top: 0 !important;" +
+      "#aletro-awareness-section {" +
+      "  max-width: 1240px !important;" +
+      "  margin: 32px auto 0 auto !important;" +
+      "}" +
+      "footer, footer.site-footer {" +
+      "  margin-top: 32px !important;" +
       "  padding: 20px 48px !important;" +
-      "  border-top: none !important;" +
+      "  border-top: 1px solid #1E293B !important;" +
       "}" +
       "@media (max-width: 900px) {" +
-      "  footer { padding: 18px 20px !important; }" +
+      "  footer, footer.site-footer { padding: 18px 20px !important; }" +
       "}";
+  }
+
+  function placeBeforeFooter(el, mainContainer) {
+    if (!el) return;
+    var footer = document.querySelector("footer.site-footer, footer");
+    if (footer && footer.parentElement) {
+      footer.parentElement.insertBefore(el, footer);
+    } else if (mainContainer) {
+      mainContainer.appendChild(el);
+    } else if (!el.parentElement) {
+      document.body.appendChild(el);
+    }
   }
 
   function hideLegacyHowItWorksAndGaps() {
@@ -389,15 +406,24 @@
       var hasHiwCards = txt.indexOf("Official Domain Comparison") !== -1 &&
         txt.indexOf("Sender & Threat Signals") !== -1 &&
         txt.indexOf("Line-by-Line Forensics") !== -1;
-      if (hasHiwCards && el.tagName === "SECTION") {
+      if (hasHiwCards && (el.tagName === "SECTION" || el.id === "how-it-works")) {
         el.classList.add("aletro-legacy-hiw-hidden");
+      }
+    }
+
+    var resultsSec = document.getElementById("results-section");
+    if (resultsSec) {
+      var isVisible = window.getComputedStyle(resultsSec).display !== "none";
+      var hasContent = (resultsSec.innerText || "").replace(/UNKNOWN\s*[?-]\s*AWAITING SCAN/i, "").trim().length > 0;
+      if (!isVisible || !hasContent) {
+        resultsSec.classList.add("aletro-legacy-hiw-hidden");
       }
     }
 
     var allSections = Array.prototype.slice.call(document.querySelectorAll("section"));
     for (var j = 0; j < allSections.length; j++) {
       var sec = allSections[j];
-      if (sec.id === "aletro-hiw-enhanced" || sec.id === "aletro-about-us-section") continue;
+      if (sec.id === "aletro-hiw-enhanced" || sec.id === "aletro-about-us-section" || sec.id === "scanner") continue;
       if (sec.querySelector("textarea, input, form")) continue;
       var visibleText = (sec.innerText || sec.textContent || "").replace(/\s+/g, "");
       if (visibleText.length === 0) {
@@ -423,7 +449,7 @@
 
   function enhanceHowItWorksSection() {
     var existing = document.getElementById("aletro-hiw-enhanced");
-    var aboutSec = document.getElementById("aletro-about-us-section");
+    var mainContainer = document.querySelector("main.workspace-main > .container");
 
     if (!existing) {
       existing = document.createElement("section");
@@ -465,11 +491,7 @@
       '  <div id="aletro-hiw-inspector" class="aletro-equal-bottom-bar aletro-hiw-inspector"></div>' +
       "</div>";
 
-    if (aboutSec && aboutSec.parentElement) {
-      aboutSec.parentElement.insertBefore(existing, aboutSec);
-    } else if (!existing.parentElement) {
-      document.body.appendChild(existing);
-    }
+    placeBeforeFooter(existing, mainContainer);
     renderHiwInspector("domain");
 
     if (!existing.dataset.hiwBound) {
@@ -503,9 +525,9 @@
       top: targetY,
       behavior: "smooth"
     });
-    sec.style.borderTopColor = "#2DD4BF";
+    sec.style.borderColor = "#2DD4BF";
     setTimeout(function () {
-      sec.style.borderTopColor = "#1E293B";
+      sec.style.borderColor = "#1E293B";
     }, 1100);
   }
 
@@ -601,6 +623,7 @@
 
   function ensureAboutSection() {
     var sec = document.getElementById("aletro-about-us-section");
+    var mainContainer = document.querySelector("main.workspace-main > .container");
     if (!sec) {
       sec = document.createElement("section");
       sec.id = "aletro-about-us-section";
@@ -654,15 +677,17 @@
       "  </div>" +
       "</div>";
 
-    var footer = document.querySelector("footer");
-    if (footer && footer.parentElement) {
-      footer.parentElement.insertBefore(sec, footer);
-    } else if (!sec.parentElement) {
-      document.body.appendChild(sec);
-    }
-
+    placeBeforeFooter(sec, mainContainer);
     bindAboutInteractiveEffect(sec);
     return sec;
+  }
+
+  function normalizeAwarenessSection() {
+    var aw = document.getElementById("aletro-awareness-section");
+    var mainContainer = document.querySelector("main.workspace-main > .container");
+    if (aw) {
+      placeBeforeFooter(aw, mainContainer);
+    }
   }
 
   function scrollToPageBottomWithAbout() {
@@ -676,9 +701,9 @@
       behavior: "smooth"
     });
     if (sec) {
-      sec.style.borderTopColor = "#2DD4BF";
+      sec.style.borderColor = "#2DD4BF";
       setTimeout(function () {
-        sec.style.borderTopColor = "#1E293B";
+        sec.style.borderColor = "#1E293B";
       }, 1200);
     }
   }
@@ -918,8 +943,9 @@
   function init() {
     try { injectNavSyncStyles(); } catch (e1) {}
     try { bindBrandRefresh(); } catch (e1b) {}
-    try { ensureAboutSection(); } catch (e2) {}
     try { enhanceHowItWorksSection(); } catch (e1c) {}
+    try { ensureAboutSection(); } catch (e2) {}
+    try { normalizeAwarenessSection(); } catch (e2a) {}
     try { hideLegacyHowItWorksAndGaps(); } catch (e2b) {}
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
@@ -1013,6 +1039,7 @@
   }
   window.addEventListener("load", function () {
     injectNavSyncStyles();
+    normalizeAwarenessSection();
     hideLegacyHowItWorksAndGaps();
   });
   setTimeout(init, 600);
