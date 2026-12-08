@@ -1285,5 +1285,48 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_VERIFY_LINK_WIRED */
+(function () {
+  if (typeof window.verifyLink !== "function") return;
+  const origVerifyLink = window.verifyLink;
+  const localAbusedHosts = typeof ABUSED_HOST_PLATFORMS !== "undefined" ? ABUSED_HOST_PLATFORMS : ["forms.gle", "docs.google.com", "sites.google.com", "drive.google.com", "notion.site", "notion.so", "sharepoint.com", "1drv.ms", "linktr.ee", "bit.ly"];
+  const localTlds = typeof SUSPICIOUS_TLDS !== "undefined" ? SUSPICIOUS_TLDS : [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".loan", ".work", ".live", ".online", ".shop", ".icu"];
+  const localNorm = typeof normalizeConfusables === "function" ? normalizeConfusables : (s) => s.normalize("NFKC");
+  const localHomo = typeof hasHomoglyphOrPunycode === "function" ? hasHomoglyphOrPunycode : (r, a) => a.includes("xn--") || /[^\x00-\x7F]/.test(r);
+  const localEntropy = typeof calculateShannonEntropy === "function" ? calculateShannonEntropy : () => 0;
+
+  window.verifyLink = function (rawUrl, messageBrands = [], hasSensitiveLure = false) {
+    const cleaned = String(rawUrl || "").replace(/[.,;:!?)"']+$/, "");
+    const rawHost = cleaned.replace(/^https?:\/\//i, "").split(/[/?#]/)[0].toLowerCase();
+    let asciiHost = "";
+    try { asciiHost = new URL(/^https?:\/\//i.test(cleaned) ? cleaned : "http://" + cleaned).hostname.toLowerCase(); } catch { asciiHost = ""; }
+    if (!asciiHost) return origVerifyLink(rawUrl, messageBrands, hasSensitiveLure);
+
+    const deconfused = localNorm(rawHost).toLowerCase();
+    if (localHomo(rawHost, asciiHost)) {
+      const expected = (messageBrands && messageBrands.length) ? Array.from(new Set(messageBrands.flatMap((b) => (OFFICIAL_DOMAINS[b] || [])))).join(", ") : "Standard ASCII official domain";
+      return { raw_url: rawUrl, host: `${rawHost} (${asciiHost})`, official_expected: expected, status: "impersonation", points: 5, detail: `HOMOGLYPH / PUNYCODE SPOOF '${rawHost}' -> '${asciiHost}' detected (+5)` };
+    }
+
+    if (localAbusedHosts.some((p) => asciiHost === p || asciiHost.endsWith("." + p)) && (hasSensitiveLure || (messageBrands && messageBrands.length > 0))) {
+      const expected = (messageBrands && messageBrands.length) ? Array.from(new Set(messageBrands.flatMap((b) => (OFFICIAL_DOMAINS[b] || [])))).join(", ") : "Official portal (not a third-party form/doc link)";
+      return { raw_url: rawUrl, host: asciiHost, official_expected: expected, status: "impersonation", points: 4, detail: `SUSPICIOUS HOSTED FORM/DOC '${asciiHost}' paired with sensitive lure/brand claim (+4)` };
+    }
+
+    const base = origVerifyLink(rawUrl, messageBrands, hasSensitiveLure);
+    const label = deconfused.split(".")[0] || "";
+    const entropy = localEntropy(label);
+    const digits = (label.match(/\d/g) || []).length;
+    const hyphens = (label.match(/-/g) || []).length;
+    const isRiskyTld = localTlds.some((t) => asciiHost.endsWith(t));
+    if ((label.length >= 10 && entropy >= 3.4) || digits >= 4 || hyphens >= 3) {
+      const extra = isRiskyTld ? 2 : 1;
+      return { ...base, status: base.status === "verified_official" ? base.status : "unverified_risky", points: base.points + extra, detail: `${base.detail} + zero-day domain heuristic (entropy ${entropy.toFixed(2)}, digits ${digits}, hyphens ${hyphens}) (+${extra})` };
+    }
+    return base;
+  };
+})();
+</script>
 </body>
 </html>
