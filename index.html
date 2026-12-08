@@ -1594,5 +1594,84 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   });
 })();
 </script>
+<script>
+/* ALETRO_BRAND_SPOOF_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+  const brandTargets = [
+    { key: "sbi", terms: ["sbi", "state bank of india", "yono"], official: ["sbi.co.in", "onlinesbi.sbi", "sbicard.com"] },
+    { key: "hdfc", terms: ["hdfc", "hdfc bank"], official: ["hdfcbank.com"] },
+    { key: "icici", terms: ["icici", "icici bank"], official: ["icicibank.com"] },
+    { key: "axis", terms: ["axis", "axis bank"], official: ["axisbank.com"] },
+    { key: "upi", terms: ["upi", "npci", "bhim", "gpay", "phonepe", "paytm"], official: ["npci.org.in", "bhimupi.org.in", "pay.google.com", "phonepe.com", "paytm.com"] },
+    { key: "gov", terms: ["india post", "epfo", "income tax", "uidai", "aadhaar", "parivahan", "challan", "tangedco", "tneb"], official: ["indiapost.gov.in", "epfindia.gov.in", "incometax.gov.in", "uidai.gov.in", "parivahan.gov.in", "tangedco.org", "tnebnet.org"] },
+    { key: "courier", terms: ["dhl", "fedex", "bluedart", "delhivery", "amazon", "flipkart"], official: ["dhl.com", "fedex.com", "bluedart.com", "delhivery.com", "amazon.in", "flipkart.com"] }
+  ];
+  const lookalikeKeywords = ["kyc", "update", "verify", "suspend", "blocked", "refund", "reward", "claim", "signin", "login", "secure", "portal", "helpdesk", "support", "renew", "bonus", "cashback"];
+
+  function extractHosts(text) {
+    const rawMatches = String(text || "").match(/(?:https?:\/\/|www\.)[^\s"'<>)]+/gi) || [];
+    return rawMatches.map((u) => {
+      const hostPart = u.replace(/^(?:https?:\/\/|www\.)/i, "").split(/[/?#]/)[0].toLowerCase();
+      return hostPart;
+    }).filter(Boolean);
+  }
+
+  function isOfficialForBrand(host, officialList) {
+    return officialList.some((dom) => host === dom || host.endsWith("." + dom));
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const msg = String(message || "");
+    const lower = msg.toLowerCase();
+    const hosts = extractHosts(msg);
+    const notes = [];
+    let extra = 0;
+
+    brandTargets.forEach((b) => {
+      const mentioned = b.terms.some((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+      if (!mentioned) return;
+
+      if (hosts.length > 0) {
+        const mismatched = hosts.filter((h) => !isOfficialForBrand(h, b.official));
+        if (mismatched.length > 0) {
+          extra += 3;
+          notes.push(`Brand-domain mismatch for ${b.key.toUpperCase()}: link host(s) [${mismatched.join(", ")}] do not match official domain(s) (${b.official.join(", ")}) (+3)`);
+        }
+      }
+
+      const foundLookalikes = lookalikeKeywords.filter((kw) => new RegExp(`\\b${kw}\\b`, "i").test(lower));
+      if (foundLookalikes.length >= 2) {
+        extra += 2;
+        notes.push(`Lookalike lure keywords paired with ${b.key.toUpperCase()} claim: ${foundLookalikes.join(", ")} (+2)`);
+      }
+    });
+
+    if (hosts.length > 0 && extra === 0) {
+      const hostLookalikes = hosts.filter((h) => lookalikeKeywords.some((kw) => h.includes(kw)));
+      if (hostLookalikes.length > 0) {
+        extra += 2;
+        notes.push(`Lookalike action keyword inside domain label (${hostLookalikes.join(", ")}) — verify domain authenticity before entering credentials (+2)`);
+      }
+    }
+
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Brand-Domain Mismatch & Lookalike Keyword Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>
 </html>
