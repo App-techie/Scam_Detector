@@ -1312,3 +1312,182 @@
   });
   setInterval(applyResultsForensicsTheme, 1200);
 })();
+(function () {
+  var THEME_CSS =
+    ".aletro-legacy-hiw-hidden {" +
+    "  display: none !important;" +
+    "  height: 0 !important;" +
+    "  min-height: 0 !important;" +
+    "  margin: 0 !important;" +
+    "  padding: 0 !important;" +
+    "  border: 0 !important;" +
+    "  overflow: hidden !important;" +
+    "}" +
+    "#results-section.aletro-legacy-hiw-hidden {" +
+    "  display: block !important;" +
+    "  height: auto !important;" +
+    "  min-height: 0 !important;" +
+    "  overflow: visible !important;" +
+    "}" +
+    "body #results-section, body #results-section.results-card {" +
+    "  background: linear-gradient(180deg, #0B1528 0%, #070E1C 100%) !important;" +
+    "  background-color: #091122 !important;" +
+    "  color: #E2E8F0 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 16px !important;" +
+    "  padding: 28px 32px !important;" +
+    "  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.5) !important;" +
+    "}" +
+    "body #results-section h2, body #results-section h3, body #results-section h4 {" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section .verdict-header, body #results-section #verdict-banner {" +
+    "  background: rgba(225, 29, 72, 0.14) !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 12px !important;" +
+    "  color: #FFE4E6 !important;" +
+    "}" +
+    "body #results-section .verdict-tag, body #results-section #verdict-badge {" +
+    "  background: #E11D48 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FDA4AF !important;" +
+    "  border-radius: 8px !important;" +
+    "}" +
+    "body #results-section #score-readout, body #results-section .score-badge {" +
+    "  background: #0F1C34 !important;" +
+    "  color: #FDA4AF !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 10px !important;" +
+    "}" +
+    "body #results-section .report-block, body #results-section #domain-section {" +
+    "  border-top-color: #1E293B !important;" +
+    "}" +
+    "body #results-section .domain-card {" +
+    "  background: #0E1A30 !important;" +
+    "  background-color: #0E1A30 !important;" +
+    "  border: 1px solid #23324D !important;" +
+    "  border-left: 4px solid #F43F5E !important;" +
+    "  border-radius: 12px !important;" +
+    "  padding: 18px 20px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .domain-card.verified {" +
+    "  border-left-color: #2DD4BF !important;" +
+    "}" +
+    "body #results-section .domain-card.warn {" +
+    "  border-left-color: #F59E0B !important;" +
+    "}" +
+    "body #results-section .domain-flag {" +
+    "  color: #FDA4AF !important;" +
+    "}" +
+    "body #results-section .domain-box {" +
+    "  background: #060D1C !important;" +
+    "  background-color: #060D1C !important;" +
+    "  border: 1px solid #263654 !important;" +
+    "  border-radius: 10px !important;" +
+    "  padding: 12px 14px !important;" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section .domain-box-caption {" +
+    "  color: #94A3B8 !important;" +
+    "}" +
+    "body #results-section .domain-desc, body #results-section .caution-note {" +
+    "  color: #CBD5E1 !important;" +
+    "}" +
+    "body #results-section .forensic-card {" +
+    "  background: #0E1A30 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 10px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .forensic-card.flagged {" +
+    "  border-left: 3px solid #F43F5E !important;" +
+    "}";
+
+  function syncScanResultsVisibilityAndTheme() {
+    var st = document.getElementById("aletro-results-forensics-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "aletro-results-forensics-style";
+    }
+    (document.body || document.head).appendChild(st);
+    if (st.textContent !== THEME_CSS) {
+      st.textContent = THEME_CSS;
+    }
+
+    var res = document.getElementById("results-section");
+    if (!res) return;
+
+    var scoreEl = document.getElementById("score-readout");
+    var lineListEl = document.getElementById("line-list");
+    var domainGridEl = document.getElementById("domain-grid");
+    var hasScanOutput =
+      (lineListEl && lineListEl.children && lineListEl.children.length > 0) ||
+      (domainGridEl && domainGridEl.children && domainGridEl.children.length > 0) ||
+      (scoreEl && scoreEl.textContent && scoreEl.textContent.indexOf("0 / 10") === -1 && scoreEl.textContent.trim().length > 0);
+
+    if (hasScanOutput) {
+      res.classList.remove("aletro-legacy-hiw-hidden");
+      if (res.style.display === "none" || !res.style.display) {
+        res.style.display = "block";
+      }
+    }
+
+    var nodes = res.querySelectorAll("*");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.style) continue;
+      var bg = (el.style.backgroundColor || "").replace(/\s+/g, "").toLowerCase();
+      if (bg === "#fff" || bg === "#ffffff" || bg === "white" || bg === "rgb(255,255,255)" || bg === "#f8fafc" || bg === "rgb(248,250,252)") {
+        el.style.setProperty("background-color", "#0D192F", "important");
+        el.style.setProperty("color", "#F8FAFC", "important");
+      }
+    }
+  }
+
+  function wireScanTrigger() {
+    var form = document.getElementById("intel-form");
+    var scanBtn = document.getElementById("scan-btn");
+    if (form && !form.dataset.aletroScanHooked) {
+      form.dataset.aletroScanHooked = "1";
+      form.addEventListener("submit", function () {
+        setTimeout(syncScanResultsVisibilityAndTheme, 30);
+        setTimeout(syncScanResultsVisibilityAndTheme, 180);
+      });
+    }
+    if (scanBtn && !scanBtn.dataset.aletroScanBtnHooked) {
+      scanBtn.dataset.aletroScanBtnHooked = "1";
+      scanBtn.addEventListener("click", function () {
+        setTimeout(syncScanResultsVisibilityAndTheme, 30);
+        setTimeout(syncScanResultsVisibilityAndTheme, 180);
+      });
+    }
+  }
+
+  function initScanResultsGuard() {
+    syncScanResultsVisibilityAndTheme();
+    wireScanTrigger();
+    if (!window.__ALETRO_SCAN_RES_OBS__ && typeof MutationObserver !== "undefined") {
+      window.__ALETRO_SCAN_RES_OBS__ = true;
+      var target = document.getElementById("results-section") || document.body;
+      if (target) {
+        var obs = new MutationObserver(function () {
+          syncScanResultsVisibilityAndTheme();
+        });
+        obs.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScanResultsGuard);
+  } else {
+    initScanResultsGuard();
+  }
+  window.addEventListener("load", function () {
+    initScanResultsGuard();
+    var res = document.getElementById("results-section");
+    if (res) res.classList.remove("aletro-legacy-hiw-hidden");
+  });
+  setTimeout(initScanResultsGuard, 500);
+})();
