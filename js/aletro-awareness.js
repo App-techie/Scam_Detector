@@ -193,12 +193,7 @@
       "  cursor: pointer;" +
       "  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;" +
       "}" +
-      ".aletro-about-pill:hover {" +
-      "  color: #5EEAD4;" +
-      "  border-color: #2DD4BF;" +
-      "  background: #152544;" +
-      "}" +
-      ".aletro-about-pill.is-selected {" +
+      ".aletro-about-pill:hover, .aletro-about-pill.is-selected {" +
       "  color: #5EEAD4;" +
       "  border-color: #2DD4BF;" +
       "  background: rgba(13, 148, 136, 0.2);" +
@@ -231,7 +226,7 @@
       "  border-color: #2DD4BF;" +
       "  background: #142442;" +
       "}" +
-      ".aletro-about-card:hover .aletro-card-title {" +
+      ".aletro-about-card:hover .aletro-card-title, .aletro-about-card.is-selected .aletro-card-title {" +
       "  color: #5EEAD4;" +
       "}" +
       ".aletro-about-card:hover .aletro-card-copy {" +
@@ -382,10 +377,14 @@
 
   function findNavTargetByText(label, excludeEl) {
     var all = Array.prototype.slice.call(document.querySelectorAll("a, button"));
-    return all.find(function (el) {
-      if (excludeEl && el === excludeEl) return false;
-      return (el.textContent || "").trim() === label && el.offsetHeight > 0;
-    });
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (excludeEl && el === excludeEl) continue;
+      if ((el.textContent || "").trim() === label && el.offsetHeight > 0) {
+        return el;
+      }
+    }
+    return null;
   }
 
   function setupTopNavUniformity(awarenessBtn, aboutBtn) {
@@ -401,7 +400,7 @@
         if (aboutBtn.parentElement !== howItWorks.parentElement) {
           howItWorks.parentElement.appendChild(aboutBtn);
         }
-        if (awarenessBtn.nextSibling !== aboutBtn) {
+        if (awarenessBtn && awarenessBtn.nextSibling !== aboutBtn) {
           howItWorks.parentElement.insertBefore(aboutBtn, awarenessBtn.nextSibling);
         }
       }
@@ -439,9 +438,13 @@
       })(navItems[j]);
     }
 
-    var scannerItem = navItems.find(function (el) {
-      return (el.textContent || "").trim() === "Scanner";
-    });
+    var scannerItem = null;
+    for (var k = 0; k < navItems.length; k++) {
+      if ((navItems[k].textContent || "").trim() === "Scanner") {
+        scannerItem = navItems[k];
+        break;
+      }
+    }
     if (scannerItem) {
       setActiveNav(scannerItem);
     }
@@ -538,12 +541,19 @@
   }
 
   function restoreScannerActive() {
-    var scannerItem = navItems.find(function (el) {
-      return (el.textContent || "").trim() === "Scanner";
-    });
-    if (scannerItem) {
-      setActiveNav(scannerItem);
+    for (var i = 0; i < navItems.length; i++) {
+      if ((navItems[i].textContent || "").trim() === "Scanner") {
+        setActiveNav(navItems[i]);
+        return;
+      }
     }
+  }
+
+  function getModById(id) {
+    for (var i = 0; i < MODULES.length; i++) {
+      if (MODULES[i].id === id) return MODULES[i];
+    }
+    return MODULES[0];
   }
 
   function handleClick(e) {
@@ -575,17 +585,17 @@
         return;
       }
       if (act === "clue") {
-        var cur = MODULES.find(function (m) { return m.id === selectedId; }) || MODULES[0];
+        var cur = getModById(selectedId);
         showNote("#0F292A", "#14B8A6", "#CCFBF1", "<strong>" + esc(el.getAttribute("data-clue")) + ":</strong> " + esc(cur.clueNote));
         return;
       }
       if (act === "safe") {
-        var sMod = MODULES.find(function (m) { return m.id === selectedId; }) || MODULES[0];
+        var sMod = getModById(selectedId);
         showNote("#062E26", "#10B981", "#ECFDF5", "<strong>Safe move:</strong> " + esc(sMod.safeMsg));
         return;
       }
       if (act === "trap") {
-        var tMod = MODULES.find(function (m) { return m.id === selectedId; }) || MODULES[0];
+        var tMod = getModById(selectedId);
         showNote("#310A16", "#F43F5E", "#FFE4E6", "<strong>Why it is risky:</strong> " + esc(tMod.trapMsg));
         return;
       }
@@ -594,8 +604,8 @@
   }
 
   function init() {
-    injectNavSyncStyles();
-    ensureAboutSection();
+    try { injectNavSyncStyles(); } catch (e1) {}
+    try { ensureAboutSection(); } catch (e2) {}
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
@@ -613,28 +623,28 @@
       aboutBtn.textContent = "About Us";
     }
 
-    var howItWorks = findNavTargetByText("How It Works", navBtn);
-    if (howItWorks && howItWorks.parentElement) {
-      if (awarenessBtn && awarenessBtn.parentElement !== howItWorks.parentElement) {
-        howItWorks.parentElement.appendChild(navBtn);
-      }
-      if (howItWorks.nextSibling !== navBtn) {
-        howItWorks.parentElement.insertBefore(navBtn, howItWorks.nextSibling);
-      }
-      if (aboutBtn) {
+    try {
+      var howItWorks = findNavTargetByText("How It Works", navBtn);
+      if (howItWorks && howItWorks.parentElement) {
+        if (navBtn.parentElement !== howItWorks.parentElement) {
+          howItWorks.parentElement.appendChild(navBtn);
+        }
+        if (howItWorks.nextSibling !== navBtn) {
+          howItWorks.parentElement.insertBefore(navBtn, howItWorks.nextSibling);
+        }
         if (aboutBtn.parentElement !== howItWorks.parentElement) {
           howItWorks.parentElement.appendChild(aboutBtn);
         }
         if (navBtn.nextSibling !== aboutBtn) {
           howItWorks.parentElement.insertBefore(aboutBtn, navBtn.nextSibling);
         }
+      } else if (!navBtn.parentElement) {
+        document.body.appendChild(navBtn);
+        document.body.appendChild(aboutBtn);
       }
-    } else if (!navBtn.parentElement) {
-      document.body.appendChild(navBtn);
-      document.body.appendChild(aboutBtn);
-    }
+    } catch (e3) {}
 
-    setupTopNavUniformity(navBtn, aboutBtn);
+    try { setupTopNavUniformity(navBtn, aboutBtn); } catch (e4) {}
 
     navBtn.onclick = function (ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
@@ -686,5 +696,5 @@
   } else {
     init();
   }
-  setTimeout(init, 500);
+  setTimeout(init, 600);
 })();
