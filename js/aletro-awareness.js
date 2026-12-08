@@ -150,8 +150,8 @@
       "  box-sizing: border-box !important;" +
       "}" +
       "header {" +
-      "  padding-left: 36px !important;" +
-      "  padding-right: 36px !important;" +
+      "  padding-left: 48px !important;" +
+      "  padding-right: 48px !important;" +
       "}" +
       "header nav, header .nav, header .nav-links, nav ul, nav div {" +
       "  display: inline-flex !important;" +
@@ -204,26 +204,26 @@
       "  border: 0 !important;" +
       "  overflow: hidden !important;" +
       "}" +
-      "#aletro-hiw-enhanced, #aletro-hiw-enhanced * {" +
+      "#aletro-hiw-enhanced, #aletro-hiw-enhanced *, #aletro-about-us-section, #aletro-about-us-section * {" +
       "  box-sizing: border-box !important;" +
       "  min-width: 0 !important;" +
       "}" +
       "#aletro-hiw-enhanced {" +
       "  width: 100% !important;" +
       "  margin: 0 !important;" +
-      "  padding: 36px 48px 34px 48px !important;" +
+      "  padding: 36px 48px !important;" +
       "  background: linear-gradient(180deg, #071022 0%, #0B162C 100%) !important;" +
       "  border-top: 1px solid #1E293B !important;" +
       "  color: #E2E8F0 !important;" +
       "}" +
       ".aletro-hiw-inner {" +
-      "  max-width: 1280px !important;" +
+      "  max-width: 1240px !important;" +
       "  margin: 0 auto !important;" +
       "}" +
       ".aletro-hiw-header {" +
       "  display: flex !important;" +
       "  justify-content: space-between !important;" +
-      "  align-items: baseline !important;" +
+      "  align-items: center !important;" +
       "  gap: 16px !important;" +
       "  margin-bottom: 20px !important;" +
       "  flex-wrap: wrap !important;" +
@@ -236,8 +236,8 @@
       "}" +
       "@media (max-width: 900px) {" +
       "  .aletro-hiw-grid { grid-template-columns: 1fr !important; }" +
-      "  #aletro-hiw-enhanced { padding: 28px 20px 26px 20px !important; }" +
-      "  header { padding-left: 18px !important; padding-right: 18px !important; }" +
+      "  #aletro-hiw-enhanced { padding: 28px 20px !important; }" +
+      "  header { padding-left: 20px !important; padding-right: 20px !important; }" +
       "}" +
       ".aletro-hiw-step {" +
       "  position: relative;" +
@@ -299,22 +299,18 @@
       "  background: #081121;" +
       "  border: 1px solid #1E293B;" +
       "  display: grid;" +
-      "  grid-template-columns: minmax(0, 1.35fr) minmax(0, 2fr);" +
+      "  grid-template-columns: repeat(2, minmax(0, 1fr));" +
       "  gap: 20px;" +
       "  align-items: center;" +
       "}" +
       "@media (max-width: 900px) {" +
-      "  .aletro-hiw-inspector { grid-template-columns: 1fr; gap: 12px; }" +
-      "}" +
-      "#aletro-about-us-section, #aletro-about-us-section * {" +
-      "  box-sizing: border-box !important;" +
-      "  min-width: 0 !important;" +
+      "  .aletro-hiw-inspector { grid-template-columns: 1fr; gap: 14px; }" +
       "}" +
       "#aletro-about-us-section {" +
       "  width: 100% !important;" +
       "  max-width: none !important;" +
       "  margin: 0 !important;" +
-      "  padding: 36px 48px 30px 48px !important;" +
+      "  padding: 36px 48px !important;" +
       "  border-radius: 0 !important;" +
       "  background: #091122 !important;" +
       "  border-top: 1px solid #1E293B !important;" +
@@ -326,18 +322,27 @@
       "  transition: background 0.2s ease !important;" +
       "}" +
       ".aletro-about-inner {" +
-      "  max-width: 1280px !important;" +
+      "  max-width: 1240px !important;" +
       "  margin: 0 auto !important;" +
+      "}" +
+      ".aletro-about-header {" +
+      "  display: flex !important;" +
+      "  justify-content: space-between !important;" +
+      "  align-items: center !important;" +
+      "  gap: 16px !important;" +
+      "  margin-bottom: 20px !important;" +
+      "  flex-wrap: wrap !important;" +
       "}" +
       ".aletro-about-grid {" +
       "  display: grid !important;" +
       "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
       "  gap: 20px !important;" +
       "  width: 100% !important;" +
+      "  align-items: stretch !important;" +
       "}" +
       "@media (max-width: 900px) {" +
       "  .aletro-about-grid { grid-template-columns: 1fr !important; }" +
-      "  #aletro-about-us-section { padding: 28px 20px 24px 20px !important; }" +
+      "  #aletro-about-us-section { padding: 28px 20px !important; }" +
       "}" +
       ".aletro-about-pill {" +
       "  padding: 6px 12px;" +
@@ -368,7 +373,7 @@
       "  font-size: 0.94rem;" +
       "  font-weight: 700;" +
       "  color: #FFFFFF;" +
-      "  margin-bottom: 6px;" +
+      "  margin-bottom: 8px;" +
       "  transition: color 0.16s ease;" +
       "}" +
       ".aletro-about-card .aletro-card-copy {" +
@@ -392,14 +397,25 @@
       ".aletro-about-card.is-selected {" +
       "  border-color: #2DD4BF;" +
       "}" +
+      ".aletro-about-footer-bar {" +
+      "  margin-top: 20px;" +
+      "  padding: 16px 20px;" +
+      "  border-radius: 12px;" +
+      "  background: #111D35;" +
+      "  border: 1px solid #1E293B;" +
+      "  display: flex;" +
+      "  justify-content: space-between;" +
+      "  align-items: center;" +
+      "  gap: 20px;" +
+      "  flex-wrap: wrap;" +
+      "}" +
       "footer {" +
       "  margin-top: 0 !important;" +
-      "  padding-left: 48px !important;" +
-      "  padding-right: 48px !important;" +
+      "  padding: 20px 48px !important;" +
       "  border-top: none !important;" +
       "}" +
       "@media (max-width: 900px) {" +
-      "  footer { padding-left: 20px !important; padding-right: 20px !important; }" +
+      "  footer { padding: 18px 20px !important; }" +
       "}";
   }
 
@@ -437,13 +453,13 @@
     if (!inspector) return;
     inspector.innerHTML =
       '<div style="display:flex;flex-direction:column;gap:8px;">' +
-      '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '    <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.05em;color:#5EEAD4;">' + esc(item.stage) + "</span>" +
       '    <span style="font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(45,212,191,0.14);border:1px solid rgba(94,234,212,0.35);color:#99F6E4;">' + esc(item.verdict) + "</span>" +
       "  </div>" +
       '  <div style="font-size:0.8rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F8FAFC;background:#101C33;padding:9px 12px;border-radius:8px;border:1px solid #1E293B;overflow-wrap:anywhere;">' + esc(item.sample) + "</div>" +
       "</div>" +
-      '<div style="font-size:0.84rem;line-height:1.62;color:#CBD5E1;">' + esc(item.detail) + "</div>";
+      '<div style="font-size:0.84rem;line-height:1.6;color:#CBD5E1;">' + esc(item.detail) + "</div>";
   }
 
   function enhanceHowItWorksSection() {
@@ -461,7 +477,7 @@
         "  </div>" +
         '  <div class="aletro-hiw-grid">' +
         '    <div class="aletro-hiw-step is-active" data-hiw="domain">' +
-        '      <div style="display:flex;flex-direction:column;gap:6px;">' +
+        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
         '        <span class="aletro-hiw-num">01 // DOMAIN CHECK</span>' +
         '        <h3 class="aletro-hiw-step-title">Official Domain Comparison</h3>' +
         '        <p class="aletro-hiw-step-copy">Checks extracted URLs and hostnames offline against trusted domains for banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>' +
@@ -469,7 +485,7 @@
         '      <div style="font-size:0.74rem;color:#5EEAD4;font-weight:600;">Inspect domain check -&gt;</div>' +
         "    </div>" +
         '    <div class="aletro-hiw-step" data-hiw="signals">' +
-        '      <div style="display:flex;flex-direction:column;gap:6px;">' +
+        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
         '        <span class="aletro-hiw-num">02 // SIGNAL SCAN</span>' +
         '        <h3 class="aletro-hiw-step-title">Sender &amp; Threat Signals</h3>' +
         '        <p class="aletro-hiw-step-copy">Inspects 10-digit personal numbers claiming institutional authority, urgency triggers, risky actions, APK mentions, and common scam templates.</p>' +
@@ -477,7 +493,7 @@
         '      <div style="font-size:0.74rem;color:#5EEAD4;font-weight:600;">Inspect threat signals -&gt;</div>' +
         "    </div>" +
         '    <div class="aletro-hiw-step" data-hiw="forensics">' +
-        '      <div style="display:flex;flex-direction:column;gap:6px;">' +
+        '      <div style="display:flex;flex-direction:column;gap:8px;">' +
         '        <span class="aletro-hiw-num">03 // CLEAR BREAKDOWN</span>' +
         '        <h3 class="aletro-hiw-step-title">Line-by-Line Forensics</h3>' +
         '        <p class="aletro-hiw-step-copy">Shows line-by-line findings and recommended countermeasures so you can review every signal clearly.</p>' +
@@ -632,9 +648,9 @@
       sec.id = "aletro-about-us-section";
       sec.innerHTML =
         '<div class="aletro-about-inner">' +
-        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">' +
-        '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '      <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;">About ALETRO</h2>' +
+        '  <div class="aletro-about-header">' +
+        '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '      <h2 style="margin:0;font-size:1.2rem;color:#5EEAD4;letter-spacing:-0.01em;">About ALETRO</h2>' +
         '      <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
         '      <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
         '      <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
@@ -655,10 +671,10 @@
         '      <p class="aletro-card-copy">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
         "    </div>" +
         "  </div>" +
-        '  <div style="margin-top:16px;padding:12px 16px;border-radius:10px;background:#111D35;border:1px solid #1E293B;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
-        '    <span id="aletro-about-fun-note" style="font-size:0.8rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
-        '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '      <span style="font-size:0.76rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
+        '  <div class="aletro-about-footer-bar">' +
+        '    <span id="aletro-about-fun-note" style="font-size:0.82rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
+        '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '      <span style="font-size:0.78rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
         '      <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
         '      <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
         '      <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
