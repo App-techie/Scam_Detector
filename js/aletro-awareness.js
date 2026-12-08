@@ -162,22 +162,102 @@
     }
   }
 
-  function setupTopNavUniformity(awarenessBtn) {
-    var labels = ["Scanner", "Awareness", "Results", "How It Works"];
-    var all = Array.prototype.slice.call(document.querySelectorAll("a, button"));
-    var matched = [];
+  function ensureAboutSection() {
+    var sec = document.getElementById("aletro-about-us-section");
+    if (sec) return sec;
 
+    sec = document.createElement("section");
+    sec.id = "aletro-about-us-section";
+    sec.style.cssText =
+      "margin:36px auto 24px auto;max-width:1160px;padding:22px 24px;" +
+      "border-radius:14px;background:#091122;border:1px solid #1E293B;color:#E2E8F0;";
+
+    sec.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
+      '  <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
+      '  <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
+      "</div>" +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">' +
+      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
+      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Who Are We</div>' +
+      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
+      "  </div>" +
+      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
+      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Why We Are Here</div>' +
+      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
+      "  </div>" +
+      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
+      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">What We Will Do</div>' +
+      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
+      "  </div>" +
+      "</div>";
+
+    var footer = document.querySelector("footer");
+    if (footer && footer.parentElement) {
+      footer.parentElement.insertBefore(sec, footer);
+    } else {
+      document.body.appendChild(sec);
+    }
+    return sec;
+  }
+
+  function scrollToPageBottomWithAbout() {
+    var sec = ensureAboutSection();
+    var endY = Math.max(
+      document.documentElement.scrollHeight || 0,
+      document.body.scrollHeight || 0
+    );
+    window.scrollTo({
+      top: endY,
+      behavior: "smooth"
+    });
+    if (sec) {
+      sec.style.borderColor = "#2DD4BF";
+      setTimeout(function () {
+        sec.style.borderColor = "#1E293B";
+      }, 1200);
+    }
+  }
+
+  function findNavTargetByText(label, excludeEl) {
+    var all = Array.prototype.slice.call(document.querySelectorAll("a, button"));
+    return all.find(function (el) {
+      if (excludeEl && el === excludeEl) return false;
+      return (el.textContent || "").trim() === label && el.offsetHeight > 0;
+    });
+  }
+
+  function setupTopNavUniformity(awarenessBtn, aboutBtn) {
+    var howItWorks = findNavTargetByText("How It Works", awarenessBtn);
+    if (howItWorks && howItWorks.parentElement) {
+      if (awarenessBtn && awarenessBtn.parentElement !== howItWorks.parentElement) {
+        howItWorks.parentElement.appendChild(awarenessBtn);
+      }
+      if (howItWorks.nextSibling !== awarenessBtn) {
+        howItWorks.parentElement.insertBefore(awarenessBtn, howItWorks.nextSibling);
+      }
+      if (aboutBtn) {
+        if (aboutBtn.parentElement !== howItWorks.parentElement) {
+          howItWorks.parentElement.appendChild(aboutBtn);
+        }
+        if (awarenessBtn.nextSibling !== aboutBtn) {
+          howItWorks.parentElement.insertBefore(aboutBtn, awarenessBtn.nextSibling);
+        }
+      }
+    }
+
+    var labels = ["Scanner", "Results", "How It Works", "Awareness", "About Us"];
+    var matched = [];
     for (var i = 0; i < labels.length; i++) {
       var lbl = labels[i];
       if (lbl === "Awareness" && awarenessBtn) {
         matched.push(awarenessBtn);
-        continue;
+      } else if (lbl === "About Us" && aboutBtn) {
+        matched.push(aboutBtn);
+      } else {
+        var found = findNavTargetByText(lbl, awarenessBtn);
+        if (found) matched.push(found);
       }
-      var found = all.find(function (el) {
-        if (el === awarenessBtn) return false;
-        return (el.textContent || "").trim() === lbl && el.offsetHeight > 0;
-      });
-      if (found) matched.push(found);
     }
 
     navItems = matched;
@@ -354,6 +434,7 @@
 
   function init() {
     injectNavSyncStyles();
+    ensureAboutSection();
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
@@ -361,27 +442,28 @@
       navBtn.type = "button";
       navBtn.id = "aletro-nav-awareness-btn";
       navBtn.textContent = "Awareness";
-
-      var all = document.querySelectorAll("a, button, span, div");
-      var scanner = null;
-      for (var i = 0; i < all.length; i++) {
-        if ((all[i].textContent || "").trim() === "Scanner" && all[i].children.length === 0) {
-          scanner = all[i];
-          break;
-        }
-      }
-      if (scanner && scanner.parentElement) {
-        scanner.parentElement.insertBefore(navBtn, scanner.nextSibling);
-      } else {
-        navBtn.style.position = "fixed";
-        navBtn.style.right = "18px";
-        navBtn.style.bottom = "18px";
-        navBtn.style.zIndex = "9998";
-        document.body.appendChild(navBtn);
-      }
     }
 
-    setupTopNavUniformity(navBtn);
+    var aboutBtn = document.getElementById("aletro-nav-about-btn");
+    if (!aboutBtn) {
+      aboutBtn = document.createElement("button");
+      aboutBtn.type = "button";
+      aboutBtn.id = "aletro-nav-about-btn";
+      aboutBtn.textContent = "About Us";
+    }
+
+    var howItWorks = findNavTargetByText("How It Works", navBtn);
+    if (howItWorks && howItWorks.parentElement) {
+      howItWorks.parentElement.appendChild(navBtn);
+      howItWorks.parentElement.insertBefore(navBtn, howItWorks.nextSibling);
+      howItWorks.parentElement.appendChild(aboutBtn);
+      howItWorks.parentElement.insertBefore(aboutBtn, navBtn.nextSibling);
+    } else if (!navBtn.parentElement) {
+      document.body.appendChild(navBtn);
+      document.body.appendChild(aboutBtn);
+    }
+
+    setupTopNavUniformity(navBtn, aboutBtn);
 
     navBtn.onclick = function (ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
@@ -392,6 +474,12 @@
         modal.style.display = "flex";
         render();
       }
+    };
+
+    aboutBtn.onclick = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      setActiveNav(aboutBtn);
+      scrollToPageBottomWithAbout();
     };
 
     var modal = document.getElementById("aletro-awareness-modal");
