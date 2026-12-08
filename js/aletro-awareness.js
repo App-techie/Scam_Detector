@@ -1043,4 +1043,139 @@
     hideLegacyHowItWorksAndGaps();
   });
   setTimeout(init, 600);
+})();(function () {
+  var RESULTS_CSS =
+    "#results-section.results-card, #results-section {" +
+    "  background: linear-gradient(180deg, #0B1528 0%, #081020 100%) !important;" +
+    "  color: #E2E8F0 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 16px !important;" +
+    "  padding: 28px 32px !important;" +
+    "  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.45) !important;" +
+    "}" +
+    "#results-section h2, #results-section h3 {" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "#results-section .verdict-header," +
+    "#results-section [id*='verdict'] {" +
+    "  background: rgba(244, 63, 94, 0.12) !important;" +
+    "  border: 1px solid rgba(244, 63, 94, 0.42) !important;" +
+    "  border-radius: 12px !important;" +
+    "  color: #FFE4E6 !important;" +
+    "}" +
+    "#results-section .verdict-tag," +
+    "#results-section [id*='badge'] {" +
+    "  background: #E11D48 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FB7185 !important;" +
+    "  border-radius: 8px !important;" +
+    "}" +
+    "#results-section [id*='score']," +
+    "#results-section .score-pill {" +
+    "  background: #0F1C34 !important;" +
+    "  color: #FDA4AF !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 10px !important;" +
+    "}" +
+    "#domain-section, .report-block {" +
+    "  border-top-color: #1E293B !important;" +
+    "}" +
+    "#domain-grid .domain-card, .domain-list .domain-card {" +
+    "  background: #0E1A30 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-left: 4px solid #F43F5E !important;" +
+    "  border-radius: 12px !important;" +
+    "  padding: 18px 20px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "#domain-grid .domain-card.verified, .domain-list .domain-card.verified {" +
+    "  border-left-color: #2DD4BF !important;" +
+    "}" +
+    "#domain-grid .domain-card.warn, .domain-list .domain-card.warn {" +
+    "  border-left-color: #F59E0B !important;" +
+    "}" +
+    "#domain-grid .domain-flag, .domain-list .domain-flag {" +
+    "  color: #FDA4AF !important;" +
+    "  letter-spacing: 0.05em !important;" +
+    "}" +
+    "#domain-grid .domain-box, .domain-list .domain-box {" +
+    "  background: #070E1C !important;" +
+    "  border: 1px solid #24334D !important;" +
+    "  border-radius: 10px !important;" +
+    "  padding: 12px 14px !important;" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "#domain-grid .domain-box-caption, .domain-list .domain-box-caption {" +
+    "  color: #94A3B8 !important;" +
+    "  letter-spacing: 0.06em !important;" +
+    "}" +
+    "#domain-grid .domain-box:first-child, .domain-list .domain-box:first-child {" +
+    "  border-color: rgba(244, 63, 94, 0.38) !important;" +
+    "  color: #FDA4AF !important;" +
+    "}" +
+    "#domain-grid .domain-box:last-child, .domain-list .domain-box:last-child {" +
+    "  border-color: rgba(45, 212, 191, 0.35) !important;" +
+    "  color: #5EEAD4 !important;" +
+    "}" +
+    "#domain-grid .domain-desc, .domain-list .domain-desc," +
+    "#results-section p {" +
+    "  color: #CBD5E1 !important;" +
+    "}" +
+    "@media (max-width: 768px) {" +
+    "  #results-section.results-card, #results-section { padding: 18px 16px !important; }" +
+    "}";
+
+  function applyResultsForensicsTheme() {
+    var st = document.getElementById("aletro-results-forensics-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "aletro-results-forensics-style";
+    }
+    (document.body || document.head).appendChild(st);
+    if (st.textContent !== RESULTS_CSS) {
+      st.textContent = RESULTS_CSS;
+    }
+
+    var res = document.getElementById("results-section");
+    if (res) {
+      var all = res.querySelectorAll("div, span, p");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        var inlineBg = (el.style && el.style.backgroundColor) || "";
+        if (inlineBg === "#fff" || inlineBg === "#ffffff" || inlineBg === "white" || inlineBg === "rgb(255, 255, 255)") {
+          el.style.backgroundColor = "#0F1C34";
+          el.style.color = "#F8FAFC";
+        }
+      }
+    }
+  }
+
+  function observeResultsChanges() {
+    if (window.__ALETRO_RESULTS_OBS__ || typeof MutationObserver === "undefined") return;
+    window.__ALETRO_RESULTS_OBS__ = true;
+    var target = document.getElementById("results-section") || document.body;
+    if (!target) return;
+    var obs = new MutationObserver(function () {
+      applyResultsForensicsTheme();
+    });
+    obs.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyResultsForensicsTheme();
+      observeResultsChanges();
+    });
+  } else {
+    applyResultsForensicsTheme();
+    observeResultsChanges();
+  }
+  window.addEventListener("load", function () {
+    applyResultsForensicsTheme();
+    observeResultsChanges();
+  });
+  setTimeout(function () {
+    applyResultsForensicsTheme();
+    observeResultsChanges();
+  }, 700);
 })();
