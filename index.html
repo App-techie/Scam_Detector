@@ -563,6 +563,13 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
   <span id="engine-mode-badge">&#9889; Offline Local Engine: Active (Zero Cloud Calls)</span>
   <span id="scan-cache-counter" style="color:#27D6C0;">Session Scan Cache: 0 scanned</span>
 </div>
+        
+<div id="aletro-presets-bar" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+  <span style="font-size:0.78rem;color:#4B5B73;font-weight:600;">Quick Test Presets:</span>
+  <button type="button" class="btn-secondary-ghost" data-preset="tanglish" style="padding:5px 10px;font-size:0.76rem;">Tanglish KYC / UPI</button>
+  <button type="button" class="btn-secondary-ghost" data-preset="qr_apk" style="padding:5px 10px;font-size:0.76rem;">QR / UPI &amp; APK</button>
+  <button type="button" class="btn-secondary-ghost" data-preset="longcon" style="padding:5px 10px;font-size:0.76rem;">Long-Con &amp; Deepfake</button>
+</div>
         </form>
       </div>
     </div>
@@ -1550,6 +1557,41 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     }).join("");
     card.style.display = "block";
   };
+})();
+</script>
+<script>
+/* ALETRO_TEST_PRESETS */
+(function () {
+  const bar = document.getElementById("aletro-presets-bar");
+  const msgEl = document.getElementById("message-input");
+  const sndEl = document.getElementById("sender-input");
+  const formEl = document.getElementById("intel-form");
+  if (!bar || !msgEl || !formEl) return;
+
+  const samples = {
+    tanglish: {
+      sender: "+919840112233",
+      text: "Ungal bank account inniki suspend aagum! Udane KYC update pannunga illana OTP share pannunga: https://sbi-kyc-verify.xyz/login"
+    },
+    qr_apk: {
+      sender: "VM-INSTANT",
+      text: "Scan QR / pay refund at upi://pay?pa=refunddesk@okicici&pn=RefundDesk or install app https://secure-portal-update.in/kyc-helper.apk"
+    },
+    longcon: {
+      sender: "+919900112244",
+      text: "Keep this a secret from your family and trust me completely. Join our VIP crypto signal group for guaranteed daily profit; video call is blurry so send urgent transfer now."
+    }
+  };
+
+  bar.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-preset]");
+    if (!btn) return;
+    const item = samples[btn.getAttribute("data-preset")];
+    if (!item) return;
+    if (sndEl) sndEl.value = item.sender;
+    msgEl.value = item.text;
+    formEl.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+  });
 })();
 </script>
 </body>
