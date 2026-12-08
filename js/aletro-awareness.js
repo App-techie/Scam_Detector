@@ -249,6 +249,26 @@
       "}";
   }
 
+  function bindBrandRefresh() {
+    var header = document.querySelector("header");
+    if (!header || header.dataset.aletroBrandRefreshBound === "1") return;
+    header.dataset.aletroBrandRefreshBound = "1";
+
+    var candidates = Array.prototype.slice.call(header.querySelectorAll("a, button, div, span, h1, strong"));
+    var brandEl = candidates.find(function (el) {
+      var txt = (el.textContent || "").trim();
+      return txt.indexOf("ALETRO") === 0 && !el.classList.contains("aletro-top-nav-btn");
+    });
+
+    if (brandEl) {
+      brandEl.style.cursor = "pointer";
+      brandEl.addEventListener("click", function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        window.location.reload();
+      }, true);
+    }
+  }
+
   function setActiveNav(targetEl) {
     for (var i = 0; i < navItems.length; i++) {
       navItems[i].classList.remove("is-active");
@@ -619,6 +639,7 @@
 
   function init() {
     try { injectNavSyncStyles(); } catch (e1) {}
+    try { bindBrandRefresh(); } catch (e1b) {}
     try { ensureAboutSection(); } catch (e2) {}
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
