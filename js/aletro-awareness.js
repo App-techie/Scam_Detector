@@ -150,6 +150,35 @@
       "  background: rgba(13, 148, 136, 0.24) !important;" +
       "  border-color: #5EEAD4 !important;" +
       "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 0 18px rgba(45, 212, 191, 0.38) !important;" +
+      "}" +
+      "#aletro-about-us-section {" +
+      "  position: relative !important;" +
+      "  overflow: hidden !important;" +
+      "}" +
+      "#aletro-about-spotlight {" +
+      "  position: absolute;" +
+      "  inset: 0;" +
+      "  pointer-events: none;" +
+      "  opacity: 0;" +
+      "  transition: opacity 0.25s ease;" +
+      "  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.15), rgba(14, 165, 233, 0.06) 45%, transparent 75%);" +
+      "}" +
+      "#aletro-about-us-section.is-hovered #aletro-about-spotlight {" +
+      "  opacity: 1;" +
+      "}" +
+      ".aletro-about-card {" +
+      "  position: relative;" +
+      "  z-index: 1;" +
+      "  padding: 14px;" +
+      "  border-radius: 10px;" +
+      "  background: #111D35;" +
+      "  border: 1px solid #1E293B;" +
+      "  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" +
+      "}" +
+      ".aletro-about-card:hover {" +
+      "  transform: translateY(-2px);" +
+      "  border-color: rgba(45, 212, 191, 0.55);" +
+      "  background: #14223E;" +
       "}";
   }
 
@@ -162,42 +191,62 @@
     }
   }
 
+  function bindAboutInteractiveEffect(sec) {
+    if (!sec || sec.dataset.spotlightBound === "1") return;
+    sec.dataset.spotlightBound = "1";
+
+    sec.addEventListener("mousemove", function (ev) {
+      var rect = sec.getBoundingClientRect();
+      var x = ev.clientX - rect.left;
+      var y = ev.clientY - rect.top;
+      sec.style.setProperty("--mx", x + "px");
+      sec.style.setProperty("--my", y + "px");
+      sec.classList.add("is-hovered");
+    });
+
+    sec.addEventListener("mouseleave", function () {
+      sec.classList.remove("is-hovered");
+    });
+  }
+
   function ensureAboutSection() {
     var sec = document.getElementById("aletro-about-us-section");
-    if (sec) return sec;
+    if (!sec) {
+      sec = document.createElement("section");
+      sec.id = "aletro-about-us-section";
+      sec.style.cssText =
+        "margin:36px auto 24px auto;max-width:1160px;padding:22px 24px;" +
+        "border-radius:14px;background:#091122;border:1px solid #1E293B;color:#E2E8F0;";
 
-    sec = document.createElement("section");
-    sec.id = "aletro-about-us-section";
-    sec.style.cssText =
-      "margin:36px auto 24px auto;max-width:1160px;padding:22px 24px;" +
-      "border-radius:14px;background:#091122;border:1px solid #1E293B;color:#E2E8F0;";
+      sec.innerHTML =
+        '<div id="aletro-about-spotlight"></div>' +
+        '<div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
+        '  <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
+        '  <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
+        "</div>" +
+        '<div style="position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">' +
+        '  <div class="aletro-about-card">' +
+        '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Who Are We</div>' +
+        '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
+        "  </div>" +
+        '  <div class="aletro-about-card">' +
+        '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Why We Are Here</div>' +
+        '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
+        "  </div>" +
+        '  <div class="aletro-about-card">' +
+        '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">What We Will Do</div>' +
+        '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
+        "  </div>" +
+        "</div>";
 
-    sec.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
-      '  <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
-      '  <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
-      "</div>" +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">' +
-      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
-      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Who Are We</div>' +
-      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
-      "  </div>" +
-      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
-      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Why We Are Here</div>' +
-      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
-      "  </div>" +
-      '  <div style="padding:14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;">' +
-      '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">What We Will Do</div>' +
-      '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
-      "  </div>" +
-      "</div>";
-
-    var footer = document.querySelector("footer");
-    if (footer && footer.parentElement) {
-      footer.parentElement.insertBefore(sec, footer);
-    } else {
-      document.body.appendChild(sec);
+      var footer = document.querySelector("footer");
+      if (footer && footer.parentElement) {
+        footer.parentElement.insertBefore(sec, footer);
+      } else {
+        document.body.appendChild(sec);
+      }
     }
+    bindAboutInteractiveEffect(sec);
     return sec;
   }
 
