@@ -542,6 +542,13 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
   </label>
   <button type="button" id="clear-trail-btn" class="btn-secondary-ghost" style="padding:6px 12px;font-size:0.78rem;display:none;">Clear Trail (0)</button>
 </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid #243963;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+  <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:#F4F7FB;cursor:pointer;">
+    <span>QR / Screenshot Image Scan (local):</span>
+    <input type="file" id="qr-image-input" accept="image/*" style="font-size:0.78rem;color:#27D6C0;max-width:240px;" />
+  </label>
+  <span id="qr-scan-status" style="font-size:0.78rem;color:#4B5B73;">Decodes QR via BarcodeDetector or extracts image metadata/text locally</span>
+</div>
           <div class="action-bar">
             <button type="submit" class="btn-primary-teal" id="scan-btn">Analyse Threat</button>
                         <button type="button" class="btn-secondary-ghost" id="quick-paste-btn">Paste &amp; Scan</button>
@@ -1138,6 +1145,46 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   });
   closeBtn.addEventListener("click", () => {
     box.style.display = "none";
+  });
+})();
+</script>
+<script>
+(function () {
+  const fileEl = document.getElementById("qr-image-input");
+  const statusEl = document.getElementById("qr-scan-status");
+  const msgEl = document.getElementById("message-input");
+  const formEl = document.getElementById("intel-form");
+  if (!fileEl || !msgEl || !formEl) return;
+
+  fileEl.addEventListener("change", async () => {
+    const file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    statusEl.textContent = "Scanning image locally...";
+    try {
+      const bitmap = await createImageBitmap(file);
+      let decodedText = "";
+      if ("BarcodeDetector" in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await detector.detect(bitmap);
+          if (codes && codes.length > 0) {
+            decodedText = codes.map((c) => c.rawValue).filter(Boolean).join("\n");
+          }
+        } catch {}
+      }
+      if (decodedText) {
+        msgEl.value = (msgEl.value ? msgEl.value.trim() + "\n" : "") + decodedText;
+        statusEl.textContent = "QR payload extracted locally and added to scanner.";
+        formEl.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      } else {
+        const fallbackNote = `[Image uploaded: ${file.name} (${Math.round(file.size / 1024)} KB) — no QR code detected in browser; paste any visible text or URL from the screenshot below to inspect offline]`;
+        msgEl.value = (msgEl.value ? msgEl.value.trim() + "\n" : "") + fallbackNote;
+        statusEl.textContent = "Image logged locally; paste screenshot text/URL if needed.";
+        msgEl.focus();
+      }
+    } catch {
+      statusEl.textContent = "Could not read image locally.";
+    }
   });
 })();
 </script>
