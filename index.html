@@ -1631,7 +1631,73 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     let extra = 0;
 
     brandTargets.forEach((b) => {
-      const mentioned = b.terms.some((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+      const mentioned = b.terms.some((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_URL_SHORTENER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+  const shortenerHosts = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "rebrand.ly", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "lnkd.in", "bitly.com"];
+  const trackingParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid", "msclkid", "ref", "aff", "affiliate", "campaign_id", "click_id", "s_cid", "tracking"];
+
+  function inspectUrls(text) {
+    const matches = String(text || "").match(/https?:\/\/[^\s"'<>)]+/gi) || [];
+    const notes = [];
+    let extra = 0;
+    const hitShorteners = [];
+    const hitTracking = [];
+
+    matches.forEach((raw) => {
+      let parsed = null;
+      try { parsed = new URL(raw); } catch { parsed = null; }
+      if (!parsed) return;
+      const host = parsed.hostname.toLowerCase();
+      if (shortenerHosts.some((s) => host === s || host.endsWith("." + s))) {
+        hitShorteners.push(host);
+      }
+      const foundKeys = [];
+      parsed.searchParams.forEach((_, key) => {
+        const k = key.toLowerCase();
+        if (trackingParams.includes(k) || k.startsWith("utm_")) {
+          foundKeys.push(key);
+        }
+      });
+      if (foundKeys.length > 0) {
+        hitTracking.push(`${host} [${Array.from(new Set(foundKeys)).join(", ")}]`);
+      }
+    });
+
+    if (hitShorteners.length > 0) {
+      extra += 2;
+      notes.push(`URL shortener / redirect mask detected (${Array.from(new Set(hitShorteners)).join(", ")}) — destination domain is hidden until resolved (+2)`);
+    }
+    if (hitTracking.length > 0) {
+      extra += 1;
+      notes.push(`Tracking / campaign query parameters present (${hitTracking.join("; ")}) — verify source before clicking promotional or redirect links (+1)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = inspectUrls(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[URL Shortener & Tracking Parameter Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
       if (!mentioned) return;
 
       if (hosts.length > 0) {
@@ -1665,6 +1731,72 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Brand-Domain Mismatch & Lookalike Keyword Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_URL_SHORTENER_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+  const shortenerHosts = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "rebrand.ly", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "lnkd.in", "bitly.com"];
+  const trackingParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid", "msclkid", "ref", "aff", "affiliate", "campaign_id", "click_id", "s_cid", "tracking"];
+
+  function inspectUrls(text) {
+    const matches = String(text || "").match(/https?:\/\/[^\s"'<>)]+/gi) || [];
+    const notes = [];
+    let extra = 0;
+    const hitShorteners = [];
+    const hitTracking = [];
+
+    matches.forEach((raw) => {
+      let parsed = null;
+      try { parsed = new URL(raw); } catch { parsed = null; }
+      if (!parsed) return;
+      const host = parsed.hostname.toLowerCase();
+      if (shortenerHosts.some((s) => host === s || host.endsWith("." + s))) {
+        hitShorteners.push(host);
+      }
+      const foundKeys = [];
+      parsed.searchParams.forEach((_, key) => {
+        const k = key.toLowerCase();
+        if (trackingParams.includes(k) || k.startsWith("utm_")) {
+          foundKeys.push(key);
+        }
+      });
+      if (foundKeys.length > 0) {
+        hitTracking.push(`${host} [${Array.from(new Set(foundKeys)).join(", ")}]`);
+      }
+    });
+
+    if (hitShorteners.length > 0) {
+      extra += 2;
+      notes.push(`URL shortener / redirect mask detected (${Array.from(new Set(hitShorteners)).join(", ")}) — destination domain is hidden until resolved (+2)`);
+    }
+    if (hitTracking.length > 0) {
+      extra += 1;
+      notes.push(`Tracking / campaign query parameters present (${hitTracking.join("; ")}) — verify source before clicking promotional or redirect links (+1)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = inspectUrls(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[URL Shortener & Tracking Parameter Check]",
         flagged: true,
         notes
       });
