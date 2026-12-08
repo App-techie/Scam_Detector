@@ -1760,6 +1760,49 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_REMOTE_ACCESS_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRemoteAccessLures(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const remoteTools = ["anydesk", "teamviewer", "rustdesk", "ultraviewer", "supremo", "aeroadmin", "quickassist", "screen share", "screen sharing", "share screen", "share your screen", "remote access", "remote support", "remote desktop"];
+    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedTools.length > 0) {
+      const hasUrgencyOrBank = /\b(bank|kyc|upi|otp|pin|refund|blocked|suspended|urgent|immediately|support|helpdesk|install|download|code|pin)\b/i.test(lower);
+      extra += hasUrgencyOrBank ? 4 : 3;
+      notes.push(`Remote-access or screen-sharing lure detected (${Array.from(new Set(matchedTools)).join(", ")}) — scammers use screen sharing or remote tools to capture OTPs, banking sessions, and PINs (+${hasUrgencyOrBank ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRemoteAccessLures(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Remote-Access & Screen-Sharing Lure Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
       if (!mentioned) return;
 
@@ -1923,6 +1966,49 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Urgency, OTP/PIN & Threat-Lure Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_REMOTE_ACCESS_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectRemoteAccessLures(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const remoteTools = ["anydesk", "teamviewer", "rustdesk", "ultraviewer", "supremo", "aeroadmin", "quickassist", "screen share", "screen sharing", "share screen", "share your screen", "remote access", "remote support", "remote desktop"];
+    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+
+    if (matchedTools.length > 0) {
+      const hasUrgencyOrBank = /\b(bank|kyc|upi|otp|pin|refund|blocked|suspended|urgent|immediately|support|helpdesk|install|download|code|pin)\b/i.test(lower);
+      extra += hasUrgencyOrBank ? 4 : 3;
+      notes.push(`Remote-access or screen-sharing lure detected (${Array.from(new Set(matchedTools)).join(", ")}) — scammers use screen sharing or remote tools to capture OTPs, banking sessions, and PINs (+${hasUrgencyOrBank ? 4 : 3})`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectRemoteAccessLures(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Remote-Access & Screen-Sharing Lure Check]",
         flagged: true,
         notes
       });
