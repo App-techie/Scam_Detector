@@ -102,14 +102,14 @@
   }
 
   function injectNavSyncStyles() {
-            var st = document.getElementById("aletro-nav-sync-style");
+    var st = document.getElementById("aletro-nav-sync-style");
     if (!st) {
       st = document.createElement("style");
       st.id = "aletro-nav-sync-style";
       document.head.appendChild(st);
     }
     st.textContent =
-      "body header a, body header button, body nav a, body nav button, body #aletro-nav-awareness-btn {" +
+      ".aletro-top-nav-btn {" +
       "  border: 1px solid rgba(45, 212, 191, 0.55) !important;" +
       "  border-radius: 10px !important;" +
       "  padding: 7px 14px !important;" +
@@ -119,70 +119,15 @@
       "  color: #E2E8F0 !important;" +
       "  background: rgba(15, 23, 42, 0.35) !important;" +
       "  text-decoration: none !important;" +
-      "  display: inline-flex !important;" +
-      "  align-items: center !important;" +
-      "  justify-content: center !important;" +
-      "}" +
-      "body header a:hover, body header button:hover, body nav a:hover, body nav button:hover, body #aletro-nav-awareness-btn:hover {" +
-      "  border-color: #2DD4BF !important;" +
-      "  background: rgba(45, 212, 191, 0.14) !important;" +
-      "  color: #FFFFFF !important;" +
-      "}" +
-      "body .aletro-top-nav-btn.is-active {" +
-      "  color: #5EEAD4 !important;" +
-      "  background: rgba(15, 118, 110, 0.24) !important;" +
-      "  border: 1px solid #2DD4BF !important;" +
-      "  font-weight: 600 !important;" +
-      "}";
-    }
-    st.textContent =
-      "body header a, body header button, body nav a, body nav button, body #aletro-nav-awareness-btn {" +
-      "  border: 1px solid rgba(45, 212, 191, 0.42) !important;" +
-      "  border-radius: 10px !important;" +
-      "  padding: 7px 14px !important;" +
-      "  font-size: 0.88rem !important;" +
-      "  line-height: 1.25 !important;" +
-      "  text-decoration: none !important;" +
-      "  display: inline-flex !important;" +
-      "  align-items: center !important;" +
-      "  justify-content: center !important;" +
-      "}" +
-      "body header a:hover, body header button:hover, body nav a:hover, body nav button:hover, body #aletro-nav-awareness-btn:hover {" +
-      "  border-color: #2DD4BF !important;" +
-      "  background: rgba(45, 212, 191, 0.12) !important;" +
-      "  color: #FFFFFF !important;" +
-      "}" +
-      "body .aletro-nav-selected {" +
-      "  border: 1px solid #2DD4BF !important;" +
-      "  background: rgba(15, 118, 110, 0.24) !important;" +
-      "  color: #5EEAD4 !important;" +
-      "}";
-    }
-    st.textContent =
-      "header a, header button, nav a, nav button, #aletro-nav-awareness-btn {" +
-      "  border-radius: 10px !important;" +
-      "  padding: 7px 14px !important;" +
-      "  font-size: 0.88rem !important;" +
-      "  line-height: 1.25 !important;" +
-      "  text-decoration: none !important;" +
-      "}" +
-      ".aletro-top-nav-btn {" +
-      "  background: rgba(15, 23, 42, 0.35) !important;" +
-      "  color: #E2E8F0 !important;" +
-      "  border: 1px solid rgba(45, 212, 191, 0.38) !important;" +
-      "  border-radius: 10px !important;" +
-      "  padding: 7px 14px !important;" +
-      "  font-weight: 500 !important;" +
       "  cursor: pointer !important;" +
       "  display: inline-flex !important;" +
       "  align-items: center !important;" +
       "  justify-content: center !important;" +
-      "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease !important;" +
       "}" +
       ".aletro-top-nav-btn:hover {" +
-      "  color: #FFFFFF !important;" +
-      "  background: rgba(45, 212, 191, 0.14) !important;" +
       "  border-color: #2DD4BF !important;" +
+      "  background: rgba(45, 212, 191, 0.14) !important;" +
+      "  color: #FFFFFF !important;" +
       "}" +
       ".aletro-top-nav-btn.is-active {" +
       "  color: #5EEAD4 !important;" +
@@ -223,7 +168,7 @@
     for (var j = 0; j < navItems.length; j++) {
       (function (item) {
         item.classList.remove("active", "current", "selected");
-        item.classList.add("aletro-top-nav-btn"); item.style.setProperty("border", "1px solid rgba(45, 212, 191, 0.55)", "important"); item.style.setProperty("border-radius", "10px", "important"); item.style.setProperty("padding", "7px 14px", "important");
+        item.classList.add("aletro-top-nav-btn");
         item.addEventListener("click", function () {
           setActiveNav(item);
         });
