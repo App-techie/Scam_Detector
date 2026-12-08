@@ -1697,6 +1697,69 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_URGENCY_OTP_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function scoreUrgencyOtpAndLures(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const urgencyHits = [];
+    if (/\b(within \d+ (?:min|mins|minute|minutes|hour|hours)|last warning|final notice|today only|immediately|urgent(?:ly)?|right now|expires in|account (?:blocked|suspended|deactivated)|freeze|legal action|arrest warrant)\b/i.test(lower)) {
+      urgencyHits.push("English deadline/threat");
+    }
+    if (/\b(udane|inniki|seekiram|kadasi vaippu|account block|close aagum|police case|arrest)\b/i.test(lower)) {
+      urgencyHits.push("Tanglish pressure/deadline");
+    }
+    if (urgencyHits.length > 0) {
+      extra += 2;
+      notes.push(`High-pressure urgency or threat cue detected (${urgencyHits.join(", ")}) — artificial deadlines push hasty action (+2)`);
+    }
+
+    const otpContextHit = /\b(otp|one[\s-]?time password|pin|mpin|atm pin|cvv|passcode|verification code|security code)\b/i.test(lower);
+    const otpCodes = t.match(/\b\d{4,8}\b/g) || [];
+    if (otpContextHit || otpCodes.length > 0) {
+      extra += otpContextHit ? 3 : 1;
+      const codeNote = otpCodes.length > 0 ? `numeric token(s) found: ${Array.from(new Set(otpCodes)).slice(0, 5).join(", ")}` : "credential/OTP prompt without numeric code";
+      notes.push(`OTP / PIN / secret-code signal (${codeNote}) — never share OTPs, PINs, or CVVs to receive money or verify accounts (+${otpContextHit ? 3 : 1})`);
+    }
+
+    const lureHits = [];
+    if (/\b(lottery|jackpot|won (?:rs\.?|inr|₹|\$)?\s*\d+|cashback|prize|lucky draw|free gift|tax refund|electricity bill pending|challan pending|kyc)\b/i.test(lower)) {
+      lureHits.push("reward/refund/bill/KYC bait");
+    }
+    if (lureHits.length > 0) {
+      extra += 2;
+      notes.push(`High-frequency threat/reward lure detected (${lureHits.join(", ")}) — verify directly via official app or portal (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = scoreUrgencyOtpAndLures(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Urgency, OTP/PIN & Threat-Lure Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
       if (!mentioned) return;
 
@@ -1797,6 +1860,69 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[URL Shortener & Tracking Parameter Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_URGENCY_OTP_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function scoreUrgencyOtpAndLures(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const urgencyHits = [];
+    if (/\b(within \d+ (?:min|mins|minute|minutes|hour|hours)|last warning|final notice|today only|immediately|urgent(?:ly)?|right now|expires in|account (?:blocked|suspended|deactivated)|freeze|legal action|arrest warrant)\b/i.test(lower)) {
+      urgencyHits.push("English deadline/threat");
+    }
+    if (/\b(udane|inniki|seekiram|kadasi vaippu|account block|close aagum|police case|arrest)\b/i.test(lower)) {
+      urgencyHits.push("Tanglish pressure/deadline");
+    }
+    if (urgencyHits.length > 0) {
+      extra += 2;
+      notes.push(`High-pressure urgency or threat cue detected (${urgencyHits.join(", ")}) — artificial deadlines push hasty action (+2)`);
+    }
+
+    const otpContextHit = /\b(otp|one[\s-]?time password|pin|mpin|atm pin|cvv|passcode|verification code|security code)\b/i.test(lower);
+    const otpCodes = t.match(/\b\d{4,8}\b/g) || [];
+    if (otpContextHit || otpCodes.length > 0) {
+      extra += otpContextHit ? 3 : 1;
+      const codeNote = otpCodes.length > 0 ? `numeric token(s) found: ${Array.from(new Set(otpCodes)).slice(0, 5).join(", ")}` : "credential/OTP prompt without numeric code";
+      notes.push(`OTP / PIN / secret-code signal (${codeNote}) — never share OTPs, PINs, or CVVs to receive money or verify accounts (+${otpContextHit ? 3 : 1})`);
+    }
+
+    const lureHits = [];
+    if (/\b(lottery|jackpot|won (?:rs\.?|inr|₹|\$)?\s*\d+|cashback|prize|lucky draw|free gift|tax refund|electricity bill pending|challan pending|kyc)\b/i.test(lower)) {
+      lureHits.push("reward/refund/bill/KYC bait");
+    }
+    if (lureHits.length > 0) {
+      extra += 2;
+      notes.push(`High-frequency threat/reward lure detected (${lureHits.join(", ")}) — verify directly via official app or portal (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = scoreUrgencyOtpAndLures(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Urgency, OTP/PIN & Threat-Lure Check]",
         flagged: true,
         notes
       });
