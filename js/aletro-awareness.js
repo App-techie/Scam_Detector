@@ -7,6 +7,7 @@
       id: "upi-refund",
       title: "UPI Refund Roulette",
       tag: "UPI & QR Trap",
+      summary: "Fake refund links & UPI PIN traps while claiming money back.",
       sender: "VM-REFUND",
       prompt: "Support chat says: 'Your Rs.1,250 refund is stuck! Tap upi://pay?pa=refundclaim@okicici&pn=RefundDesk&am=1250 and enter your UPI PIN to receive refund right now.'",
       clues: ["UPI PIN", "refundclaim@okicici", "receive refund"],
@@ -29,6 +30,7 @@
       id: "digital-arrest",
       title: "Digital Arrest Drama",
       tag: "Fake Police / Customs",
+      summary: "Video call threats, fake parcel seizures & secrecy pressure.",
       sender: "+919900112244",
       prompt: "A video caller claims to be Cyber Cell & Customs: 'A parcel with banned items is in your name! Do not hang up or tell anyone--stay on video call and pay Rs.25,000 clearance fee.'",
       clues: ["Do not hang up", "tell anyone", "pay Rs.25,000"],
@@ -51,6 +53,7 @@
       id: "tanglish-kyc",
       title: "Tanglish Panic + OTP",
       tag: "Urgent KYC Phishing",
+      summary: "Urgent Tanglish account-block alerts, fake links & OTP bait.",
       sender: "+919840112233",
       prompt: "Message pops up: 'Ungal bank account inniki block aagum! Udane KYC update pannunga illana OTP share pannunga: hxxps://sbi-kyc-verify.xyz/login'",
       clues: ["inniki block aagum", "OTP share pannunga", "sbi-kyc-verify.xyz"],
@@ -73,6 +76,7 @@
       id: "apk-screenshare",
       title: "APK & Screen-Share Trap",
       tag: "Malware & Remote Trap",
+      summary: "Suspicious APK downloads & screen-sharing / remote support lures.",
       sender: "AD-SUPPRT",
       prompt: "Someone claiming to be helpdesk texts: 'Download KYC_Update.apk or turn on AnyDesk / screen sharing so we can fix your account right now.'",
       clues: ["KYC_Update.apk", "AnyDesk", "screen sharing"],
@@ -93,7 +97,8 @@
     }
   ];
 
-  var currentId = SCENARIOS[0].id;
+  var viewMode = "picker";
+  var activeId = null;
   var xp = 0;
   var solved = {};
 
@@ -103,6 +108,13 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function updateXp() {
+    var xpEl = document.getElementById("aletro-xp-badge");
+    if (xpEl) {
+      xpEl.textContent = "Street-Smart XP: " + xp + " / 100";
+    }
   }
 
   function buildPromptHtml(sc) {
@@ -120,23 +132,45 @@
     return html;
   }
 
-  function renderTabs(sc) {
-    var tabsEl = document.getElementById("aletro-scenario-tabs");
-    if (!tabsEl) return;
-    var out = "";
+  function renderPicker() {
+    var topBar = document.getElementById("aletro-scenario-tabs");
+    var bodyEl = document.getElementById("aletro-scenario-body");
+    if (topBar) topBar.innerHTML = "";
+    if (!bodyEl) return;
+
+    var cardsHtml = "";
     for (var i = 0; i < SCENARIOS.length; i++) {
-      var item = SCENARIOS[i];
-      var active = item.id === sc.id;
-      var mark = solved[item.id] ? " [DONE]" : "";
-      out += '<button type="button" data-action="tab" data-sc-id="' + item.id + '" style="padding:7px 12px;border-radius:999px;border:1px solid ' +
-        (active ? "#5EEAD4" : "#334155") + ";background:" + (active ? "#0F766E" : "#0D1830") +
-        ';color:#FFFFFF;font-size:0.78rem;font-weight:700;cursor:pointer;">' + esc(item.title + mark) + "</button>";
+      var sc = SCENARIOS[i];
+      var done = !!solved[sc.id];
+      cardsHtml +=
+        '<button type="button" data-action="pick-module" data-sc-id="' + sc.id + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:12px;border:1px solid ' +
+        (done ? "#10B981" : "#2A3F66") + ";background:" + (done ? "rgba(6,78,59,0.35)" : "#091122") +
+        ';color:#F8FAFC;cursor:pointer;text-align:left;transition:transform 0.14s ease,border-color 0.14s ease;">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;">' +
+        '    <span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(45,212,191,0.16);color:#5EEAD4;font-weight:700;">' + esc(sc.tag) + "</span>" +
+        '    <span style="font-size:0.72rem;font-weight:700;color:' + (done ? "#6EE7B7" : "#FBBF24") + ';">' + (done ? "COMPLETED (+25 XP)" : "START MODULE ->") + "</span>" +
+        "  </div>" +
+        '  <div style="font-size:0.98rem;font-weight:800;color:#FFFFFF;">' + esc(sc.title) + "</div>" +
+        '  <div style="font-size:0.78rem;line-height:1.45;color:#CBD5E1;">' + esc(sc.summary) + "</div>" +
+        "</button>";
     }
-    tabsEl.innerHTML = out;
+
+    bodyEl.innerHTML =
+      '<div style="margin-bottom:12px;">' +
+      '  <div style="font-size:0.95rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;">First, pick which scam module you want to practice:</div>' +
+      '  <div style="font-size:0.8rem;color:#94A3B8;">Click any card below to open only that module\'s interactive simulator.</div>' +
+      "</div>" +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">' + cardsHtml + "</div>";
   }
 
-  function renderBody(sc) {
+  function renderSelectedModule(sc) {
+    var topBar = document.getElementById("aletro-scenario-tabs");
     var bodyEl = document.getElementById("aletro-scenario-body");
+    if (topBar) {
+      topBar.innerHTML =
+        '<button type="button" data-action="back-picker" style="padding:7px 12px;border-radius:999px;border:1px solid #5EEAD4;background:#0F766E;color:#FFFFFF;font-size:0.78rem;font-weight:700;cursor:pointer;"><- Choose Another Module</button>' +
+        '<span style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#091122;border:1px solid #263859;color:#99F6E4;font-size:0.78rem;font-weight:700;">Active Module: ' + esc(sc.title) + "</span>";
+    }
     if (!bodyEl) return;
 
     var rfHtml = "";
@@ -174,10 +208,18 @@
       "</div>";
   }
 
-  function updateXp() {
-    var xpEl = document.getElementById("aletro-xp-badge");
-    if (xpEl) {
-      xpEl.textContent = "Street-Smart XP: " + xp + " / 100";
+  function renderCurrentView() {
+    if (viewMode === "module" && activeId) {
+      var found = SCENARIOS[0];
+      for (var i = 0; i < SCENARIOS.length; i++) {
+        if (SCENARIOS[i].id === activeId) {
+          found = SCENARIOS[i];
+          break;
+        }
+      }
+      renderSelectedModule(found);
+    } else {
+      renderPicker();
     }
   }
 
@@ -190,19 +232,6 @@
     b.innerHTML = html;
   }
 
-  function selectScenario(id) {
-    var found = SCENARIOS[0];
-    for (var i = 0; i < SCENARIOS.length; i++) {
-      if (SCENARIOS[i].id === id) {
-        found = SCENARIOS[i];
-        break;
-      }
-    }
-    currentId = found.id;
-    renderTabs(found);
-    renderBody(found);
-  }
-
   function handleModalClick(e) {
     var modal = document.getElementById("aletro-awareness-modal");
     if (!modal) return;
@@ -213,12 +242,19 @@
         modal.style.display = "none";
         return;
       }
-      if (act === "tab") {
-        selectScenario(el.getAttribute("data-sc-id"));
+      if (act === "pick-module") {
+        activeId = el.getAttribute("data-sc-id");
+        viewMode = "module";
+        renderCurrentView();
+        return;
+      }
+      if (act === "back-picker") {
+        viewMode = "picker";
+        renderCurrentView();
         return;
       }
       if (act === "clue") {
-        var scClue = SCENARIOS.find(function (x) { return x.id === currentId; }) || SCENARIOS[0];
+        var scClue = SCENARIOS.find(function (x) { return x.id === activeId; }) || SCENARIOS[0];
         setBanner(
           "rgba(251,191,36,0.18)",
           "#FBBF24",
@@ -228,12 +264,11 @@
         return;
       }
       if (act === "safe") {
-        var scSafe = SCENARIOS.find(function (x) { return x.id === currentId; }) || SCENARIOS[0];
+        var scSafe = SCENARIOS.find(function (x) { return x.id === activeId; }) || SCENARIOS[0];
         if (!solved[scSafe.id]) {
           solved[scSafe.id] = true;
           xp = Math.min(100, xp + 25);
           updateXp();
-          renderTabs(scSafe);
         }
         setBanner(
           "rgba(6,78,59,0.92)",
@@ -244,7 +279,7 @@
         return;
       }
       if (act === "trap") {
-        var scTrap = SCENARIOS.find(function (x) { return x.id === currentId; }) || SCENARIOS[0];
+        var scTrap = SCENARIOS.find(function (x) { return x.id === activeId; }) || SCENARIOS[0];
         setBanner(
           "rgba(76,5,25,0.92)",
           "#F43F5E",
@@ -296,8 +331,9 @@
       if (ev && ev.preventDefault) ev.preventDefault();
       var modal = document.getElementById("aletro-awareness-modal");
       if (modal) {
+        viewMode = "picker";
         modal.style.display = "flex";
-        selectScenario(currentId || SCENARIOS[0].id);
+        renderCurrentView();
       }
     };
 
@@ -331,7 +367,7 @@
 
       document.body.appendChild(modal);
       modal.addEventListener("click", handleModalClick);
-      selectScenario(SCENARIOS[0].id);
+      renderCurrentView();
     }
   }
 
