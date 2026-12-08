@@ -89,9 +89,16 @@
     }
   ];
 
+  var ABOUT_NOTES = {
+    who: "Field note: ALETRO is built like a pocket co-pilot--checking suspicious texts, links, and caller claims before panic takes over.",
+    why: "Field note: Scammers love urgency ('today only!', 'don't tell anyone!'). Slowing down for 5 seconds beats 90% of rushed traps.",
+    what: "Field note: Every new scam pattern we see becomes a clear check or interactive scenario so you don't have to learn the hard way."
+  };
+
   var mode = "picker";
   var selectedId = null;
   var navItems = [];
+  var lastSparkTime = 0;
 
   function esc(s) {
     return String(s || "")
@@ -155,16 +162,21 @@
       "  position: relative !important;" +
       "  overflow: hidden !important;" +
       "}" +
-      "#aletro-about-spotlight {" +
-      "  position: absolute;" +
-      "  inset: 0;" +
-      "  pointer-events: none;" +
-      "  opacity: 0;" +
-      "  transition: opacity 0.25s ease;" +
-      "  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.15), rgba(14, 165, 233, 0.06) 45%, transparent 75%);" +
+      ".aletro-about-pill {" +
+      "  padding: 5px 11px;" +
+      "  border-radius: 999px;" +
+      "  border: 1px solid rgba(94, 234, 212, 0.35);" +
+      "  background: rgba(17, 29, 53, 0.9);" +
+      "  color: #CBD5E1;" +
+      "  font-size: 0.76rem;" +
+      "  font-weight: 600;" +
+      "  cursor: pointer;" +
+      "  transition: all 0.18s ease;" +
       "}" +
-      "#aletro-about-us-section.is-hovered #aletro-about-spotlight {" +
-      "  opacity: 1;" +
+      ".aletro-about-pill:hover, .aletro-about-pill.is-selected {" +
+      "  color: #5EEAD4;" +
+      "  border-color: #2DD4BF;" +
+      "  background: rgba(13, 148, 136, 0.22);" +
       "}" +
       ".aletro-about-card {" +
       "  position: relative;" +
@@ -173,12 +185,32 @@
       "  border-radius: 10px;" +
       "  background: #111D35;" +
       "  border: 1px solid #1E293B;" +
-      "  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;" +
+      "  cursor: pointer;" +
+      "  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;" +
       "}" +
       ".aletro-about-card:hover {" +
-      "  transform: translateY(-2px);" +
-      "  border-color: rgba(45, 212, 191, 0.55);" +
-      "  background: #14223E;" +
+      "  transform: translateY(-3px) scale(1.01);" +
+      "  border-color: #2DD4BF;" +
+      "  background: #142442;" +
+      "  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.2);" +
+      "}" +
+      ".aletro-about-card.is-selected {" +
+      "  border-color: #5EEAD4;" +
+      "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.25);" +
+      "}" +
+      "@keyframes aletroSparkFade {" +
+      "  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.9; }" +
+      "  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }" +
+      "}" +
+      ".aletro-cursor-spark {" +
+      "  position: absolute;" +
+      "  width: 10px;" +
+      "  height: 10px;" +
+      "  border-radius: 999px;" +
+      "  pointer-events: none;" +
+      "  z-index: 2;" +
+      "  background: radial-gradient(circle, rgba(94, 234, 212, 0.85) 0%, rgba(45, 212, 191, 0) 75%);" +
+      "  animation: aletroSparkFade 0.65s ease-out forwards;" +
       "}";
   }
 
@@ -191,21 +223,81 @@
     }
   }
 
+  function spawnSpark(sec, x, y) {
+    var now = Date.now();
+    if (now - lastSparkTime < 55) return;
+    lastSparkTime = now;
+    var dot = document.createElement("span");
+    dot.className = "aletro-cursor-spark";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    sec.appendChild(dot);
+    setTimeout(function () {
+      if (dot && dot.parentElement) dot.parentElement.removeChild(dot);
+    }, 680);
+  }
+
+  function selectAboutPillar(key) {
+    var sec = document.getElementById("aletro-about-us-section");
+    if (!sec) return;
+    var pills = sec.querySelectorAll(".aletro-about-pill");
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle("is-selected", pills[i].getAttribute("data-pillar") === key);
+    }
+    var cards = sec.querySelectorAll(".aletro-about-card");
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].classList.toggle("is-selected", cards[j].getAttribute("data-pillar") === key);
+    }
+    var noteEl = document.getElementById("aletro-about-fun-note");
+    if (noteEl && ABOUT_NOTES[key]) {
+      noteEl.textContent = ABOUT_NOTES[key];
+    }
+  }
+
   function bindAboutInteractiveEffect(sec) {
     if (!sec || sec.dataset.spotlightBound === "1") return;
     sec.dataset.spotlightBound = "1";
 
+    var baseBg = "#091122";
+    sec.style.background = baseBg;
+
     sec.addEventListener("mousemove", function (ev) {
       var rect = sec.getBoundingClientRect();
-      var x = ev.clientX - rect.left;
-      var y = ev.clientY - rect.top;
-      sec.style.setProperty("--mx", x + "px");
-      sec.style.setProperty("--my", y + "px");
-      sec.classList.add("is-hovered");
+      var x = Math.round(ev.clientX - rect.left);
+      var y = Math.round(ev.clientY - rect.top);
+      sec.style.background =
+        "radial-gradient(380px circle at " + x + "px " + y + "px, rgba(45, 212, 191, 0.22), rgba(14, 165, 233, 0.08) 45%, " + baseBg + " 78%)";
+      sec.style.borderColor = "rgba(45, 212, 191, 0.5)";
+      spawnSpark(sec, x, y);
     });
 
     sec.addEventListener("mouseleave", function () {
-      sec.classList.remove("is-hovered");
+      sec.style.background = baseBg;
+      sec.style.borderColor = "#1E293B";
+    });
+
+    sec.addEventListener("click", function (ev) {
+      var target = ev.target;
+      while (target && target !== sec) {
+        var pillar = target.getAttribute ? target.getAttribute("data-pillar") : null;
+        if (pillar) {
+          selectAboutPillar(pillar);
+          return;
+        }
+        var quizAns = target.getAttribute ? target.getAttribute("data-quiz") : null;
+        var resEl = document.getElementById("aletro-about-quiz-result");
+        if (quizAns && resEl) {
+          if (quizAns === "trap") {
+            resEl.style.color = "#5EEAD4";
+            resEl.textContent = "Spot on! UPI PIN sends money out--never type it to receive a refund.";
+          } else {
+            resEl.style.color = "#FCA5A5";
+            resEl.textContent = "Careful! Receiving money never needs a UPI PIN. That's a classic trap.";
+          }
+          return;
+        }
+        target = target.parentElement;
+      }
     });
   }
 
@@ -216,26 +308,40 @@
       sec.id = "aletro-about-us-section";
       sec.style.cssText =
         "margin:36px auto 24px auto;max-width:1160px;padding:22px 24px;" +
-        "border-radius:14px;background:#091122;border:1px solid #1E293B;color:#E2E8F0;";
+        "border-radius:14px;background:#091122;border:1px solid #1E293B;color:#E2E8F0;" +
+        "transition:border-color 0.2s ease;";
 
       sec.innerHTML =
-        '<div id="aletro-about-spotlight"></div>' +
         '<div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
-        '  <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
+        '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '    <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
+        '    <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
+        '    <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
+        '    <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
+        "  </div>" +
         '  <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
         "</div>" +
         '<div style="position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">' +
-        '  <div class="aletro-about-card">' +
+        '  <div class="aletro-about-card is-selected" data-pillar="who">' +
         '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Who Are We</div>' +
         '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
         "  </div>" +
-        '  <div class="aletro-about-card">' +
+        '  <div class="aletro-about-card" data-pillar="why">' +
         '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">Why We Are Here</div>' +
         '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
         "  </div>" +
-        '  <div class="aletro-about-card">' +
+        '  <div class="aletro-about-card" data-pillar="what">' +
         '    <div style="font-size:0.88rem;font-weight:700;color:#FFFFFF;margin-bottom:6px;">What We Will Do</div>' +
         '    <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#CBD5E1;">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
+        "  </div>" +
+        "</div>" +
+        '<div style="position:relative;z-index:1;margin-top:14px;padding:10px 14px;border-radius:10px;background:rgba(17,29,53,0.75);border:1px solid #1E293B;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+        '  <span id="aletro-about-fun-note" style="font-size:0.8rem;color:#CBD5E1;">' + esc(ABOUT_NOTES.who) + "</span>" +
+        '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '    <span style="font-size:0.76rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
+        '    <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
+        '    <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
+        '    <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
         "  </div>" +
         "</div>";
 
@@ -564,4 +670,5 @@
   } else {
     init();
   }
+  setTimeout(init, 500);
 })();
