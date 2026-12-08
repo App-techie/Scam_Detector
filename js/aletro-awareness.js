@@ -109,11 +109,18 @@
       document.head.appendChild(st);
     }
     st.textContent =
+      "header nav, header .nav, header .nav-links, nav ul, nav div {" +
+      "  display: inline-flex !important;" +
+      "  align-items: center !important;" +
+      "  gap: 10px !important;" +
+      "  flex-wrap: wrap !important;" +
+      "}" +
       ".aletro-top-nav-btn {" +
       "  border: 1px solid #2DD4BF !important;" +
       "  border-radius: 10px !important;" +
-      "  padding: 7px 14px !important;" +
-      "  font-size: 0.88rem !important;" +
+      "  padding: 9px 18px !important;" +
+      "  min-height: 38px !important;" +
+      "  font-size: 0.92rem !important;" +
       "  font-weight: 600 !important;" +
       "  line-height: 1.25 !important;" +
       "  color: #5EEAD4 !important;" +
@@ -124,6 +131,8 @@
       "  display: inline-flex !important;" +
       "  align-items: center !important;" +
       "  justify-content: center !important;" +
+      "  vertical-align: middle !important;" +
+      "  white-space: nowrap !important;" +
       "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;" +
       "}" +
       ".aletro-top-nav-btn:hover {" +
@@ -178,6 +187,12 @@
       (function (item) {
         item.classList.remove("active", "current", "selected");
         item.classList.add("aletro-top-nav-btn");
+        if (item.parentElement) {
+          item.parentElement.style.display = "inline-flex";
+          item.parentElement.style.alignItems = "center";
+          item.parentElement.style.gap = "10px";
+          item.parentElement.style.flexWrap = "wrap";
+        }
         item.addEventListener("click", function () {
           setActiveNav(item);
         });
