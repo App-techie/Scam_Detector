@@ -104,6 +104,33 @@
   let streetSmartScore = 0;
   const solvedIds = new Set();
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlightCluesSafe(text, clues) {
+    let out = escapeHtml(text);
+    const list = Array.isArray(clues) ? clues : [];
+    for (let i = 0; i < list.length; i++) {
+      const clue = String(list[i] || "");
+      if (!clue) continue;
+      const escapedClue = escapeHtml(clue);
+      const lowerOut = out.toLowerCase();
+      const lowerClue = escapedClue.toLowerCase();
+      const idx = lowerOut.indexOf(lowerClue);
+      if (idx !== -1) {
+        const matched = out.slice(idx, idx + escapedClue.length);
+        const chip = '<button type="button" class="aletro-clue-chip" data-clue="' + escapedClue + '">[CLUE] ' + matched + "</button>";
+        out = out.slice(0, idx) + chip + out.slice(idx + escapedClue.length);
+      }
+    }
+    return out;
+  }
+
   function injectPlayfulStyles() {
     if (document.getElementById("aletro-playful-style")) return;
     const style = document.createElement("style");
@@ -115,8 +142,8 @@
       "  75% { transform: rotate(3deg) scale(1.05); }",
       "}",
       "@keyframes aletroPopIn {",
-      "  0% { opacity: 0; transform: translateY(8px) scale(0.98); }",
-      "  100% { opacity: 1; transform: translateY(0) scale(1); }",
+      "  0% { opacity: 0; transform: translateY(6px); }",
+      "  100% { opacity: 1; transform: translateY(0); }",
       "}",
       "#aletro-nav-awareness-btn {",
       "  background: linear-gradient(135deg, #0D9488 0%, #2563EB 100%) !important;",
@@ -140,41 +167,26 @@
       "  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5) !important;",
       "  filter: brightness(1.08);",
       "}",
-      "#aletro-nav-awareness-btn:active {",
-      "  transform: scale(0.96) !important;",
-      "}",
       ".aletro-clue-chip {",
-      "  display: inline-block;",
+      "  display: inline;",
       "  background: rgba(251, 191, 36, 0.18);",
       "  color: #FDE68A;",
-      "  border: 1px dashed rgba(251, 191, 36, 0.8);",
+      "  border: 1px dashed rgba(251, 191, 36, 0.85);",
       "  border-radius: 6px;",
       "  padding: 1px 6px;",
+      "  font-family: inherit;",
+      "  font-size: inherit;",
       "  font-weight: 700;",
       "  cursor: pointer;",
-      "  transition: transform 0.12s ease, background 0.12s ease;",
       "}",
       ".aletro-clue-chip:hover {",
-      "  transform: scale(1.05);",
-      "  background: rgba(251, 191, 36, 0.3);",
+      "  background: rgba(251, 191, 36, 0.32);",
       "}",
       ".aletro-pop {",
-      "  animation: aletroPopIn 0.22s ease forwards;",
+      "  animation: aletroPopIn 0.2s ease forwards;",
       "}"
     ].join("\n");
     document.head.appendChild(style);
-  }
-
-  function highlightClues(text, clues) {
-    let html = String(text || "").replace(/</g, "&lt;");
-    (clues || []).forEach((clue) => {
-      const safeClue = clue.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      html = html.replace(
-        new RegExp("(" + safeClue + ")", "gi"),
-        '<span class="aletro-clue-chip" data-clue="$1" title="Click to inspect red flag">[CLUE] $1</span>'
-      );
-    });
-    return html;
   }
 
   function openAwarenessModal() {
@@ -182,6 +194,104 @@
     if (modal) {
       modal.style.display = "flex";
       renderScenario(SCENARIOS[0].id);
+    }
+  }
+
+  function updateXpBadge() {
+    const xpEl = document.getElementById("aletro-xp-badge");
+    if (xpEl) {
+      xpEl.textContent = "Street-Smart XP: " + streetSmartScore + " / 100";
+    }
+  }
+
+  function showFeedback(isSafe, text) {
+    const feedbackEl = document.getElementById("aletro-choice-feedback");
+    if (!feedbackEl) return;
+    feedbackEl.style.display = "block";
+    if (isSafe) {
+      feedbackEl.style.background = "rgba(6,78,59,0.9)";
+      feedbackEl.style.border = "1px solid #10B981";
+      feedbackEl.style.color = "#ECFDF5";
+      feedbackEl.innerHTML = "<strong>Nice dodge!</strong> " + escapeHtml(text);
+    } else {
+      feedbackEl.style.background = "rgba(76,5,25,0.9)";
+      feedbackEl.style.border = "1px solid #F43F5E";
+      feedbackEl.style.color = "#FFE4E6";
+      feedbackEl.innerHTML = "<strong>Trap sprung!</strong> " + escapeHtml(text);
+    }
+  }
+
+  function renderScenario(scenarioId) {
+    const sc = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
+    const tabsEl = document.getElementById("aletro-scenario-tabs");
+    const bodyEl = document.getElementById("aletro-scenario-body");
+    if (!tabsEl || !bodyEl) return;
+
+    tabsEl.innerHTML = SCENARIOS.map((item) => {
+      const active = item.id === sc.id;
+      const doneMark = solvedIds.has(item.id) ? " [OK]" : "";
+      return '<button type="button" class="aletro-sc-tab" data-sc-id="' + item.id + '" style="padding:7px 12px;border-radius:999px;border:1px solid ' +
+        (active ? "#5EEAD4" : "#334155") + ";background:" + (active ? "linear-gradient(135deg,#0F766E,#1D4ED8)" : "#0D1830") +
+        ';color:#F8FAFC;font-size:0.78rem;font-weight:700;cursor:pointer;">' +
+        escapeHtml(item.title + doneMark) + "</button>";
+    }).join("");
+
+    bodyEl.innerHTML = [
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">',
+      '  <span style="font-size:0.75rem;padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.15);color:#5EEAD4;font-weight:700;">' + escapeHtml(sc.tag) + "</span>",
+      '  <span style="font-size:0.75rem;color:#94A3B8;">From: <strong style="color:#E2E8F0;">' + escapeHtml(sc.sender) + "</strong> - Click highlighted clues!</span>",
+      "</div>",
+      '<p style="margin:0 0 12px 0;padding:12px 14px;border-radius:10px;background:#091122;border:1px solid #263859;font-size:0.86rem;line-height:1.7;color:#E2E8F0;">"' + highlightCluesSafe(sc.prompt, sc.clues) + '"</p>',
+      '<div id="aletro-clue-toast" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.6);color:#FDE68A;font-size:0.8rem;"></div>',
+      '<div style="font-size:0.8rem;font-weight:700;color:#FBBF24;margin-bottom:7px;">Pick your move:</div>',
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">',
+      '  <button type="button" id="aletro-choice-safe" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid #10B981;background:linear-gradient(135deg,#065F46,#064E3B);color:#ECFDF5;font-size:0.8rem;font-weight:700;cursor:pointer;text-align:left;">[SAFE] ' + escapeHtml(sc.safeChoice.label) + " (+25 XP)</button>",
+      '  <button type="button" id="aletro-choice-risky" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid #F43F5E;background:linear-gradient(135deg,#881337,#4C0519);color:#FFE4E6;font-size:0.8rem;font-weight:700;cursor:pointer;text-align:left;">[TRAP] ' + escapeHtml(sc.riskyChoice.label) + "</button>",
+      "</div>",
+      '<div id="aletro-choice-feedback" class="aletro-pop" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.82rem;line-height:1.5;margin-bottom:12px;"></div>',
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">',
+      '  <div style="background:#091122;border:1px solid #1E2E4D;border-radius:10px;padding:11px;">',
+      '    <div style="font-size:0.78rem;font-weight:700;color:#FCA5A5;margin-bottom:5px;">Red Flags</div>',
+      '    <ul style="margin:0;padding-left:16px;font-size:0.78rem;line-height:1.45;color:#CBD5E1;">' + sc.redFlags.map((r) => "<li>" + escapeHtml(r) + "</li>").join("") + "</ul>",
+      "  </div>",
+      '  <div style="background:#091122;border:1px solid #1E2E4D;border-radius:10px;padding:11px;">',
+      '    <div style="font-size:0.78rem;font-weight:700;color:#6EE7B7;margin-bottom:5px;">Playbook to Stay Safe</div>',
+      '    <ul style="margin:0;padding-left:16px;font-size:0.78rem;line-height:1.45;color:#CBD5E1;">' + sc.safetyRules.map((sRule) => "<li>" + escapeHtml(sRule) + "</li>").join("") + "</ul>",
+      "  </div>",
+      "</div>"
+    ].join("");
+
+    const toastEl = document.getElementById("aletro-clue-toast");
+    bodyEl.querySelectorAll(".aletro-clue-chip").forEach((chip) => {
+      chip.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!toastEl) return;
+        toastEl.style.display = "block";
+        toastEl.innerHTML = "<strong>Clue spotted (" + escapeHtml(chip.getAttribute("data-clue")) + "):</strong> " + escapeHtml(sc.clueTip);
+      });
+    });
+
+    const safeBtn = document.getElementById("aletro-choice-safe");
+    if (safeBtn) {
+      safeBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        if (!solvedIds.has(sc.id)) {
+          solvedIds.add(sc.id);
+          streetSmartScore = Math.min(100, streetSmartScore + sc.safeChoice.points);
+          updateXpBadge();
+          renderScenario(sc.id);
+        }
+        showFeedback(true, sc.safeChoice.outcome);
+      });
+    }
+
+    const riskyBtn = document.getElementById("aletro-choice-risky");
+    if (riskyBtn) {
+      riskyBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        showFeedback(false, sc.riskyChoice.outcome);
+      });
     }
   }
 
@@ -248,109 +358,21 @@
 
       document.body.appendChild(modal);
 
-      document.getElementById("aletro-close-awareness").addEventListener("click", () => {
-        modal.style.display = "none";
-      });
-
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.style.display = "none";
+        const target = e.target;
+        if (!target) return;
+        if (target.id === "aletro-close-awareness" || target === modal) {
+          modal.style.display = "none";
+          return;
+        }
+        const tabBtn = target.closest ? target.closest(".aletro-sc-tab") : null;
+        if (tabBtn && tabBtn.getAttribute("data-sc-id")) {
+          renderScenario(tabBtn.getAttribute("data-sc-id"));
+        }
       });
 
       renderScenario(SCENARIOS[0].id);
     }
-  }
-
-  function updateXpBadge() {
-    const xpEl = document.getElementById("aletro-xp-badge");
-    if (xpEl) {
-      xpEl.textContent = "Street-Smart XP: " + streetSmartScore + " / 100";
-    }
-  }
-
-  function renderScenario(scenarioId) {
-    const sc = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
-    const tabsEl = document.getElementById("aletro-scenario-tabs");
-    const bodyEl = document.getElementById("aletro-scenario-body");
-    if (!tabsEl || !bodyEl) return;
-
-    tabsEl.innerHTML = SCENARIOS.map((item) => {
-      const active = item.id === sc.id;
-      const doneMark = solvedIds.has(item.id) ? " [OK]" : "";
-      return '<button type="button" data-sc-id="' + item.id + '" style="padding:7px 12px;border-radius:999px;border:1px solid ' +
-        (active ? "#5EEAD4" : "#334155") + ";background:" + (active ? "linear-gradient(135deg,#0F766E,#1D4ED8)" : "#0D1830") +
-        ';color:#F8FAFC;font-size:0.78rem;font-weight:700;cursor:pointer;transition:transform 0.12s ease;">' +
-        item.title + doneMark + "</button>";
-    }).join("");
-
-    tabsEl.querySelectorAll("button[data-sc-id]").forEach((btn) => {
-      btn.addEventListener("click", () => renderScenario(btn.getAttribute("data-sc-id")));
-    });
-
-    bodyEl.innerHTML = [
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">',
-      '  <span style="font-size:0.75rem;padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.15);color:#5EEAD4;font-weight:700;">' + sc.tag + "</span>",
-      '  <span style="font-size:0.75rem;color:#94A3B8;">From: <strong style="color:#E2E8F0;">' + sc.sender + "</strong> - Tap highlighted clues!</span>",
-      "</div>",
-      '<p style="margin:0 0 12px 0;padding:12px 14px;border-radius:10px;background:#091122;border:1px solid #263859;font-size:0.86rem;line-height:1.65;color:#E2E8F0;">"' + highlightClues(sc.prompt, sc.clues) + '"</p>',
-      '<div id="aletro-clue-toast" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.5);color:#FDE68A;font-size:0.8rem;"></div>',
-      '<div style="font-size:0.8rem;font-weight:700;color:#FBBF24;margin-bottom:7px;">Pick your move:</div>',
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">',
-      '  <button type="button" id="aletro-choice-safe" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid #10B981;background:linear-gradient(135deg,#065F46,#064E3B);color:#ECFDF5;font-size:0.8rem;font-weight:700;cursor:pointer;text-align:left;">[SAFE] ' + sc.safeChoice.label + " (+25 XP)</button>",
-      '  <button type="button" id="aletro-choice-risky" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid #F43F5E;background:linear-gradient(135deg,#881337,#4C0519);color:#FFE4E6;font-size:0.8rem;font-weight:700;cursor:pointer;text-align:left;">[TRAP] ' + sc.riskyChoice.label + "</button>",
-      "</div>",
-      '<div id="aletro-choice-feedback" class="aletro-pop" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.82rem;line-height:1.5;margin-bottom:12px;"></div>',
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">',
-      '  <div style="background:#091122;border:1px solid #1E2E4D;border-radius:10px;padding:11px;">',
-      '    <div style="font-size:0.78rem;font-weight:700;color:#FCA5A5;margin-bottom:5px;">Red Flags</div>',
-      '    <ul style="margin:0;padding-left:16px;font-size:0.78rem;line-height:1.45;color:#CBD5E1;">' + sc.redFlags.map((r) => "<li>" + r + "</li>").join("") + "</ul>",
-      "  </div>",
-      '  <div style="background:#091122;border:1px solid #1E2E4D;border-radius:10px;padding:11px;">',
-      '    <div style="font-size:0.78rem;font-weight:700;color:#6EE7B7;margin-bottom:5px;">Playbook to Stay Safe</div>',
-      '    <ul style="margin:0;padding-left:16px;font-size:0.78rem;line-height:1.45;color:#CBD5E1;">' + sc.safetyRules.map((sRule) => "<li>" + sRule + "</li>").join("") + "</ul>",
-      "  </div>",
-      "</div>"
-    ].join("");
-
-    const toastEl = document.getElementById("aletro-clue-toast");
-    bodyEl.querySelectorAll(".aletro-clue-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        if (!toastEl) return;
-        toastEl.style.display = "block";
-        toastEl.innerHTML = "<strong>Clue spotted (" + chip.getAttribute("data-clue") + "):</strong> " + sc.clueTip;
-      });
-    });
-
-    const feedbackEl = document.getElementById("aletro-choice-feedback");
-    document.getElementById("aletro-choice-safe").addEventListener("click", () => {
-      if (!solvedIds.has(sc.id)) {
-        solvedIds.add(sc.id);
-        streetSmartScore = Math.min(100, streetSmartScore + sc.safeChoice.points);
-        updateXpBadge();
-        renderScenario(sc.id);
-        const updatedFeedback = document.getElementById("aletro-choice-feedback");
-        if (updatedFeedback) {
-          updatedFeedback.style.display = "block";
-          updatedFeedback.style.background = "rgba(6,78,59,0.85)";
-          updatedFeedback.style.border = "1px solid #10B981";
-          updatedFeedback.style.color = "#ECFDF5";
-          updatedFeedback.innerHTML = "<strong>Nice dodge!</strong> " + sc.safeChoice.outcome;
-        }
-        return;
-      }
-      feedbackEl.style.display = "block";
-      feedbackEl.style.background = "rgba(6,78,59,0.85)";
-      feedbackEl.style.border = "1px solid #10B981";
-      feedbackEl.style.color = "#ECFDF5";
-      feedbackEl.innerHTML = "<strong>Nice dodge!</strong> " + sc.safeChoice.outcome;
-    });
-
-    document.getElementById("aletro-choice-risky").addEventListener("click", () => {
-      feedbackEl.style.display = "block";
-      feedbackEl.style.background = "rgba(76,5,25,0.85)";
-      feedbackEl.style.border = "1px solid #F43F5E";
-      feedbackEl.style.color = "#FFE4E6";
-      feedbackEl.innerHTML = "<strong>Trap sprung!</strong> " + sc.riskyChoice.outcome;
-    });
   }
 
   if (document.readyState === "loading") {
