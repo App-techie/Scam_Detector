@@ -2076,6 +2076,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2254,6 +2304,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
   };
 })();
 </script>
@@ -2566,6 +2666,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -2744,6 +2894,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
   };
 })();
 </script>
@@ -3210,6 +3410,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -3388,6 +3638,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
   };
 })();
 </script>
@@ -3700,6 +4000,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   };
 })();
 </script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
+  };
+})();
+</script>
 </body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
@@ -3878,6 +4228,56 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_SCORE_NORMALIZER */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function normalizeReport(report) {
+    if (!report || typeof report !== "object") return report;
+    const rawScore = Number(report.score ?? report.score_out_of_10 ?? 0);
+    const clamped = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+    report.score = clamped;
+    report.score_out_of_10 = Math.min(10, Math.round(clamped));
+
+    if (report.score_out_of_10 >= 5) {
+      report.verdict = "Definite Scam (High Risk)";
+    } else if (report.score_out_of_10 >= 2) {
+      report.verdict = "Suspicious (Medium Risk)";
+    } else {
+      report.verdict = "Likely Legitimate (Low Risk)";
+    }
+
+    if (Array.isArray(report.line_breakdown)) {
+      const seenItems = new Set();
+      const deduped = [];
+      report.line_breakdown.forEach((entry, idx) => {
+        if (!entry || typeof entry !== "object") return;
+        const cleanNotes = Array.isArray(entry.notes)
+          ? Array.from(new Set(entry.notes.map((n) => String(n || "").trim()).filter(Boolean)))
+          : [];
+        const key = `${String(entry.text || "").trim().toLowerCase()}|${cleanNotes.join("||").toLowerCase()}`;
+        if (seenItems.has(key)) return;
+        seenItems.add(key);
+        deduped.push({
+          ...entry,
+          line_no: idx + 1,
+          notes: cleanNotes
+        });
+      });
+      report.line_breakdown = deduped;
+    }
+
+    return report;
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    return normalizeReport(report);
   };
 })();
 </script>
