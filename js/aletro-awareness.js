@@ -101,25 +101,44 @@
     }
   ];
 
+  function openAwarenessModal() {
+    const modal = document.getElementById("aletro-awareness-modal");
+    if (modal) {
+      modal.style.display = "flex";
+      renderScenario(SCENARIOS[0].id);
+    }
+  }
+
   function injectNavAndModal() {
     let navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
-      const links = Array.from(document.querySelectorAll("header a, header button, nav a, nav button"));
-      const howItWorks = links.find((el) => /how it works/i.test((el.textContent || "").trim()));
-      const navContainer = howItWorks ? howItWorks.parentElement : document.querySelector("header nav, header");
-
       navBtn = document.createElement("button");
       navBtn.type = "button";
       navBtn.id = "aletro-nav-awareness-btn";
       navBtn.textContent = "Awareness";
-      if (howItWorks && howItWorks.className) {
-        navBtn.className = howItWorks.className;
-      }
-      navBtn.style.cursor = "pointer";
 
-      if (navContainer) {
-        navContainer.appendChild(navBtn);
+      const candidates = Array.from(document.querySelectorAll("a, button, span, div"));
+      const scannerEl = candidates.find((el) => {
+        const txt = (el.textContent || "").trim();
+        return txt === "Scanner" && el.children.length === 0;
+      });
+
+      if (scannerEl && scannerEl.parentElement) {
+        if (scannerEl.className) {
+          navBtn.className = scannerEl.className;
+        } else {
+          navBtn.style.cssText = "background:transparent;color:#E2E8F0;border:1px solid #334155;border-radius:8px;padding:6px 12px;font-size:0.88rem;font-weight:500;cursor:pointer;";
+        }
+        scannerEl.parentElement.insertBefore(navBtn, scannerEl.nextSibling);
+      } else {
+        navBtn.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9998;background:#0F766E;color:#FFFFFF;border:1px solid #2DD4BF;border-radius:999px;padding:10px 16px;font-size:0.85rem;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.4);";
+        document.body.appendChild(navBtn);
       }
+
+      navBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openAwarenessModal();
+      });
     }
 
     if (!document.getElementById("aletro-awareness-modal")) {
@@ -160,15 +179,6 @@
 
       renderScenario(SCENARIOS[0].id);
     }
-
-    navBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const modal = document.getElementById("aletro-awareness-modal");
-      if (modal) {
-        modal.style.display = "flex";
-        renderScenario(SCENARIOS[0].id);
-      }
-    });
   }
 
   function renderScenario(scenarioId) {
