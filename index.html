@@ -1018,5 +1018,12 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
       meterFill.style.backgroundColor = "var(--green)";
     });
   </script>
+<script>
+const ABUSED_HOST_PLATFORMS = ["forms.gle", "docs.google.com", "sites.google.com", "drive.google.com", "notion.site", "notion.so", "sharepoint.com", "1drv.ms", "linktr.ee", "bit.ly"];
+const CONFUSABLE_MAP = { "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0456": "i", "\u0455": "s", "\u0458": "j", "\u03bf": "o", "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u0131": "i" };
+function normalizeConfusables(str) { return str.normalize("NFKC").split("").map((ch) => CONFUSABLE_MAP[ch] || ch).join(""); }
+function hasHomoglyphOrPunycode(rawHost, asciiHost) { return asciiHost.includes("xn--") || /[^\x00-\x7F]/.test(rawHost); }
+function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; const freq = {}; for (const ch of str) freq[ch] = (freq[ch] || 0) + 1; let h = 0; for (const n of Object.values(freq)) { const p = n / str.length; h -= p * Math.log2(p); } return h; }
+</script>
 </body>
 </html>
