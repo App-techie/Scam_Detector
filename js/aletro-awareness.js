@@ -162,16 +162,23 @@
       "  min-width: 0 !important;" +
       "}" +
       "#aletro-about-us-section {" +
-      "  width: calc(100% - 32px) !important;" +
-      "  max-width: 1120px !important;" +
-      "  margin: 32px auto 24px auto !important;" +
-      "  padding: 20px !important;" +
-      "  border-radius: 14px !important;" +
+      "  width: 100% !important;" +
+      "  max-width: none !important;" +
+      "  margin: 0 !important;" +
+      "  padding: 28px 32px 24px 32px !important;" +
+      "  border-radius: 0 !important;" +
       "  background: #091122 !important;" +
-      "  border: 1px solid #1E293B !important;" +
+      "  border-top: 1px solid #1E293B !important;" +
+      "  border-bottom: 1px solid #1E293B !important;" +
+      "  border-left: none !important;" +
+      "  border-right: none !important;" +
       "  color: #E2E8F0 !important;" +
       "  overflow: hidden !important;" +
-      "  transition: border-color 0.2s ease, background 0.2s ease !important;" +
+      "  transition: background 0.2s ease !important;" +
+      "}" +
+      ".aletro-about-inner {" +
+      "  max-width: 1160px !important;" +
+      "  margin: 0 auto !important;" +
       "}" +
       ".aletro-about-grid {" +
       "  display: grid !important;" +
@@ -181,6 +188,7 @@
       "}" +
       "@media (max-width: 820px) {" +
       "  .aletro-about-grid { grid-template-columns: 1fr !important; }" +
+      "  #aletro-about-us-section { padding: 22px 16px 20px 16px !important; }" +
       "}" +
       ".aletro-about-pill {" +
       "  padding: 6px 12px;" +
@@ -234,6 +242,10 @@
       "}" +
       ".aletro-about-card.is-selected {" +
       "  border-color: #2DD4BF;" +
+      "}" +
+      "footer {" +
+      "  margin-top: 0 !important;" +
+      "  border-top: none !important;" +
       "}";
   }
 
@@ -275,7 +287,7 @@
       var x = Math.max(0, Math.min(rect.width, Math.round(ev.clientX - rect.left)));
       var y = Math.max(0, Math.min(rect.height, Math.round(ev.clientY - rect.top)));
       sec.style.background =
-        "radial-gradient(280px circle at " + x + "px " + y + "px, rgba(13, 148, 136, 0.16), " + baseBg + " 75%)";
+        "radial-gradient(280px circle at " + x + "px " + y + "px, rgba(13, 148, 136, 0.14), " + baseBg + " 75%)";
     });
 
     sec.addEventListener("mouseleave", function () {
@@ -313,36 +325,38 @@
       sec = document.createElement("section");
       sec.id = "aletro-about-us-section";
       sec.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
-        '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '    <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
-        '    <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
-        '    <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
-        '    <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
+        '<div class="aletro-about-inner">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
+        '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '      <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">About ALETRO</h2>' +
+        '      <button type="button" class="aletro-about-pill is-selected" data-pillar="who">Who Are We</button>' +
+        '      <button type="button" class="aletro-about-pill" data-pillar="why">Why We Are Here</button>' +
+        '      <button type="button" class="aletro-about-pill" data-pillar="what">What We Will Do</button>' +
+        "    </div>" +
+        '    <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
         "  </div>" +
-        '  <span style="font-size:0.78rem;color:#94A3B8;">Indian Scam Intelligence &amp; Cyber Safety</span>' +
-        "</div>" +
-        '<div class="aletro-about-grid">' +
-        '  <div class="aletro-about-card is-selected" data-pillar="who">' +
-        '    <div class="aletro-card-title">Who Are We</div>' +
-        '    <p class="aletro-card-copy">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
+        '  <div class="aletro-about-grid">' +
+        '    <div class="aletro-about-card is-selected" data-pillar="who">' +
+        '      <div class="aletro-card-title">Who Are We</div>' +
+        '      <p class="aletro-card-copy">ALETRO is a focused scam-intelligence suite built to help everyday users spot risky messages, links, and impersonation tactics before acting on them.</p>' +
+        "    </div>" +
+        '    <div class="aletro-about-card" data-pillar="why">' +
+        '      <div class="aletro-card-title">Why We Are Here</div>' +
+        '      <p class="aletro-card-copy">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
+        "    </div>" +
+        '    <div class="aletro-about-card" data-pillar="what">' +
+        '      <div class="aletro-card-title">What We Will Do</div>' +
+        '      <p class="aletro-card-copy">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
+        "    </div>" +
         "  </div>" +
-        '  <div class="aletro-about-card" data-pillar="why">' +
-        '    <div class="aletro-card-title">Why We Are Here</div>' +
-        '    <p class="aletro-card-copy">Scams in India move fast across UPI refunds, fake police or customs video calls, urgent KYC alerts, and APK/screen-share traps. We are here to make red flags obvious in seconds.</p>' +
-        "  </div>" +
-        '  <div class="aletro-about-card" data-pillar="what">' +
-        '    <div class="aletro-card-title">What We Will Do</div>' +
-        '    <p class="aletro-card-copy">We will keep scanning suspicious payloads clearly, build practical module-based scam awareness, and point users straight to official help like 1930 and Sanchar Saathi Chakshu.</p>' +
-        "  </div>" +
-        "</div>" +
-        '<div style="margin-top:14px;padding:11px 14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-        '  <span id="aletro-about-fun-note" style="font-size:0.8rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
-        '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '    <span style="font-size:0.76rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
-        '    <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
-        '    <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
-        '    <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
+        '  <div style="margin-top:14px;padding:11px 14px;border-radius:10px;background:#111D35;border:1px solid #1E293B;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '    <span id="aletro-about-fun-note" style="font-size:0.8rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
+        '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '      <span style="font-size:0.76rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
+        '      <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
+        '      <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
+        '      <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
+        "    </div>" +
         "  </div>" +
         "</div>";
 
@@ -368,9 +382,9 @@
       behavior: "smooth"
     });
     if (sec) {
-      sec.style.borderColor = "#2DD4BF";
+      sec.style.borderTopColor = "#2DD4BF";
       setTimeout(function () {
-        sec.style.borderColor = "#1E293B";
+        sec.style.borderTopColor = "#1E293B";
       }, 1200);
     }
   }
