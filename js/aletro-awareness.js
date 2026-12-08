@@ -95,6 +95,21 @@
     what: "Field note: We combine payload scanning, interactive scam modules, and direct links to 1930 & Sanchar Saathi."
   };
 
+  var HIW_EXAMPLES = {
+    domain: {
+      badge: "Step 01 Check",
+      text: "Looks like a bank or KYC link? ALETRO compares the hostname offline without opening it--flagging lookalike domains like sbi-kyc-verify.xyz or random shorteners instead of official portals."
+    },
+    signals: {
+      badge: "Step 02 Check",
+      text: "10-digit numbers claiming to be police, customs, or bank support, urgent deadlines ('today / urgent'), UPI PIN asks, or .apk / screen-share prompts immediately raise threat signals."
+    },
+    forensics: {
+      badge: "Step 03 Check",
+      text: "Instead of a vague score alone, ALETRO breaks down each suspicious line and gives a clear next step--like verifying inside your official app or calling 1930."
+    }
+  };
+
   var mode = "picker";
   var selectedId = null;
   var navItems = [];
@@ -156,6 +171,51 @@
       "  background: rgba(13, 148, 136, 0.24) !important;" +
       "  border-color: #5EEAD4 !important;" +
       "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 0 18px rgba(45, 212, 191, 0.38) !important;" +
+      "}" +
+      "#aletro-hiw-enhanced {" +
+      "  width: 100% !important;" +
+      "  margin: 0 !important;" +
+      "  padding: 28px 32px 24px 32px !important;" +
+      "  background: #0C172B !important;" +
+      "  border-top: 1px solid #1E293B !important;" +
+      "  color: #E2E8F0 !important;" +
+      "  box-sizing: border-box !important;" +
+      "}" +
+      ".aletro-hiw-inner {" +
+      "  max-width: 1160px !important;" +
+      "  margin: 0 auto !important;" +
+      "}" +
+      ".aletro-hiw-grid {" +
+      "  display: grid !important;" +
+      "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
+      "  gap: 14px !important;" +
+      "}" +
+      "@media (max-width: 820px) {" +
+      "  .aletro-hiw-grid { grid-template-columns: 1fr !important; }" +
+      "  #aletro-hiw-enhanced { padding: 22px 16px 20px 16px !important; }" +
+      "}" +
+      ".aletro-hiw-step {" +
+      "  padding: 16px;" +
+      "  border-radius: 10px;" +
+      "  background: #111D35;" +
+      "  border: 1px solid #1E293B;" +
+      "  cursor: pointer;" +
+      "  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;" +
+      "}" +
+      ".aletro-hiw-step:hover, .aletro-hiw-step.is-active {" +
+      "  transform: translateY(-2px);" +
+      "  border-color: #2DD4BF;" +
+      "  background: #152544;" +
+      "}" +
+      ".aletro-hiw-step-title {" +
+      "  font-size: 0.92rem;" +
+      "  font-weight: 700;" +
+      "  color: #FFFFFF;" +
+      "  margin: 4px 0 6px 0;" +
+      "  transition: color 0.16s ease;" +
+      "}" +
+      ".aletro-hiw-step:hover .aletro-hiw-step-title, .aletro-hiw-step.is-active .aletro-hiw-step-title {" +
+      "  color: #5EEAD4;" +
       "}" +
       "#aletro-about-us-section, #aletro-about-us-section * {" +
       "  box-sizing: border-box !important;" +
@@ -247,6 +307,113 @@
       "  margin-top: 0 !important;" +
       "  border-top: none !important;" +
       "}";
+  }
+
+  function findHowItWorksSection() {
+    var byId = document.getElementById("aletro-hiw-enhanced") ||
+      document.getElementById("how-it-works") ||
+      document.getElementById("howItWorks");
+    if (byId) return byId;
+
+    var headings = Array.prototype.slice.call(document.querySelectorAll("h1, h2, h3, h4, section, div"));
+    for (var i = 0; i < headings.length; i++) {
+      var el = headings[i];
+      var txt = (el.textContent || "");
+      if (txt.indexOf("Official Domain Comparison") !== -1 && txt.indexOf("Sender & Threat Signals") !== -1) {
+        return el.closest("section") || el;
+      }
+    }
+    return null;
+  }
+
+  function enhanceHowItWorksSection() {
+    var existing = document.getElementById("aletro-hiw-enhanced");
+    var aboutSec = ensureAboutSection();
+
+    if (!existing) {
+      var rawTarget = findHowItWorksSection();
+      existing = document.createElement("section");
+      existing.id = "aletro-hiw-enhanced";
+      existing.innerHTML =
+        '<div class="aletro-hiw-inner">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">' +
+        '    <h2 style="margin:0;font-size:1.15rem;color:#5EEAD4;">How It Works</h2>' +
+        '    <span style="font-size:0.78rem;color:#94A3B8;">Click a step to inspect how ALETRO checks it</span>' +
+        "  </div>" +
+        '  <div class="aletro-hiw-grid">' +
+        '    <div class="aletro-hiw-step is-active" data-hiw="domain">' +
+        '      <div style="font-size:0.72rem;font-weight:700;color:#2DD4BF;">01 // DOMAIN CHECK</div>' +
+        '      <div class="aletro-hiw-step-title">Official Domain Comparison</div>' +
+        '      <p style="margin:0;font-size:0.83rem;line-height:1.55;color:#CBD5E1;">Checks extracted URLs and hostnames offline against trusted domains for banks, UPI/NPCI, government portals, utilities, and couriers without opening links.</p>' +
+        "    </div>" +
+        '    <div class="aletro-hiw-step" data-hiw="signals">' +
+        '      <div style="font-size:0.72rem;font-weight:700;color:#2DD4BF;">02 // SIGNAL SCAN</div>' +
+        '      <div class="aletro-hiw-step-title">Sender &amp; Threat Signals</div>' +
+        '      <p style="margin:0;font-size:0.83rem;line-height:1.55;color:#CBD5E1;">Inspects 10-digit personal numbers claiming institutional authority, urgency triggers, risky actions, APK mentions, and common scam templates.</p>' +
+        "    </div>" +
+        '    <div class="aletro-hiw-step" data-hiw="forensics">' +
+        '      <div style="font-size:0.72rem;font-weight:700;color:#2DD4BF;">03 // CLEAR BREAKDOWN</div>' +
+        '      <div class="aletro-hiw-step-title">Line-by-Line Forensics</div>' +
+        '      <p style="margin:0;font-size:0.83rem;line-height:1.55;color:#CBD5E1;">Shows line-by-line findings and recommended countermeasures so you can review every signal clearly.</p>' +
+        "    </div>" +
+        "  </div>" +
+        '  <div id="aletro-hiw-detail" style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#091122;border:1px solid #1E293B;font-size:0.82rem;line-height:1.55;color:#CBD5E1;">' +
+        '    <strong style="color:#5EEAD4;">Step 01 Check:</strong> ' + esc(HIW_EXAMPLES.domain.text) +
+        "  </div>" +
+        "</div>";
+
+      if (aboutSec && aboutSec.parentElement) {
+        aboutSec.parentElement.insertBefore(existing, aboutSec);
+      } else {
+        document.body.appendChild(existing);
+      }
+
+      if (rawTarget && rawTarget !== existing && rawTarget.parentElement) {
+        var wrapper = rawTarget.closest("section") || rawTarget;
+        if (wrapper && wrapper !== existing && wrapper.parentElement && !wrapper.contains(existing)) {
+          wrapper.style.display = "none";
+        }
+      }
+    }
+
+    if (!existing.dataset.hiwBound) {
+      existing.dataset.hiwBound = "1";
+      existing.addEventListener("click", function (ev) {
+        var el = ev.target;
+        while (el && el !== existing) {
+          var stepKey = el.getAttribute ? el.getAttribute("data-hiw") : null;
+          if (stepKey && HIW_EXAMPLES[stepKey]) {
+            var steps = existing.querySelectorAll(".aletro-hiw-step");
+            for (var i = 0; i < steps.length; i++) {
+              steps[i].classList.toggle("is-active", steps[i].getAttribute("data-hiw") === stepKey);
+            }
+            var detail = document.getElementById("aletro-hiw-detail");
+            if (detail) {
+              detail.innerHTML = '<strong style="color:#5EEAD4;">' + esc(HIW_EXAMPLES[stepKey].badge) + ":</strong> " + esc(HIW_EXAMPLES[stepKey].text);
+            }
+            return;
+          }
+          el = el.parentElement;
+        }
+      });
+    }
+
+    return existing;
+  }
+
+  function scrollToHowItWorks() {
+    var sec = enhanceHowItWorksSection();
+    if (!sec) return;
+    var rect = sec.getBoundingClientRect();
+    var targetY = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 78);
+    window.scrollTo({
+      top: targetY,
+      behavior: "smooth"
+    });
+    sec.style.borderTopColor = "#2DD4BF";
+    setTimeout(function () {
+      sec.style.borderTopColor = "#1E293B";
+    }, 1100);
   }
 
   function bindBrandRefresh() {
@@ -466,8 +633,12 @@
           item.parentElement.style.gap = "10px";
           item.parentElement.style.flexWrap = "wrap";
         }
-        item.addEventListener("click", function () {
+        item.addEventListener("click", function (ev) {
           setActiveNav(item);
+          if ((item.textContent || "").trim() === "How It Works") {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            scrollToHowItWorks();
+          }
         });
       })(navItems[j]);
     }
@@ -640,6 +811,7 @@
   function init() {
     try { injectNavSyncStyles(); } catch (e1) {}
     try { bindBrandRefresh(); } catch (e1b) {}
+    try { enhanceHowItWorksSection(); } catch (e1c) {}
     try { ensureAboutSection(); } catch (e2) {}
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
