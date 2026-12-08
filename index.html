@@ -635,6 +635,30 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         <p id="aletro-explain-lead" style="margin:0 0 12px;font-size:0.88rem;color:#4B5B73;"></p>
         <div id="aletro-category-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
       </div>
+      
+      <div id="aletro-report-action-card" class="results-card" style="display:none;border-left:5px solid #EF4444;margin-top:18px;">
+        <h2 style="margin:0 0 8px;font-size:1.05rem;">Immediate Indian Cyber-Reporting &amp; Containment Actions</h2>
+        <p id="aletro-report-lead" style="margin:0 0 12px;font-size:0.88rem;color:#4B5B73;">If you clicked a link, shared an OTP/PIN, or transferred funds, act immediately—the first 60 minutes are critical for bank lien freezing.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:12px;">
+          <div style="padding:10px 12px;border-radius:8px;background:#101C35;border:1px solid #243963;color:#F4F7FB;font-size:0.82rem;">
+            <div style="font-weight:700;color:#27D6C0;margin-bottom:4px;">1. Financial Fraud &rarr; Call 1930</div>
+            <div>Dial <strong>1930</strong> (National Cyber Crime Helpline) or file at <strong>cybercrime.gov.in</strong> with UTR/transaction ID, timestamp, and bank details.</div>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:#101C35;border:1px solid #243963;color:#F4F7FB;font-size:0.82rem;">
+            <div style="font-weight:700;color:#27D6C0;margin-bottom:4px;">2. Suspected Scam SMS/Call &rarr; Chakshu</div>
+            <div>Report suspected fraud calls, SMS, or WhatsApp messages on <strong>sancharsaathi.gov.in/sfc</strong> (Sanchar Saathi Chakshu) even if no money was lost.</div>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:#101C35;border:1px solid #243963;color:#F4F7FB;font-size:0.82rem;">
+            <div style="font-weight:700;color:#27D6C0;margin-bottom:4px;">3. Freeze Bank / UPI &amp; Revoke Access</div>
+            <div>Block compromised cards/UPI via your official banking app, uninstall remote-access apps (AnyDesk/TeamViewer), and reset banking/email passwords.</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="tel:1930" class="btn-secondary-ghost" style="text-decoration:none;color:#101C35;border-color:#243963;font-weight:600;">Dial 1930 Helpline</a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn-secondary-ghost" style="text-decoration:none;color:#101C35;border-color:#243963;">Open cybercrime.gov.in</a>
+          <a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer" class="btn-secondary-ghost" style="text-decoration:none;color:#101C35;border-color:#243963;">Open Sanchar Saathi Chakshu</a>
+        </div>
+      </div>
       </section>
 
       <section id="how-it-works" class="features-grid" aria-label="How ALETRO works">
@@ -1901,7 +1925,32 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
       "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
     ];
-    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
       const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
@@ -1928,6 +1977,31 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
   };
 })();
 </script>
@@ -2089,7 +2163,32 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
       "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
     ];
-    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
       const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
@@ -2116,6 +2215,31 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
   };
 })();
 </script>
@@ -2431,7 +2555,32 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
       "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
     ];
-    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
       const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
@@ -2458,6 +2607,31 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
   };
 })();
 </script>
@@ -2619,7 +2793,32 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       "supreme court", "high court", "magistrate", "summons", "non-bailable warrant",
       "arrest warrant", "digital arrest", "fir registered", "aadhaar misuse"
     ];
-    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedAuthorities = authorityTerms.filter((term) => new RegExp(`\\b${term.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedAuthorities.length > 0) {
       const hasCoercionOrPayment = /\b(digital arrest|stay on video|do not disconnect|don't disconnect|transfer|fine|penalty|bail|settle|clearance|verify|account freeze|legal action|arrest|urgently|immediately|24 hours|2 hours)\b/i.test(lower);
@@ -2646,6 +2845,31 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       });
     }
     return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_REPORT_ACTION_UI */
+(function () {
+  if (typeof window.renderReport !== "function") return;
+  const origRender = window.renderReport;
+
+  window.renderReport = function (report) {
+    origRender(report);
+    const card = document.getElementById("aletro-report-action-card");
+    const lead = document.getElementById("aletro-report-lead");
+    if (!card || !report) return;
+    const score = report.score_out_of_10 ?? report.score ?? 0;
+    if (score >= 2) {
+      card.style.display = "block";
+      if (lead) {
+        lead.textContent = score >= 5
+          ? "HIGH-RISK ALERT: Do not reply, click links, or share OTPs. Use the official Indian reporting and containment channels below immediately:"
+          : "MEDIUM-RISK ALERT: Verify independently before acting, or report the sender/link on Sanchar Saathi Chakshu below:";
+      }
+    } else {
+      card.style.display = "none";
+    }
   };
 })();
 </script>
