@@ -1773,7 +1773,69 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     let extra = 0;
 
     const remoteTools = ["anydesk", "teamviewer", "rustdesk", "ultraviewer", "supremo", "aeroadmin", "quickassist", "screen share", "screen sharing", "share screen", "share your screen", "remote access", "remote support", "remote desktop"];
-    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_JOB_LOAN_FEE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectJobLoanAndUpfrontFee(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const upfrontFeePatterns = [
+      /\b(registration fee|processing fee|security deposit|refundable deposit|training fee|kit fee|gst charge|insurance fee|clearance fee|unlock fee)\b/i,
+      /\b(pay (?:rs\.?|inr|₹|\$)?\s*\d+|send (?:rs\.?|inr|₹|\$)?\s*\d+|advance (?:payment|fee|amount))\b/i
+    ];
+    const feeHits = upfrontFeePatterns.filter((rx) => rx.test(lower));
+    if (feeHits.length > 0) {
+      extra += 3;
+      notes.push(`Upfront fee / deposit / advance payment request detected — legitimate employers and regulated lenders do not demand advance fees to release jobs or loans (+3)`);
+    }
+
+    const jobLurePatterns = [
+      /\b(part[\s-]?time job|work from home|easy income|daily earning|telegram job|whatsapp job|like and subscribe|review (?:hotels|products)|no interview|instant offer letter|hr hiring)\b/i
+    ];
+    const jobHits = jobLurePatterns.filter((rx) => rx.test(lower));
+    if (jobHits.length > 0) {
+      extra += 2;
+      notes.push(`High-risk job or micro-task lure detected — verify hiring recruiters through official company career pages rather than messaging apps (+2)`);
+    }
+
+    const loanLurePatterns = [
+      /\b(instant loan|pre[\s-]?approved loan|zero cibil|low interest loan|loan approved|quick credit|personal loan without documents)\b/i
+    ];
+    const loanHits = loanLurePatterns.filter((rx) => rx.test(lower));
+    if (loanHits.length > 0) {
+      extra += 2;
+      notes.push(`Instant or zero-CIBIL loan lure detected — beware of predatory apps, hidden fees, or unauthorized lending links (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectJobLoanAndUpfrontFee(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Upfront Fee, Job Offer & Instant Loan Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
       const hasUrgencyOrBank = /\b(bank|kyc|upi|otp|pin|refund|blocked|suspended|urgent|immediately|support|helpdesk|install|download|code|pin)\b/i.test(lower);
@@ -1795,6 +1857,68 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Remote-Access & Screen-Sharing Lure Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_JOB_LOAN_FEE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectJobLoanAndUpfrontFee(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const upfrontFeePatterns = [
+      /\b(registration fee|processing fee|security deposit|refundable deposit|training fee|kit fee|gst charge|insurance fee|clearance fee|unlock fee)\b/i,
+      /\b(pay (?:rs\.?|inr|₹|\$)?\s*\d+|send (?:rs\.?|inr|₹|\$)?\s*\d+|advance (?:payment|fee|amount))\b/i
+    ];
+    const feeHits = upfrontFeePatterns.filter((rx) => rx.test(lower));
+    if (feeHits.length > 0) {
+      extra += 3;
+      notes.push(`Upfront fee / deposit / advance payment request detected — legitimate employers and regulated lenders do not demand advance fees to release jobs or loans (+3)`);
+    }
+
+    const jobLurePatterns = [
+      /\b(part[\s-]?time job|work from home|easy income|daily earning|telegram job|whatsapp job|like and subscribe|review (?:hotels|products)|no interview|instant offer letter|hr hiring)\b/i
+    ];
+    const jobHits = jobLurePatterns.filter((rx) => rx.test(lower));
+    if (jobHits.length > 0) {
+      extra += 2;
+      notes.push(`High-risk job or micro-task lure detected — verify hiring recruiters through official company career pages rather than messaging apps (+2)`);
+    }
+
+    const loanLurePatterns = [
+      /\b(instant loan|pre[\s-]?approved loan|zero cibil|low interest loan|loan approved|quick credit|personal loan without documents)\b/i
+    ];
+    const loanHits = loanLurePatterns.filter((rx) => rx.test(lower));
+    if (loanHits.length > 0) {
+      extra += 2;
+      notes.push(`Instant or zero-CIBIL loan lure detected — beware of predatory apps, hidden fees, or unauthorized lending links (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectJobLoanAndUpfrontFee(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Upfront Fee, Job Offer & Instant Loan Check]",
         flagged: true,
         notes
       });
@@ -1987,7 +2111,69 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
     let extra = 0;
 
     const remoteTools = ["anydesk", "teamviewer", "rustdesk", "ultraviewer", "supremo", "aeroadmin", "quickassist", "screen share", "screen sharing", "share screen", "share your screen", "remote access", "remote support", "remote desktop"];
-    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\</body>")}\\b`, "i").test(lower));
+    const matchedTools = remoteTools.filter((term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\<script>
+/* ALETRO_JOB_LOAN_FEE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectJobLoanAndUpfrontFee(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const upfrontFeePatterns = [
+      /\b(registration fee|processing fee|security deposit|refundable deposit|training fee|kit fee|gst charge|insurance fee|clearance fee|unlock fee)\b/i,
+      /\b(pay (?:rs\.?|inr|₹|\$)?\s*\d+|send (?:rs\.?|inr|₹|\$)?\s*\d+|advance (?:payment|fee|amount))\b/i
+    ];
+    const feeHits = upfrontFeePatterns.filter((rx) => rx.test(lower));
+    if (feeHits.length > 0) {
+      extra += 3;
+      notes.push(`Upfront fee / deposit / advance payment request detected — legitimate employers and regulated lenders do not demand advance fees to release jobs or loans (+3)`);
+    }
+
+    const jobLurePatterns = [
+      /\b(part[\s-]?time job|work from home|easy income|daily earning|telegram job|whatsapp job|like and subscribe|review (?:hotels|products)|no interview|instant offer letter|hr hiring)\b/i
+    ];
+    const jobHits = jobLurePatterns.filter((rx) => rx.test(lower));
+    if (jobHits.length > 0) {
+      extra += 2;
+      notes.push(`High-risk job or micro-task lure detected — verify hiring recruiters through official company career pages rather than messaging apps (+2)`);
+    }
+
+    const loanLurePatterns = [
+      /\b(instant loan|pre[\s-]?approved loan|zero cibil|low interest loan|loan approved|quick credit|personal loan without documents)\b/i
+    ];
+    const loanHits = loanLurePatterns.filter((rx) => rx.test(lower));
+    if (loanHits.length > 0) {
+      extra += 2;
+      notes.push(`Instant or zero-CIBIL loan lure detected — beware of predatory apps, hidden fees, or unauthorized lending links (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectJobLoanAndUpfrontFee(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Upfront Fee, Job Offer & Instant Loan Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+</body>")}\\b`, "i").test(lower));
 
     if (matchedTools.length > 0) {
       const hasUrgencyOrBank = /\b(bank|kyc|upi|otp|pin|refund|blocked|suspended|urgent|immediately|support|helpdesk|install|download|code|pin)\b/i.test(lower);
@@ -2009,6 +2195,68 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       report.line_breakdown.push({
         line_no: (report.line_breakdown.length || 0) + 1,
         text: "[Remote-Access & Screen-Sharing Lure Check]",
+        flagged: true,
+        notes
+      });
+    }
+    return report;
+  };
+})();
+</script>
+<script>
+/* ALETRO_JOB_LOAN_FEE_ENGINE */
+(function () {
+  if (typeof window.analyzeMessage !== "function") return;
+  const origAnalyze = window.analyzeMessage;
+
+  function detectJobLoanAndUpfrontFee(text) {
+    const t = String(text || "");
+    const lower = t.toLowerCase();
+    const notes = [];
+    let extra = 0;
+
+    const upfrontFeePatterns = [
+      /\b(registration fee|processing fee|security deposit|refundable deposit|training fee|kit fee|gst charge|insurance fee|clearance fee|unlock fee)\b/i,
+      /\b(pay (?:rs\.?|inr|₹|\$)?\s*\d+|send (?:rs\.?|inr|₹|\$)?\s*\d+|advance (?:payment|fee|amount))\b/i
+    ];
+    const feeHits = upfrontFeePatterns.filter((rx) => rx.test(lower));
+    if (feeHits.length > 0) {
+      extra += 3;
+      notes.push(`Upfront fee / deposit / advance payment request detected — legitimate employers and regulated lenders do not demand advance fees to release jobs or loans (+3)`);
+    }
+
+    const jobLurePatterns = [
+      /\b(part[\s-]?time job|work from home|easy income|daily earning|telegram job|whatsapp job|like and subscribe|review (?:hotels|products)|no interview|instant offer letter|hr hiring)\b/i
+    ];
+    const jobHits = jobLurePatterns.filter((rx) => rx.test(lower));
+    if (jobHits.length > 0) {
+      extra += 2;
+      notes.push(`High-risk job or micro-task lure detected — verify hiring recruiters through official company career pages rather than messaging apps (+2)`);
+    }
+
+    const loanLurePatterns = [
+      /\b(instant loan|pre[\s-]?approved loan|zero cibil|low interest loan|loan approved|quick credit|personal loan without documents)\b/i
+    ];
+    const loanHits = loanLurePatterns.filter((rx) => rx.test(lower));
+    if (loanHits.length > 0) {
+      extra += 2;
+      notes.push(`Instant or zero-CIBIL loan lure detected — beware of predatory apps, hidden fees, or unauthorized lending links (+2)`);
+    }
+
+    return { extra, notes };
+  }
+
+  window.analyzeMessage = function (message, sender = "") {
+    const report = origAnalyze(message, sender);
+    const { extra, notes } = detectJobLoanAndUpfrontFee(message || "");
+    if (extra > 0) {
+      report.score += extra;
+      report.score_out_of_10 = Math.min(report.score, 10);
+      if (report.score >= 5) report.verdict = "Definite Scam (High Risk)";
+      else if (report.score >= 2) report.verdict = "Suspicious (Medium Risk)";
+      report.line_breakdown.push({
+        line_no: (report.line_breakdown.length || 0) + 1,
+        text: "[Upfront Fee, Job Offer & Instant Loan Check]",
         flagged: true,
         notes
       });
