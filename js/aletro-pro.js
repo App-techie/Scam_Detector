@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   if (window.__ALETRO_PRO_MODULE__) return;
   window.__ALETRO_PRO_MODULE__ = true;
 
@@ -232,9 +232,27 @@
       const extraDetections = detectIndicAndImpersonationLures(message || "");
       const combinedExtra = (upi.extra || 0) + (extraDetections.extra || 0);
       const combinedNotes = (upi.notes || []).concat(extraDetections.notes || []);
+      const msgStr = String(message || "");
+      const hasUnverifiedLink = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
+        return lr && lr.status && lr.status !== "verified";
+      });
+      const hasFinancialLure = /\b(reconciliation|account adjustment|small adjustment|settlement|reimbursement|unclaimed|excess charge|credit note|refund|discrepancy|billing adjustment|claim amount)\b/i.test(msgStr) || /(?:rs\.?|inr|\u20b9)\s*\d[\d,]*/i.test(msgStr);
+      const hasSuspiciousHostWord = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
+        return lr && lr.status !== "verified" && /\b(settlement|refund|reconcil|claim|verify|kyc|billing|support|portal|update)\b/i.test(String(lr.host || ""));
+      });
+      let politePhishExtra = 0;
+      if (hasUnverifiedLink && hasFinancialLure) {
+        politePhishExtra += 3;
+        combinedNotes.push("Financial / settlement lure paired with an unverified external link (+3)");
+      }
+      if (hasSuspiciousHostWord) {
+        politePhishExtra += 2;
+        combinedNotes.push("Unverified domain uses high-risk financial/verification keywords in hostname (+2)");
+      }
+      const totalExtra = combinedExtra + politePhishExtra;
 
-      if (combinedExtra > 0 && rep && typeof rep === "object") {
-        const nextScore = Math.min(10, Number(rep.score_out_of_10 ?? rep.score ?? 0) + combinedExtra);
+      if (totalExtra > 0 && rep && typeof rep === "object") {
+        const nextScore = Math.min(10, Number(rep.score_out_of_10 ?? rep.score ?? 0) + totalExtra);
         rep.score = nextScore;
         rep.score_out_of_10 = nextScore;
         if (nextScore >= 5) rep.verdict = "Definite Scam (High Risk)";
