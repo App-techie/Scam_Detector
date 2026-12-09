@@ -1,0 +1,16 @@
+const fs = require("fs");
+const assert = require("assert");
+const { createIndianDomainDatabase } = require("./js/indian-domain-db.js");
+const db = createIndianDomainDatabase(fs.readFileSync("./legitimate_indian_websites_200.csv", "utf8"));
+assert.strictEqual(db.getStatus().loaded, true);
+assert.strictEqual(db.evaluateUrl("https://www.india.gov.in/").status, "VERIFIED DOMAIN MATCH");
+assert.strictEqual(db.evaluateUrl("https://portal.india.gov.in/x").isSubdomainMatch, true);
+assert.strictEqual(db.evaluateUrl("https://indiagov-login.example.com").status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(db.evaluateUrl("https://india.gov.in.evil.example").status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(db.evaluateUrl("https://random-unlisted.example").status, "DOMAIN NOT FOUND");
+assert.strictEqual(db.evaluateUrl(":::bad").status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(db.evaluateUrl("https://www.india.gov.in:9090").status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(db.evaluateUrl("http://10.0.0.1/").status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(db.evaluateUrl("https://www.india.gov.in/", { redirectTarget: "https://evil.example" }).status, "SUSPICIOUS DOMAIN");
+assert.strictEqual(createIndianDomainDatabase("a,b\n1,2").evaluateUrl("https://www.india.gov.in/").status, "DATABASE UNAVAILABLE");
+console.log("ALL_10_TESTS_PASSED:" + db.getStatus().validEntries);

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -591,6 +591,7 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
           Offline pattern and domain inspection only. No detected warning signs does not guarantee a message, link, or sender is safe.
         </p>
 
+        <div id="indian-db-section" class="report-block" style="display:none;"><h2>Indian Website Database Check</h2><div id="indian-db-grid" class="domain-list"></div></div>
         <div id="domain-section" class="report-block">
           <h2>Domain Comparison</h2>
           <div id="domain-grid" class="domain-list"></div>
@@ -727,85 +728,53 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     }
 
     function verifyLink(rawUrl, messageBrands) {
+      const db = (typeof window !== "undefined" && window.IndianDomainDB) ? window.IndianDomainDB : null;
+      const dbEval = db ? db.evaluateUrl(rawUrl) : null;
       const normalized = normalizeUrl(rawUrl);
       let host = "";
       try { host = new URL(normalized).hostname.toLowerCase(); } catch { host = ""; }
-
       if (!host) {
-        return {
-          raw_url: rawUrl, host: rawUrl, official_expected: "N/A (Malformed URL)",
-          status: "invalid", points: 2, detail: `Malformed URL '${rawUrl}' (+2)`
-        };
+        return { raw_url: rawUrl, host: rawUrl, official_expected: "N/A (Malformed URL)", status: "invalid", points: 2, detail: "Malformed URL '" + rawUrl + "' (+2)", indian_db: dbEval };
       }
-
+      if (dbEval && dbEval.databaseMatch && dbEval.status === "VERIFIED DOMAIN MATCH") {
+        return { raw_url: rawUrl, host: dbEval.submittedHost || host, official_expected: dbEval.matchedDomain + " (" + dbEval.organisation + " - " + dbEval.category + ")", status: "verified_official", points: 0, detail: "Verified Indian directory match '" + dbEval.matchedDomain + "' (" + dbEval.organisation + ", " + dbEval.category + ") - positive reputation signal only (+0)", indian_db: dbEval };
+      }
+      if (dbEval && dbEval.databaseMatch && dbEval.status === "SUSPICIOUS DOMAIN") {
+        const pts = Math.max(3, Number(dbEval.signalPoints || 3));
+        return { raw_url: rawUrl, host: dbEval.submittedHost || host, official_expected: dbEval.matchedDomain + " (" + dbEval.organisation + ")", status: "impersonation", points: pts, detail: dbEval.explanation + " (+" + pts + ")", indian_db: dbEval };
+      }
       let matchedBrand = null;
       for (const [brand, domains] of Object.entries(OFFICIAL_DOMAINS)) {
         if (matchesOfficialDomain(host, domains)) { matchedBrand = brand; break; }
       }
-
-      const compactHost = host.replace(/-/g, "");
-      const urlBrands = Object.keys(OFFICIAL_DOMAINS).filter((b) => compactHost.includes(b.replace(/\s+/g, "")));
-      const relevantBrands = Array.from(new Set([...messageBrands, ...urlBrands]));
-
+      const relevantBrands = Array.from(new Set([...messageBrands]));
       if (SHORTENERS.some((s) => host === s || host.endsWith("." + s))) {
-        const expected = relevantBrands.length
-          ? Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))).join(", ")
-          : "Direct unshortened official domain";
-        return {
-          raw_url: rawUrl, host, official_expected: expected,
-          status: "fake_or_hidden", points: 3,
-          detail: `Link '${host}' uses a URL shortener to hide the real website (+3)`
-        };
+        const expected = relevantBrands.length ? Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b]))).join(", ") : "Direct unshortened official domain";
+        return { raw_url: rawUrl, host, official_expected: expected, status: "fake_or_hidden", points: 3, detail: "Link '" + host + "' uses a URL shortener to hide the real website (+3)", indian_db: dbEval };
       }
-
       if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
-        return {
-          raw_url: rawUrl, host, official_expected: "Registered HTTPS domain name",
-          status: "fake_or_hidden", points: 4,
-          detail: `Link '${host}' uses a raw IP address instead of a real website name (+4)`
-        };
+        return { raw_url: rawUrl, host, official_expected: "Registered HTTPS domain name", status: "fake_or_hidden", points: 4, detail: "Link '" + host + "' uses a raw IP address instead of a real website name (+4)", indian_db: dbEval };
       }
-
+      if (dbEval && dbEval.status === "SUSPICIOUS DOMAIN") {
+        const pts = Math.max(4, Number(dbEval.signalPoints || 4));
+        return { raw_url: rawUrl, host: dbEval.submittedHost || host, official_expected: "Not in legitimate Indian website database", status: "impersonation", points: pts, detail: dbEval.explanation + " (+" + pts + ")", indian_db: dbEval };
+      }
+      if (matchedBrand) {
+        return { raw_url: rawUrl, host, official_expected: OFFICIAL_DOMAINS[matchedBrand].join(", "), status: "verified_official", points: 0, detail: "Verified official link '" + host + "' (" + matchedBrand.toUpperCase() + ")", indian_db: dbEval };
+      }
       if (relevantBrands.length > 0) {
         const expectedDomains = Array.from(new Set(relevantBrands.flatMap((b) => OFFICIAL_DOMAINS[b])));
         if (matchesOfficialDomain(host, expectedDomains)) {
-          return {
-            raw_url: rawUrl, host, official_expected: expectedDomains.join(", "),
-            status: "verified_official", points: 0,
-            detail: `Verified official link '${host}' (matches trusted domain for ${relevantBrands.join(", ").toUpperCase()})`
-          };
+          return { raw_url: rawUrl, host, official_expected: expectedDomains.join(", "), status: "verified_official", points: 0, detail: "Verified official link '" + host + "' (matches trusted domain for " + relevantBrands.join(", ").toUpperCase() + ")", indian_db: dbEval };
         }
         const extraTldNote = SUSPICIOUS_TLDS.some((t) => host.endsWith(t)) ? " and uses a high-risk domain ending" : "";
-        return {
-          raw_url: rawUrl, host, official_expected: expectedDomains.join(", "),
-          status: "impersonation", points: 4,
-          detail: `FAKE / IMPERSONATION LINK '${host}'${extraTldNote} — message references ${relevantBrands.join(", ").toUpperCase()}, whose official website is ${expectedDomains.join(", ")} (+4)`
-        };
+        return { raw_url: rawUrl, host, official_expected: expectedDomains.join(", "), status: "impersonation", points: 4, detail: "FAKE / IMPERSONATION LINK '" + host + "'" + extraTldNote + " - message claims to be from " + relevantBrands.join(", ").toUpperCase() + ", whose official website is " + expectedDomains.join(", ") + " (+4)", indian_db: dbEval };
       }
-
-      if (matchedBrand) {
-        return {
-          raw_url: rawUrl, host, official_expected: OFFICIAL_DOMAINS[matchedBrand].join(", "),
-          status: "verified_official", points: 0,
-          detail: `Verified official link '${host}' (${matchedBrand.toUpperCase()})`
-        };
-      }
-
       if (SUSPICIOUS_TLDS.some((t) => host.endsWith(t))) {
-        return {
-          raw_url: rawUrl, host, official_expected: "Not in trusted official directory",
-          status: "unverified_risky", points: 3,
-          detail: `Unverified link '${host}' uses a suspicious domain extension (+3)`
-        };
+        return { raw_url: rawUrl, host, official_expected: "Not in trusted official directory", status: "unverified_risky", points: 3, detail: "Unverified link '" + host + "' uses a suspicious domain extension (+3)", indian_db: dbEval };
       }
-
-      return {
-        raw_url: rawUrl, host, official_expected: "Not in trusted official directory",
-        status: "unverified", points: 1,
-        detail: `Unverified external link '${host}' — not in trusted official directory (+1)`
-      };
+      return { raw_url: rawUrl, host, official_expected: "Not in trusted official directory", status: "unverified", points: 1, detail: "Unverified external link '" + host + "' - not in trusted official directory (+1)", indian_db: dbEval };
     }
-
     function buildSafeSteps(verdict, categoryHits, linkReports) {
       const steps = [
         "Never open links directly from SMS/WhatsApp—type the official website address yourself or open the official app.",
@@ -956,9 +925,10 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
         });
       });
 
+      if (linkReports.some(r => r.points === 0) && !categoryHits.has("Requested Action") && !categoryHits.has("Known Scam Templates") && score > 0) { score = Math.max(0, score - 3); }
       let verdict = "Likely Legitimate (Low Risk)";
       if (score >= 5) verdict = "Definite Scam (High Risk)";
-      else if (score >= 2) verdict = "Suspicious (Medium Risk)";
+      else if (score >= 3) verdict = "Needs Caution (Moderate Check)";
 
       return {
         brand: "ALETRO", tagline: "Think Before You Trust.", verdict, score,
@@ -991,18 +961,41 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
 
       if (report.score >= 5) {
         verdictBanner.classList.add("high");
-        verdictBadge.textContent = `HIGH RISK — ${report.verdict}`;
+        verdictBadge.textContent = `CAUTION — ${report.verdict}`;
         meterFill.style.backgroundColor = "var(--red-risk)";
-      } else if (report.score >= 2) {
+      } else if (report.score >= 3) {
         verdictBanner.classList.add("medium");
-        verdictBadge.textContent = `SUSPICIOUS — ${report.verdict}`;
+        verdictBadge.textContent = `CAUTION — ${report.verdict}`;
         meterFill.style.backgroundColor = "var(--neutral-suspicious-border)";
       } else {
         verdictBanner.classList.add("low");
-        verdictBadge.textContent = `LOW RISK — ${report.verdict}`;
+        verdictBadge.textContent = `CAUTION — ${report.verdict}`;
         meterFill.style.backgroundColor = "var(--green)";
       }
 
+      const indianDbSection = document.getElementById("indian-db-section");
+      const indianDbGrid = document.getElementById("indian-db-grid");
+      if (indianDbSection && indianDbGrid) {
+        indianDbGrid.innerHTML = "";
+        const dbReports = (report.link_reports || []).map((r) => r && r.indian_db).filter(Boolean);
+        if (dbReports.length === 0) {
+          indianDbSection.style.display = "none";
+        } else {
+          indianDbSection.style.display = "block";
+          dbReports.forEach((d) => {
+            const dbCard = document.createElement("div");
+            const isOk = d.status === "VERIFIED DOMAIN MATCH";
+            const isBad = d.status === "SUSPICIOUS DOMAIN";
+            dbCard.className = "domain-card " + (isOk ? "verified" : isBad ? "danger" : "warn");
+            const fClass = isOk ? "ok" : isBad ? "bad" : "neutral";
+            const matchText = d.databaseMatch ? "YES" : "NO";
+            const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const displayVerificationStatus = isOk ? "Verified" : d.verificationStatus;
+            dbCard.innerHTML = "<span class=\"domain-flag " + fClass + "\">[" + esc(d.status) + "]</span><div class=\"domain-pair\"><div class=\"domain-box\"><span class=\"domain-box-caption\">Organisation Name</span><span>" + esc(d.organisation) + "</span></div><div class=\"domain-box\"><span class=\"domain-box-caption\">Matched Domain</span><span>" + esc(d.matchedDomain) + "</span></div><div class=\"domain-box\"><span class=\"domain-box-caption\">Website Category</span><span>" + esc(d.category) + "</span></div><div class=\"domain-box\"><span class=\"domain-box-caption\">Database Match</span><span>" + esc(matchText) + "</span></div><div class=\"domain-box\"><span class=\"domain-box-caption\">Verification Status</span><span>" + esc(displayVerificationStatus) + "</span></div><div class=\"domain-box\"><span class=\"domain-box-caption\">Risk Assessment</span><span>" + esc(d.riskAssessment) + "</span></div></div><p class=\"domain-desc\">" + esc(d.explanation) + "</p>";
+            indianDbGrid.appendChild(dbCard);
+          });
+        }
+      }
       domainGrid.innerHTML = "";
       if (report.link_reports.length === 0) {
         domainSection.style.display = "none";
@@ -1128,7 +1121,7 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
       baseReport.score += trailBonus;
       baseReport.score_out_of_10 = Math.min(baseReport.score, 10);
       if (baseReport.score >= 5) baseReport.verdict = "Definite Scam (High Risk)";
-      else if (baseReport.score >= 2) baseReport.verdict = "Suspicious (Medium Risk)";
+      else if (baseReport.score >= 3) baseReport.verdict = "Needs Caution (Moderate Check)";
       baseReport.line_breakdown.unshift({
         line_no: 0,
         text: `Cross-Channel Trail (${channelTrail.length} linked steps)`,
@@ -1136,6 +1129,8 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
         notes: [`Multi-channel escalation detected across ${channelTrail.length} sequential messages (+${trailBonus})`]
       });
       renderReport(baseReport);
+    } else {
+      renderReport(analyzeMessage(msg, snd));
     }
   });
 })();
@@ -1224,6 +1219,7 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
 })();
 </script>
 
+  <script src="js/indian-domain-db.js"></script>
   <script src="js/aletro-pro.js" defer></script>
 
   <script src="js/aletro-awareness.js" defer></script>
