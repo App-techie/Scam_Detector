@@ -119,9 +119,351 @@
     }
   };
 
+  var STYLE_CSS =
+    "html, body {" +
+    "  background-color: #060D1C !important;" +
+    "  color: #E2E8F0 !important;" +
+    "  margin: 0 !important;" +
+    "  padding: 0 !important;" +
+    "  overflow-x: hidden !important;" +
+    "}" +
+    "header, main, section, footer, .container, .workspace-main {" +
+    "  box-sizing: border-box !important;" +
+    "}" +
+    "main.workspace-main {" +
+    "  padding: 0 0 40px 0 !important;" +
+    "  margin: 0 !important;" +
+    "}" +
+    "main.workspace-main > .container {" +
+    "  max-width: 1240px !important;" +
+    "  margin: 0 auto !important;" +
+    "  padding: 0 48px !important;" +
+    "}" +
+    "header {" +
+    "  padding-left: 48px !important;" +
+    "  padding-right: 48px !important;" +
+    "}" +
+    "header nav, header .nav, header .nav-links, nav ul, nav div {" +
+    "  display: inline-flex !important;" +
+    "  align-items: center !important;" +
+    "  gap: 10px !important;" +
+    "  flex-wrap: wrap !important;" +
+    "}" +
+    "body .aletro-top-nav-btn," +
+    "body .aletro-top-nav-btn.is-active," +
+    "body .aletro-top-nav-btn.active," +
+    "body .aletro-top-nav-btn.current," +
+    "body .aletro-top-nav-btn.selected {" +
+    "  border: 1px solid #2DD4BF !important;" +
+    "  border-radius: 10px !important;" +
+    "  padding: 9px 18px !important;" +
+    "  min-height: 38px !important;" +
+    "  font-size: 0.92rem !important;" +
+    "  font-weight: 600 !important;" +
+    "  line-height: 1.25 !important;" +
+    "  color: #5EEAD4 !important;" +
+    "  background: rgba(13, 148, 136, 0.14) !important;" +
+    "  box-shadow: none !important;" +
+    "  text-shadow: none !important;" +
+    "  filter: none !important;" +
+    "  text-decoration: none !important;" +
+    "  cursor: pointer !important;" +
+    "  display: inline-flex !important;" +
+    "  align-items: center !important;" +
+    "  justify-content: center !important;" +
+    "  vertical-align: middle !important;" +
+    "  white-space: nowrap !important;" +
+    "}" +
+    "body .aletro-top-nav-btn:hover," +
+    "body .aletro-top-nav-btn.is-active," +
+    "body .aletro-top-nav-btn.is-active:hover {" +
+    "  color: #99F6E4 !important;" +
+    "  background: rgba(13, 148, 136, 0.24) !important;" +
+    "  border-color: #5EEAD4 !important;" +
+    "}" +
+    ".aletro-legacy-hiw-hidden {" +
+    "  display: none !important;" +
+    "  height: 0 !important;" +
+    "  min-height: 0 !important;" +
+    "  margin: 0 !important;" +
+    "  padding: 0 !important;" +
+    "  border: 0 !important;" +
+    "  overflow: hidden !important;" +
+    "}" +
+    "#results-section.aletro-legacy-hiw-hidden {" +
+    "  display: block !important;" +
+    "  height: auto !important;" +
+    "  overflow: visible !important;" +
+    "}" +
+    "body #results-section, body #results-section.results-card {" +
+    "  background: linear-gradient(180deg, #0B1528 0%, #070E1C 100%) !important;" +
+    "  background-color: #091122 !important;" +
+    "  color: #E2E8F0 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 16px !important;" +
+    "  padding: 28px 32px !important;" +
+    "  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.5) !important;" +
+    "}" +
+    "body #results-section h2, body #results-section h3, body #results-section h4 {" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section .verdict-header, body #results-section #verdict-banner {" +
+    "  background: rgba(225, 29, 72, 0.14) !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 12px !important;" +
+    "  color: #FFE4E6 !important;" +
+    "}" +
+    "body #results-section .verdict-tag, body #results-section #verdict-badge {" +
+    "  background: #E11D48 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FDA4AF !important;" +
+    "  border-radius: 8px !important;" +
+    "}" +
+    "body #results-section #score-readout, body #results-section .score-badge {" +
+    "  background: #0F1C34 !important;" +
+    "  color: #FDA4AF !important;" +
+    "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
+    "  border-radius: 10px !important;" +
+    "}" +
+    "body #results-section .verdict-header.low {" +
+    "  background: rgba(16, 185, 129, 0.14) !important;" +
+    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
+    "  color: #ECFDF5 !important;" +
+    "}" +
+    "body #results-section .verdict-header.low .verdict-tag," +
+    "body #results-section .verdict-header.low #verdict-badge {" +
+    "  background: #059669 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #6EE7B7 !important;" +
+    "}" +
+    "body #results-section .verdict-header.low #score-readout," +
+    "body #results-section .verdict-header.low .score-badge {" +
+    "  background: #062E26 !important;" +
+    "  color: #6EE7B7 !important;" +
+    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
+    "}" +
+    "body #results-section .verdict-header.medium {" +
+    "  background: rgba(245, 158, 11, 0.14) !important;" +
+    "  border: 1px solid rgba(251, 191, 36, 0.45) !important;" +
+    "  color: #FEF3C7 !important;" +
+    "}" +
+    "body #results-section .verdict-header.medium .verdict-tag," +
+    "body #results-section .verdict-header.medium #verdict-badge {" +
+    "  background: #D97706 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FCD34D !important;" +
+    "}" +
+    "body #results-section .report-block, body #results-section #domain-section {" +
+    "  border-top-color: #1E293B !important;" +
+    "}" +
+    "body #results-section .domain-card {" +
+    "  background: #0E1A30 !important;" +
+    "  background-color: #0E1A30 !important;" +
+    "  border: 1px solid #23324D !important;" +
+    "  border-left: 4px solid #F43F5E !important;" +
+    "  border-radius: 12px !important;" +
+    "  padding: 18px 20px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .domain-card.verified {" +
+    "  border-left-color: #2DD4BF !important;" +
+    "}" +
+    "body #results-section .domain-card.warn {" +
+    "  border-left-color: #F59E0B !important;" +
+    "}" +
+    "body #results-section .domain-flag {" +
+    "  color: #FDA4AF !important;" +
+    "}" +
+    "body #results-section .domain-flag.ok {" +
+    "  color: #5EEAD4 !important;" +
+    "}" +
+    "body #results-section .domain-box {" +
+    "  background: #060D1C !important;" +
+    "  background-color: #060D1C !important;" +
+    "  border: 1px solid #263654 !important;" +
+    "  border-radius: 10px !important;" +
+    "  padding: 12px 14px !important;" +
+    "  color: #F8FAFC !important;" +
+    "}" +
+    "body #results-section .domain-box-caption {" +
+    "  color: #94A3B8 !important;" +
+    "}" +
+    "body #results-section .domain-desc," +
+    "body #results-section .caution-note," +
+    "body #results-section .forensic-line," +
+    "body #results-section .forensic-line span," +
+    "body #results-section .forensic-notes," +
+    "body #results-section .forensic-notes li," +
+    "body #results-section #steps-list," +
+    "body #results-section #steps-list li," +
+    "body #results-section .report-block p," +
+    "body #results-section .report-block li {" +
+    "  color: #E2E8F0 !important;" +
+    "  opacity: 1 !important;" +
+    "}" +
+    "body #results-section .forensic-card {" +
+    "  background: #0E1A30 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-radius: 10px !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .forensic-card.flagged {" +
+    "  border-left: 3px solid #F43F5E !important;" +
+    "}" +
+    "#aletro-hiw-enhanced, #aletro-hiw-enhanced *, #aletro-about-us-section, #aletro-about-us-section * {" +
+    "  box-sizing: border-box !important;" +
+    "  min-width: 0 !important;" +
+    "}" +
+    "body .aletro-equal-band {" +
+    "  display: block !important;" +
+    "  width: 100% !important;" +
+    "  max-width: 1240px !important;" +
+    "  margin: 32px auto 0 auto !important;" +
+    "  padding: 36px 40px !important;" +
+    "  border-radius: 16px !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #aletro-hiw-enhanced {" +
+    "  background: linear-gradient(180deg, #071022 0%, #0B162C 100%) !important;" +
+    "}" +
+    "body #aletro-about-us-section {" +
+    "  background: #091122 !important;" +
+    "  overflow: hidden !important;" +
+    "}" +
+    "body .aletro-equal-inner {" +
+    "  width: 100% !important;" +
+    "  max-width: 100% !important;" +
+    "  margin: 0 !important;" +
+    "  padding: 0 !important;" +
+    "}" +
+    "body .aletro-equal-header {" +
+    "  display: flex !important;" +
+    "  justify-content: space-between !important;" +
+    "  align-items: center !important;" +
+    "  gap: 16px !important;" +
+    "  min-height: 34px !important;" +
+    "  margin: 0 0 22px 0 !important;" +
+    "  padding: 0 !important;" +
+    "  flex-wrap: wrap !important;" +
+    "}" +
+    "body .aletro-equal-grid {" +
+    "  display: grid !important;" +
+    "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
+    "  gap: 20px !important;" +
+    "  width: 100% !important;" +
+    "  margin: 0 !important;" +
+    "  padding: 0 !important;" +
+    "  align-items: stretch !important;" +
+    "}" +
+    "@media (max-width: 900px) {" +
+    "  body .aletro-equal-grid { grid-template-columns: 1fr !important; }" +
+    "  body .aletro-equal-band { width: calc(100% - 40px) !important; margin: 24px 20px 0 20px !important; padding: 24px 20px !important; }" +
+    "  main.workspace-main > .container { padding: 0 20px !important; }" +
+    "  header { padding-left: 20px !important; padding-right: 20px !important; }" +
+    "}" +
+    "body .aletro-equal-card {" +
+    "  display: flex !important;" +
+    "  flex-direction: column !important;" +
+    "  justify-content: space-between !important;" +
+    "  gap: 14px !important;" +
+    "  min-height: 196px !important;" +
+    "  padding: 20px 22px !important;" +
+    "  margin: 0 !important;" +
+    "  border-radius: 12px !important;" +
+    "  background: #0F1A30 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "  border-left: 3px solid #334155 !important;" +
+    "  cursor: pointer !important;" +
+    "  overflow-wrap: break-word !important;" +
+    "}" +
+    "body .aletro-equal-card:hover," +
+    "body .aletro-equal-card.is-active," +
+    "body .aletro-equal-card.is-selected {" +
+    "  border-color: #2DD4BF !important;" +
+    "  border-left: 3px solid #5EEAD4 !important;" +
+    "  background: #152646 !important;" +
+    "}" +
+    "body .aletro-equal-kicker {" +
+    "  font-size: 0.72rem !important;" +
+    "  font-weight: 700 !important;" +
+    "  letter-spacing: 0.06em !important;" +
+    "  color: #94A3B8 !important;" +
+    "}" +
+    "body .aletro-equal-card-title {" +
+    "  font-size: 0.98rem !important;" +
+    "  font-weight: 700 !important;" +
+    "  color: #F8FAFC !important;" +
+    "  margin: 0 !important;" +
+    "}" +
+    "body .aletro-equal-card-copy {" +
+    "  margin: 0 !important;" +
+    "  font-size: 0.84rem !important;" +
+    "  line-height: 1.58 !important;" +
+    "  color: #CBD5E1 !important;" +
+    "}" +
+    "body .aletro-equal-card-foot {" +
+    "  font-size: 0.74rem !important;" +
+    "  font-weight: 600 !important;" +
+    "  color: #5EEAD4 !important;" +
+    "}" +
+    "body .aletro-equal-bottom-bar {" +
+    "  width: 100% !important;" +
+    "  margin: 20px 0 0 0 !important;" +
+    "  padding: 16px 22px !important;" +
+    "  border-radius: 12px !important;" +
+    "  background: #081121 !important;" +
+    "  border: 1px solid #1E293B !important;" +
+    "}" +
+    "body .aletro-hiw-inspector {" +
+    "  display: grid !important;" +
+    "  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;" +
+    "  gap: 20px !important;" +
+    "  align-items: center !important;" +
+    "}" +
+    "body .aletro-about-footer-bar {" +
+    "  display: flex !important;" +
+    "  justify-content: space-between !important;" +
+    "  align-items: center !important;" +
+    "  gap: 20px !important;" +
+    "  flex-wrap: wrap !important;" +
+    "}" +
+    "@media (max-width: 900px) {" +
+    "  body .aletro-hiw-inspector { grid-template-columns: 1fr !important; gap: 14px !important; }" +
+    "}" +
+    "body .aletro-about-pill {" +
+    "  padding: 6px 12px !important;" +
+    "  border-radius: 999px !important;" +
+    "  border: 1px solid rgba(94, 234, 212, 0.35) !important;" +
+    "  background: #111D35 !important;" +
+    "  color: #CBD5E1 !important;" +
+    "  font-size: 0.78rem !important;" +
+    "  font-weight: 600 !important;" +
+    "  cursor: pointer !important;" +
+    "}" +
+    "body .aletro-about-pill:hover, body .aletro-about-pill.is-selected {" +
+    "  color: #5EEAD4 !important;" +
+    "  border-color: #2DD4BF !important;" +
+    "  background: rgba(13, 148, 136, 0.2) !important;" +
+    "}" +
+    "#aletro-awareness-section {" +
+    "  max-width: 1240px !important;" +
+    "  margin: 32px auto 0 auto !important;" +
+    "}" +
+    "footer, footer.site-footer {" +
+    "  margin-top: 32px !important;" +
+    "  padding: 20px 48px !important;" +
+    "  border-top: 1px solid #1E293B !important;" +
+    "}" +
+    "@media (max-width: 900px) {" +
+    "  footer, footer.site-footer { padding: 18px 20px !important; }" +
+    "}";
+
   var mode = "picker";
   var selectedId = null;
   var navItems = [];
+  var isSyncingResults = false;
+  var rafId = null;
 
   function esc(s) {
     return String(s || "")
@@ -131,389 +473,97 @@
       .replace(/"/g, "&quot;");
   }
 
-  function injectNavSyncStyles() {
+  function injectStyles() {
     var st = document.getElementById("aletro-nav-sync-style");
     if (!st) {
       st = document.createElement("style");
       st.id = "aletro-nav-sync-style";
+      (document.body || document.head).appendChild(st);
     }
-    (document.body || document.head).appendChild(st);
-    st.textContent =
-      "html, body {" +
-      "  background-color: #060D1C !important;" +
-      "  color: #E2E8F0 !important;" +
-      "  margin: 0 !important;" +
-      "  padding: 0 !important;" +
-      "  overflow-x: hidden !important;" +
-      "}" +
-      "header, main, section, footer, .container, .workspace-main {" +
-      "  box-sizing: border-box !important;" +
-      "}" +
-      "main.workspace-main {" +
-      "  padding: 0 0 40px 0 !important;" +
-      "  margin: 0 !important;" +
-      "}" +
-      "main.workspace-main > .container {" +
-      "  max-width: 1240px !important;" +
-      "  margin: 0 auto !important;" +
-      "  padding: 0 48px !important;" +
-      "}" +
-      "header {" +
-      "  padding-left: 48px !important;" +
-      "  padding-right: 48px !important;" +
-      "}" +
-      "header nav, header .nav, header .nav-links, nav ul, nav div {" +
-      "  display: inline-flex !important;" +
-      "  align-items: center !important;" +
-      "  gap: 10px !important;" +
-      "  flex-wrap: wrap !important;" +
-      "}" +
-      "body .aletro-top-nav-btn," +
-      "body .aletro-top-nav-btn.is-active," +
-      "body .aletro-top-nav-btn.active," +
-      "body .aletro-top-nav-btn.current," +
-      "body .aletro-top-nav-btn.selected {" +
-      "  border: 1px solid #2DD4BF !important;" +
-      "  border-radius: 10px !important;" +
-      "  padding: 9px 18px !important;" +
-      "  min-height: 38px !important;" +
-      "  font-size: 0.92rem !important;" +
-      "  font-weight: 600 !important;" +
-      "  line-height: 1.25 !important;" +
-      "  color: #5EEAD4 !important;" +
-      "  background: rgba(13, 148, 136, 0.14) !important;" +
-      "  box-shadow: none !important;" +
-      "  text-shadow: none !important;" +
-      "  filter: none !important;" +
-      "  text-decoration: none !important;" +
-      "  cursor: pointer !important;" +
-      "  display: inline-flex !important;" +
-      "  align-items: center !important;" +
-      "  justify-content: center !important;" +
-      "  vertical-align: middle !important;" +
-      "  white-space: nowrap !important;" +
-      "  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;" +
-      "}" +
-      "body .aletro-top-nav-btn:hover," +
-      "body .aletro-top-nav-btn.is-active:hover," +
-      "body .aletro-top-nav-btn.active:hover," +
-      "body .aletro-top-nav-btn.current:hover," +
-      "body .aletro-top-nav-btn.selected:hover {" +
-      "  color: #99F6E4 !important;" +
-      "  background: rgba(13, 148, 136, 0.24) !important;" +
-      "  border-color: #5EEAD4 !important;" +
-      "  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 0 18px rgba(45, 212, 191, 0.38) !important;" +
-      "}" +
-      ".aletro-legacy-hiw-hidden {" +
-      "  display: none !important;" +
-      "  height: 0 !important;" +
-      "  min-height: 0 !important;" +
-      "  margin: 0 !important;" +
-      "  padding: 0 !important;" +
-      "  border: 0 !important;" +
-      "  overflow: hidden !important;" +
-      "}" +
-      "#results-section.aletro-legacy-hiw-hidden {" +
-      "  display: block !important;" +
-      "  height: auto !important;" +
-      "  min-height: 0 !important;" +
-      "  overflow: visible !important;" +
-      "}" +
-      "body #results-section, body #results-section.results-card {" +
-      "  background: linear-gradient(180deg, #0B1528 0%, #070E1C 100%) !important;" +
-      "  background-color: #091122 !important;" +
-      "  color: #E2E8F0 !important;" +
-      "  border: 1px solid #1E293B !important;" +
-      "  border-radius: 16px !important;" +
-      "  padding: 28px 32px !important;" +
-      "  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.5) !important;" +
-      "}" +
-      "body #results-section h2, body #results-section h3, body #results-section h4 {" +
-      "  color: #F8FAFC !important;" +
-      "}" +
-      "body #results-section .verdict-header, body #results-section #verdict-banner {" +
-      "  background: rgba(225, 29, 72, 0.14) !important;" +
-      "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
-      "  border-radius: 12px !important;" +
-      "  color: #FFE4E6 !important;" +
-      "}" +
-      "body #results-section .verdict-tag, body #results-section #verdict-badge {" +
-      "  background: #E11D48 !important;" +
-      "  color: #FFFFFF !important;" +
-      "  border: 1px solid #FDA4AF !important;" +
-      "  border-radius: 8px !important;" +
-      "}" +
-      "body #results-section #score-readout, body #results-section .score-badge {" +
-      "  background: #0F1C34 !important;" +
-      "  color: #FDA4AF !important;" +
-      "  border: 1px solid rgba(251, 113, 133, 0.45) !important;" +
-      "  border-radius: 10px !important;" +
-      "}" +
-      "body #results-section .report-block, body #results-section #domain-section {" +
-      "  border-top-color: #1E293B !important;" +
-      "}" +
-      "body #results-section .domain-card {" +
-      "  background: #0E1A30 !important;" +
-      "  background-color: #0E1A30 !important;" +
-      "  border: 1px solid #23324D !important;" +
-      "  border-left: 4px solid #F43F5E !important;" +
-      "  border-radius: 12px !important;" +
-      "  padding: 18px 20px !important;" +
-      "  color: #E2E8F0 !important;" +
-      "}" +
-      "body #results-section .domain-card.verified {" +
-      "  border-left-color: #2DD4BF !important;" +
-      "}" +
-      "body #results-section .domain-card.warn {" +
-      "  border-left-color: #F59E0B !important;" +
-      "}" +
-      "body #results-section .domain-flag {" +
-      "  color: #FDA4AF !important;" +
-      "}" +
-      "body #results-section .domain-box {" +
-      "  background: #060D1C !important;" +
-      "  background-color: #060D1C !important;" +
-      "  border: 1px solid #263654 !important;" +
-      "  border-radius: 10px !important;" +
-      "  padding: 12px 14px !important;" +
-      "  color: #F8FAFC !important;" +
-      "}" +
-      "body #results-section .domain-box-caption {" +
-      "  color: #94A3B8 !important;" +
-      "}" +
-      "body #results-section .domain-desc, body #results-section .caution-note {" +
-      "  color: #CBD5E1 !important;" +
-      "}" +
-      "body #results-section .forensic-card {" +
-      "  background: #0E1A30 !important;" +
-      "  border: 1px solid #1E293B !important;" +
-      "  border-radius: 10px !important;" +
-      "  color: #E2E8F0 !important;" +
-      "}" +
-      "body #results-section .forensic-card.flagged {" +
-      "  border-left: 3px solid #F43F5E !important;" +
-      "}" +
-      "#aletro-hiw-enhanced, #aletro-hiw-enhanced *, #aletro-about-us-section, #aletro-about-us-section * {" +
-      "  box-sizing: border-box !important;" +
-      "  min-width: 0 !important;" +
-      "}" +
-      "body .aletro-equal-band {" +
-      "  display: block !important;" +
-      "  width: 100% !important;" +
-      "  max-width: 1240px !important;" +
-      "  margin: 32px auto 0 auto !important;" +
-      "  padding: 36px 40px !important;" +
-      "  border-radius: 16px !important;" +
-      "  border: 1px solid #1E293B !important;" +
-      "  color: #E2E8F0 !important;" +
-      "}" +
-      "body #aletro-hiw-enhanced {" +
-      "  background: linear-gradient(180deg, #071022 0%, #0B162C 100%) !important;" +
-      "}" +
-      "body #aletro-about-us-section {" +
-      "  background: #091122 !important;" +
-      "  overflow: hidden !important;" +
-      "  transition: background 0.2s ease, border-color 0.2s ease !important;" +
-      "}" +
-      "body .aletro-equal-inner {" +
-      "  width: 100% !important;" +
-      "  max-width: 100% !important;" +
-      "  margin: 0 !important;" +
-      "  padding: 0 !important;" +
-      "}" +
-      "body .aletro-equal-header {" +
-      "  display: flex !important;" +
-      "  justify-content: space-between !important;" +
-      "  align-items: center !important;" +
-      "  gap: 16px !important;" +
-      "  min-height: 34px !important;" +
-      "  margin: 0 0 22px 0 !important;" +
-      "  padding: 0 !important;" +
-      "  flex-wrap: wrap !important;" +
-      "}" +
-      "body .aletro-equal-grid {" +
-      "  display: grid !important;" +
-      "  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;" +
-      "  gap: 20px !important;" +
-      "  width: 100% !important;" +
-      "  margin: 0 !important;" +
-      "  padding: 0 !important;" +
-      "  align-items: stretch !important;" +
-      "}" +
-      "@media (max-width: 900px) {" +
-      "  body .aletro-equal-grid { grid-template-columns: 1fr !important; }" +
-      "  body .aletro-equal-band { width: calc(100% - 40px) !important; margin: 24px 20px 0 20px !important; padding: 24px 20px !important; }" +
-      "  main.workspace-main > .container { padding: 0 20px !important; }" +
-      "  header { padding-left: 20px !important; padding-right: 20px !important; }" +
-      "}" +
-      "body .aletro-equal-card {" +
-      "  display: flex !important;" +
-      "  flex-direction: column !important;" +
-      "  justify-content: space-between !important;" +
-      "  gap: 14px !important;" +
-      "  min-height: 196px !important;" +
-      "  padding: 20px 22px !important;" +
-      "  margin: 0 !important;" +
-      "  border-radius: 12px !important;" +
-      "  background: #0F1A30 !important;" +
-      "  border: 1px solid #1E293B !important;" +
-      "  border-left: 3px solid #334155 !important;" +
-      "  cursor: pointer !important;" +
-      "  overflow-wrap: break-word !important;" +
-      "  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease !important;" +
-      "}" +
-      "body .aletro-equal-card:hover {" +
-      "  transform: translateY(-2px) !important;" +
-      "  border-color: rgba(45, 212, 191, 0.55) !important;" +
-      "  border-left-color: #2DD4BF !important;" +
-      "  background: #13223E !important;" +
-      "}" +
-      "body .aletro-equal-card.is-active," +
-      "body .aletro-equal-card.is-selected {" +
-      "  border-color: #2DD4BF !important;" +
-      "  border-left: 3px solid #5EEAD4 !important;" +
-      "  background: #152646 !important;" +
-      "  box-shadow: 0 10px 24px rgba(2, 8, 23, 0.35) !important;" +
-      "}" +
-      "body .aletro-equal-kicker {" +
-      "  font-size: 0.72rem !important;" +
-      "  font-weight: 700 !important;" +
-      "  letter-spacing: 0.06em !important;" +
-      "  color: #94A3B8 !important;" +
-      "}" +
-      "body .aletro-equal-card.is-active .aletro-equal-kicker," +
-      "body .aletro-equal-card.is-selected .aletro-equal-kicker," +
-      "body .aletro-equal-card:hover .aletro-equal-kicker {" +
-      "  color: #5EEAD4 !important;" +
-      "}" +
-      "body .aletro-equal-card-title {" +
-      "  font-size: 0.98rem !important;" +
-      "  font-weight: 700 !important;" +
-      "  color: #F8FAFC !important;" +
-      "  margin: 0 !important;" +
-      "  transition: color 0.16s ease !important;" +
-      "}" +
-      "body .aletro-equal-card.is-active .aletro-equal-card-title," +
-      "body .aletro-equal-card.is-selected .aletro-equal-card-title," +
-      "body .aletro-equal-card:hover .aletro-equal-card-title {" +
-      "  color: #5EEAD4 !important;" +
-      "}" +
-      "body .aletro-equal-card-copy {" +
-      "  margin: 0 !important;" +
-      "  font-size: 0.84rem !important;" +
-      "  line-height: 1.58 !important;" +
-      "  color: #CBD5E1 !important;" +
-      "}" +
-      "body .aletro-equal-card-foot {" +
-      "  font-size: 0.74rem !important;" +
-      "  font-weight: 600 !important;" +
-      "  color: #5EEAD4 !important;" +
-      "}" +
-      "body .aletro-equal-bottom-bar {" +
-      "  width: 100% !important;" +
-      "  margin: 20px 0 0 0 !important;" +
-      "  padding: 16px 22px !important;" +
-      "  border-radius: 12px !important;" +
-      "  background: #081121 !important;" +
-      "  border: 1px solid #1E293B !important;" +
-      "}" +
-      "body .aletro-hiw-inspector {" +
-      "  display: grid !important;" +
-      "  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;" +
-      "  gap: 20px !important;" +
-      "  align-items: center !important;" +
-      "}" +
-      "body .aletro-about-footer-bar {" +
-      "  display: flex !important;" +
-      "  justify-content: space-between !important;" +
-      "  align-items: center !important;" +
-      "  gap: 20px !important;" +
-      "  flex-wrap: wrap !important;" +
-      "}" +
-      "@media (max-width: 900px) {" +
-      "  body .aletro-hiw-inspector { grid-template-columns: 1fr !important; gap: 14px !important; }" +
-      "}" +
-      "body .aletro-about-pill {" +
-      "  padding: 6px 12px !important;" +
-      "  border-radius: 999px !important;" +
-      "  border: 1px solid rgba(94, 234, 212, 0.35) !important;" +
-      "  background: #111D35 !important;" +
-      "  color: #CBD5E1 !important;" +
-      "  font-size: 0.78rem !important;" +
-      "  font-weight: 600 !important;" +
-      "  cursor: pointer !important;" +
-      "  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;" +
-      "}" +
-      "body .aletro-about-pill:hover, body .aletro-about-pill.is-selected {" +
-      "  color: #5EEAD4 !important;" +
-      "  border-color: #2DD4BF !important;" +
-      "  background: rgba(13, 148, 136, 0.2) !important;" +
-      "}" +
-      "#aletro-awareness-section {" +
-      "  max-width: 1240px !important;" +
-      "  margin: 32px auto 0 auto !important;" +
-      "}" +
-      "footer, footer.site-footer {" +
-      "  margin-top: 32px !important;" +
-      "  padding: 20px 48px !important;" +
-      "  border-top: 1px solid #1E293B !important;" +
-      "}" +
-      "@media (max-width: 900px) {" +
-      "  footer, footer.site-footer { padding: 18px 20px !important; }" +
-      "}";
+    if (st.textContent !== STYLE_CSS) {
+      st.textContent = STYLE_CSS;
+    }
   }
 
-  function scrubLightInlineStylesInResults() {
-    var res = document.getElementById("results-section");
-    if (!res) return;
-    var nodes = res.querySelectorAll("*");
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (!el.style) continue;
-      var bg = (el.style.backgroundColor || "").replace(/\s+/g, "").toLowerCase();
-      if (bg === "#fff" || bg === "#ffffff" || bg === "white" || bg === "rgb(255,255,255)" || bg === "#f8fafc" || bg === "rgb(248,250,252)") {
-        el.style.setProperty("background-color", "#0D192F", "important");
-        el.style.setProperty("color", "#F8FAFC", "important");
+  function syncResultsState() {
+    if (isSyncingResults) return;
+    isSyncingResults = true;
+    try {
+      var res = document.getElementById("results-section");
+      if (!res) return;
+      var badge = document.getElementById("verdict-badge");
+      var banner = document.getElementById("verdict-banner");
+      if (badge && banner) {
+        var bText = (badge.textContent || "").trim();
+        if (bText.indexOf("LOW RISK") === 0) {
+          banner.classList.remove("high", "medium", "unknown");
+          banner.classList.add("low");
+        } else if (bText.indexOf("SUSPICIOUS") === 0 || bText.indexOf("MEDIUM RISK") === 0) {
+          banner.classList.remove("high", "low", "unknown");
+          banner.classList.add("medium");
+        }
       }
+
+      var nodes = res.querySelectorAll("li, p, span, div");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el.style) continue;
+        var bg = (el.style.backgroundColor || "").replace(/\s+/g, "").toLowerCase();
+        if (bg === "#fff" || bg === "#ffffff" || bg === "white" || bg === "rgb(255,255,255)" || bg === "#f8fafc" || bg === "rgb(248,250,252)") {
+          el.style.backgroundColor = "#0D192F";
+          el.style.color = "#F8FAFC";
+        }
+        var col = (el.style.color || "").replace(/\s+/g, "").toLowerCase();
+        if (col === "#4b5b73" || col === "rgb(75,91,115)" || col === "#64748b" || col === "rgb(100,116,139)") {
+          el.style.color = "#E2E8F0";
+        }
+      }
+    } finally {
+      isSyncingResults = false;
     }
+  }
+
+  function scheduleResultsSync() {
+    if (rafId !== null) return;
+    var runner = typeof window.requestAnimationFrame === "function"
+      ? window.requestAnimationFrame
+      : function (fn) { setTimeout(fn, 16); };
+    rafId = runner(function () {
+      rafId = null;
+      syncResultsState();
+    });
   }
 
   function placeBeforeFooter(el, mainContainer) {
     if (!el) return;
     var footer = document.querySelector("footer.site-footer, footer");
     if (footer && footer.parentElement) {
-      footer.parentElement.insertBefore(el, footer);
-    } else if (mainContainer) {
+      if (el.parentElement !== footer.parentElement || el.nextSibling !== footer) {
+        footer.parentElement.insertBefore(el, footer);
+      }
+    } else if (mainContainer && el.parentElement !== mainContainer) {
       mainContainer.appendChild(el);
     } else if (!el.parentElement) {
       document.body.appendChild(el);
     }
   }
 
-  function hideLegacyHowItWorksAndGaps() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("section, div"));
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (!el || el.id === "aletro-hiw-enhanced" || el.id === "aletro-about-us-section" || el.id === "results-section" || el.contains(document.getElementById("aletro-hiw-enhanced"))) {
+  function hideLegacySections() {
+    var sections = document.querySelectorAll("section");
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      if (!sec || sec.id === "aletro-hiw-enhanced" || sec.id === "aletro-about-us-section" || sec.id === "scanner" || sec.id === "results-section") {
         continue;
       }
-      var txt = (el.textContent || "");
-      var hasHiwCards = txt.indexOf("Official Domain Comparison") !== -1 &&
-        txt.indexOf("Sender & Threat Signals") !== -1 &&
-        txt.indexOf("Line-by-Line Forensics") !== -1;
-      if (hasHiwCards && (el.tagName === "SECTION" || el.id === "how-it-works")) {
-        el.classList.add("aletro-legacy-hiw-hidden");
-      }
-    }
-
-    var allSections = Array.prototype.slice.call(document.querySelectorAll("section"));
-    for (var j = 0; j < allSections.length; j++) {
-      var sec = allSections[j];
-      if (sec.id === "aletro-hiw-enhanced" || sec.id === "aletro-about-us-section" || sec.id === "scanner" || sec.id === "results-section") continue;
-      if (sec.querySelector("textarea, input, form")) continue;
-      var visibleText = (sec.innerText || sec.textContent || "").replace(/\s+/g, "");
-      if (visibleText.length === 0) {
+      if (sec.id === "how-it-works" || (sec.classList && sec.classList.contains("features-grid"))) {
         sec.classList.add("aletro-legacy-hiw-hidden");
+        continue;
+      }
+      if (!sec.querySelector("textarea, input, form")) {
+        var txt = (sec.textContent || "").replace(/\s+/g, "");
+        if (txt.length === 0) {
+          sec.classList.add("aletro-legacy-hiw-hidden");
+        }
       }
     }
   }
@@ -536,7 +586,6 @@
   function enhanceHowItWorksSection() {
     var existing = document.getElementById("aletro-hiw-enhanced");
     var mainContainer = document.querySelector("main.workspace-main > .container");
-
     if (!existing) {
       existing = document.createElement("section");
       existing.id = "aletro-hiw-enhanced";
@@ -598,52 +647,7 @@
         }
       });
     }
-
     return existing;
-  }
-
-  function scrollToHowItWorks() {
-    var sec = enhanceHowItWorksSection();
-    if (!sec) return;
-    var rect = sec.getBoundingClientRect();
-    var targetY = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 78);
-    window.scrollTo({
-      top: targetY,
-      behavior: "smooth"
-    });
-    sec.style.borderColor = "#2DD4BF";
-    setTimeout(function () {
-      sec.style.borderColor = "#1E293B";
-    }, 1100);
-  }
-
-  function bindBrandRefresh() {
-    var header = document.querySelector("header");
-    if (!header || header.dataset.aletroBrandRefreshBound === "1") return;
-    header.dataset.aletroBrandRefreshBound = "1";
-
-    var candidates = Array.prototype.slice.call(header.querySelectorAll("a, button, div, span, h1, strong"));
-    var brandEl = candidates.find(function (el) {
-      var txt = (el.textContent || "").trim();
-      return txt.indexOf("ALETRO") === 0 && !el.classList.contains("aletro-top-nav-btn");
-    });
-
-    if (brandEl) {
-      brandEl.style.cursor = "pointer";
-      brandEl.addEventListener("click", function (ev) {
-        if (ev && ev.preventDefault) ev.preventDefault();
-        window.location.reload();
-      }, true);
-    }
-  }
-
-  function setActiveNav(targetEl) {
-    for (var i = 0; i < navItems.length; i++) {
-      navItems[i].classList.remove("is-active");
-    }
-    if (targetEl) {
-      targetEl.classList.add("is-active");
-    }
   }
 
   function selectAboutPillar(key) {
@@ -661,50 +665,6 @@
     if (noteEl && ABOUT_NOTES[key]) {
       noteEl.textContent = ABOUT_NOTES[key];
     }
-  }
-
-  function bindAboutInteractiveEffect(sec) {
-    if (!sec || sec.dataset.spotlightBound === "1") return;
-    sec.dataset.spotlightBound = "1";
-
-    var baseBg = "#091122";
-    sec.style.background = baseBg;
-
-    sec.addEventListener("mousemove", function (ev) {
-      var rect = sec.getBoundingClientRect();
-      var x = Math.max(0, Math.min(rect.width, Math.round(ev.clientX - rect.left)));
-      var y = Math.max(0, Math.min(rect.height, Math.round(ev.clientY - rect.top)));
-      sec.style.background =
-        "radial-gradient(280px circle at " + x + "px " + y + "px, rgba(13, 148, 136, 0.14), " + baseBg + " 75%)";
-    });
-
-    sec.addEventListener("mouseleave", function () {
-      sec.style.background = baseBg;
-    });
-
-    sec.addEventListener("click", function (ev) {
-      var target = ev.target;
-      while (target && target !== sec) {
-        var pillar = target.getAttribute ? target.getAttribute("data-pillar") : null;
-        if (pillar) {
-          selectAboutPillar(pillar);
-          return;
-        }
-        var quizAns = target.getAttribute ? target.getAttribute("data-quiz") : null;
-        var resEl = document.getElementById("aletro-about-quiz-result");
-        if (quizAns && resEl) {
-          if (quizAns === "trap") {
-            resEl.style.color = "#5EEAD4";
-            resEl.textContent = "Spot on! UPI PIN sends money out--never enter it to receive funds.";
-          } else {
-            resEl.style.color = "#FCA5A5";
-            resEl.textContent = "Trap alert! Receiving money never requires your UPI PIN.";
-          }
-          return;
-        }
-        target = target.parentElement;
-      }
-    });
   }
 
   function ensureAboutSection() {
@@ -764,112 +724,103 @@
       "</div>";
 
     placeBeforeFooter(sec, mainContainer);
-    bindAboutInteractiveEffect(sec);
+
+    if (!sec.dataset.aboutBound) {
+      sec.dataset.aboutBound = "1";
+      sec.addEventListener("click", function (ev) {
+        var target = ev.target;
+        while (target && target !== sec) {
+          var pillar = target.getAttribute ? target.getAttribute("data-pillar") : null;
+          if (pillar) {
+            selectAboutPillar(pillar);
+            return;
+          }
+          var quizAns = target.getAttribute ? target.getAttribute("data-quiz") : null;
+          var resEl = document.getElementById("aletro-about-quiz-result");
+          if (quizAns && resEl) {
+            if (quizAns === "trap") {
+              resEl.style.color = "#5EEAD4";
+              resEl.textContent = "Spot on! UPI PIN sends money out--never enter it to receive funds.";
+            } else {
+              resEl.style.color = "#FCA5A5";
+              resEl.textContent = "Trap alert! Receiving money never requires your UPI PIN.";
+            }
+            return;
+          }
+          target = target.parentElement;
+        }
+      });
+    }
     return sec;
   }
 
   function normalizeAwarenessSection() {
     var aw = document.getElementById("aletro-awareness-section");
     var mainContainer = document.querySelector("main.workspace-main > .container");
-    if (aw) {
-      placeBeforeFooter(aw, mainContainer);
-    }
+    if (aw) placeBeforeFooter(aw, mainContainer);
   }
 
-  function scrollToPageBottomWithAbout() {
-    var sec = ensureAboutSection();
-    var endY = Math.max(
-      document.documentElement.scrollHeight || 0,
-      document.body.scrollHeight || 0
-    );
-    window.scrollTo({
-      top: endY,
-      behavior: "smooth"
-    });
-    if (sec) {
-      sec.style.borderColor = "#2DD4BF";
-      setTimeout(function () {
-        sec.style.borderColor = "#1E293B";
-      }, 1200);
+  function setActiveNav(targetEl) {
+    for (var i = 0; i < navItems.length; i++) {
+      navItems[i].classList.remove("is-active");
     }
+    if (targetEl) targetEl.classList.add("is-active");
   }
 
   function findNavTargetByText(label, excludeEl) {
-    var all = Array.prototype.slice.call(document.querySelectorAll("a, button"));
+    var all = document.querySelectorAll("a, button");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (excludeEl && el === excludeEl) continue;
-      if ((el.textContent || "").trim() === label && el.offsetHeight > 0) {
-        return el;
-      }
+      if ((el.textContent || "").trim() === label && el.offsetHeight > 0) return el;
     }
     return null;
   }
 
-  function setupTopNavUniformity(awarenessBtn, aboutBtn) {
+  function setupTopNav(awarenessBtn, aboutBtn) {
     var howItWorks = findNavTargetByText("How It Works", awarenessBtn);
     if (howItWorks && howItWorks.parentElement) {
-      if (awarenessBtn && awarenessBtn.parentElement !== howItWorks.parentElement) {
-        howItWorks.parentElement.appendChild(awarenessBtn);
-      }
       if (howItWorks.nextSibling !== awarenessBtn) {
         howItWorks.parentElement.insertBefore(awarenessBtn, howItWorks.nextSibling);
       }
-      if (aboutBtn) {
-        if (aboutBtn.parentElement !== howItWorks.parentElement) {
-          howItWorks.parentElement.appendChild(aboutBtn);
-        }
-        if (awarenessBtn && awarenessBtn.nextSibling !== aboutBtn) {
-          howItWorks.parentElement.insertBefore(aboutBtn, awarenessBtn.nextSibling);
-        }
+      if (awarenessBtn.nextSibling !== aboutBtn) {
+        howItWorks.parentElement.insertBefore(aboutBtn, awarenessBtn.nextSibling);
       }
     }
 
     var labels = ["Scanner", "Results", "How It Works", "Awareness", "About Us"];
-    var matched = [];
+    navItems = [];
     for (var i = 0; i < labels.length; i++) {
       var lbl = labels[i];
-      if (lbl === "Awareness" && awarenessBtn) {
-        matched.push(awarenessBtn);
-      } else if (lbl === "About Us" && aboutBtn) {
-        matched.push(aboutBtn);
-      } else {
+      if (lbl === "Awareness") navItems.push(awarenessBtn);
+      else if (lbl === "About Us") navItems.push(aboutBtn);
+      else {
         var found = findNavTargetByText(lbl, awarenessBtn);
-        if (found) matched.push(found);
+        if (found) navItems.push(found);
       }
     }
 
-    navItems = matched;
     for (var j = 0; j < navItems.length; j++) {
       (function (item) {
         item.classList.remove("active", "current", "selected");
-        item.style.removeProperty("box-shadow");
         item.classList.add("aletro-top-nav-btn");
-        if (item.parentElement) {
-          item.parentElement.style.display = "inline-flex";
-          item.parentElement.style.alignItems = "center";
-          item.parentElement.style.gap = "10px";
-          item.parentElement.style.flexWrap = "wrap";
+        if (!item.dataset.navBound) {
+          item.dataset.navBound = "1";
+          item.addEventListener("click", function (ev) {
+            setActiveNav(item);
+            var txt = (item.textContent || "").trim();
+            if (txt === "How It Works") {
+              if (ev && ev.preventDefault) ev.preventDefault();
+              var hiw = enhanceHowItWorksSection();
+              if (hiw) hiw.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else if (txt === "About Us") {
+              if (ev && ev.preventDefault) ev.preventDefault();
+              var ab = ensureAboutSection();
+              if (ab) ab.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
         }
-        item.addEventListener("click", function (ev) {
-          setActiveNav(item);
-          if ((item.textContent || "").trim() === "How It Works") {
-            if (ev && ev.preventDefault) ev.preventDefault();
-            scrollToHowItWorks();
-          }
-        });
       })(navItems[j]);
-    }
-
-    var scannerItem = null;
-    for (var k = 0; k < navItems.length; k++) {
-      if ((navItems[k].textContent || "").trim() === "Scanner") {
-        scannerItem = navItems[k];
-        break;
-      }
-    }
-    if (scannerItem) {
-      setActiveNav(scannerItem);
     }
   }
 
@@ -887,7 +838,14 @@
     return out;
   }
 
-  function render() {
+  function getModById(id) {
+    for (var i = 0; i < MODULES.length; i++) {
+      if (MODULES[i].id === id) return MODULES[i];
+    }
+    return MODULES[0];
+  }
+
+  function renderModalBody() {
     var topBar = document.getElementById("aletro-scenario-tabs");
     var body = document.getElementById("aletro-scenario-body");
     if (!body) return;
@@ -909,14 +867,7 @@
       return;
     }
 
-    var mod = MODULES[0];
-    for (var j = 0; j < MODULES.length; j++) {
-      if (MODULES[j].id === selectedId) {
-        mod = MODULES[j];
-        break;
-      }
-    }
-
+    var mod = getModById(selectedId);
     if (topBar) {
       topBar.innerHTML =
         '<button type="button" data-action="back" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0F172A;color:#E2E8F0;font-size:0.8rem;font-weight:600;cursor:pointer;"><- Back</button>' +
@@ -924,14 +875,10 @@
     }
 
     var flagsHtml = "";
-    for (var f = 0; f < mod.flags.length; f++) {
-      flagsHtml += "<li>" + esc(mod.flags[f]) + "</li>";
-    }
+    for (var f = 0; f < mod.flags.length; f++) flagsHtml += "<li>" + esc(mod.flags[f]) + "</li>";
 
     var stepsHtml = "";
-    for (var s = 0; s < mod.safeSteps.length; s++) {
-      stepsHtml += "<li>" + esc(mod.safeSteps[s]) + "</li>";
-    }
+    for (var s = 0; s < mod.safeSteps.length; s++) stepsHtml += "<li>" + esc(mod.safeSteps[s]) + "</li>";
 
     body.innerHTML =
       '<div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">From: ' + esc(mod.sender) + "</div>" +
@@ -963,48 +910,25 @@
     b.innerHTML = html;
   }
 
-  function restoreScannerActive() {
-    for (var i = 0; i < navItems.length; i++) {
-      if ((navItems[i].textContent || "").trim() === "Scanner") {
-        setActiveNav(navItems[i]);
-        return;
-      }
-    }
-  }
-
-  function getModById(id) {
-    for (var i = 0; i < MODULES.length; i++) {
-      if (MODULES[i].id === id) return MODULES[i];
-    }
-    return MODULES[0];
-  }
-
-  function handleClick(e) {
+  function handleModalClick(e) {
     var modal = document.getElementById("aletro-awareness-modal");
     if (!modal) return;
-    if (e.target === modal) {
+    if (e.target === modal || (e.target && e.target.id === "aletro-close-awareness")) {
       modal.style.display = "none";
-      restoreScannerActive();
       return;
     }
-
     var el = e.target;
     while (el && el !== modal) {
-      if (el.id === "aletro-close-awareness") {
-        modal.style.display = "none";
-        restoreScannerActive();
-        return;
-      }
       var act = el.getAttribute ? el.getAttribute("data-action") : null;
       if (act === "open-mod") {
         selectedId = el.getAttribute("data-id");
         mode = "module";
-        render();
+        renderModalBody();
         return;
       }
       if (act === "back") {
         mode = "picker";
-        render();
+        renderModalBody();
         return;
       }
       if (act === "clue") {
@@ -1027,13 +951,18 @@
   }
 
   function init() {
-    try { injectNavSyncStyles(); } catch (e1) {}
-    try { bindBrandRefresh(); } catch (e1b) {}
-    try { enhanceHowItWorksSection(); } catch (e1c) {}
-    try { ensureAboutSection(); } catch (e2) {}
-    try { normalizeAwarenessSection(); } catch (e2a) {}
-    try { hideLegacyHowItWorksAndGaps(); } catch (e2b) {}
-    try { scrubLightInlineStylesInResults(); } catch (e2c) {}
+    if (window.__ALETRO_INITED__) {
+      scheduleResultsSync();
+      return;
+    }
+    window.__ALETRO_INITED__ = true;
+
+    injectStyles();
+    enhanceHowItWorksSection();
+    ensureAboutSection();
+    normalizeAwarenessSection();
+    hideLegacySections();
+    scheduleResultsSync();
 
     var navBtn = document.getElementById("aletro-nav-awareness-btn");
     if (!navBtn) {
@@ -1051,28 +980,7 @@
       aboutBtn.textContent = "About Us";
     }
 
-    try {
-      var howItWorks = findNavTargetByText("How It Works", navBtn);
-      if (howItWorks && howItWorks.parentElement) {
-        if (navBtn.parentElement !== howItWorks.parentElement) {
-          howItWorks.parentElement.appendChild(navBtn);
-        }
-        if (howItWorks.nextSibling !== navBtn) {
-          howItWorks.parentElement.insertBefore(navBtn, howItWorks.nextSibling);
-        }
-        if (aboutBtn.parentElement !== howItWorks.parentElement) {
-          howItWorks.parentElement.appendChild(aboutBtn);
-        }
-        if (navBtn.nextSibling !== aboutBtn) {
-          howItWorks.parentElement.insertBefore(aboutBtn, navBtn.nextSibling);
-        }
-      } else if (!navBtn.parentElement) {
-        document.body.appendChild(navBtn);
-        document.body.appendChild(aboutBtn);
-      }
-    } catch (e3) {}
-
-    try { setupTopNavUniformity(navBtn, aboutBtn); } catch (e4) {}
+    setupTopNav(navBtn, aboutBtn);
 
     navBtn.onclick = function (ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
@@ -1081,14 +989,8 @@
       if (modal) {
         mode = "picker";
         modal.style.display = "flex";
-        render();
+        renderModalBody();
       }
-    };
-
-    aboutBtn.onclick = function (ev) {
-      if (ev && ev.preventDefault) ev.preventDefault();
-      setActiveNav(aboutBtn);
-      scrollToPageBottomWithAbout();
     };
 
     var modal = document.getElementById("aletro-awareness-modal");
@@ -1114,125 +1016,25 @@
         '</div>';
 
       document.body.appendChild(modal);
-      modal.addEventListener("click", handleClick);
-      render();
+      modal.addEventListener("click", handleModalClick);
+      renderModalBody();
     }
 
-    if (!window.__ALETRO_RES_OBS__ && typeof MutationObserver !== "undefined") {
-      window.__ALETRO_RES_OBS__ = true;
-      var resEl = document.getElementById("results-section");
-      if (resEl) {
-        new MutationObserver(function () {
-          scrubLightInlineStylesInResults();
-        }).observe(resEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
-      }
+    var resEl = document.getElementById("results-section");
+    if (resEl && typeof MutationObserver !== "undefined") {
+      new MutationObserver(function () {
+        if (!isSyncingResults) scheduleResultsSync();
+      }).observe(resEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
     init();
   }
   window.addEventListener("load", function () {
-    init();
-  });
-  setTimeout(init, 600);
-})();(function () {
-  var FIX_CSS =
-    "body #results-section .verdict-header.low {" +
-    "  background: rgba(16, 185, 129, 0.14) !important;" +
-    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
-    "  border-radius: 12px !important;" +
-    "  color: #ECFDF5 !important;" +
-    "}" +
-    "body #results-section .verdict-header.low .verdict-tag," +
-    "body #results-section .verdict-header.low #verdict-badge {" +
-    "  background: #059669 !important;" +
-    "  color: #FFFFFF !important;" +
-    "  border: 1px solid #6EE7B7 !important;" +
-    "}" +
-    "body #results-section .verdict-header.low #score-readout," +
-    "body #results-section .verdict-header.low .score-badge {" +
-    "  background: #062E26 !important;" +
-    "  color: #6EE7B7 !important;" +
-    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
-    "}" +
-    "body #results-section .verdict-header.medium {" +
-    "  background: rgba(245, 158, 11, 0.14) !important;" +
-    "  border: 1px solid rgba(251, 191, 36, 0.45) !important;" +
-    "  color: #FEF3C7 !important;" +
-    "}" +
-    "body #results-section .verdict-header.medium .verdict-tag," +
-    "body #results-section .verdict-header.medium #verdict-badge {" +
-    "  background: #D97706 !important;" +
-    "  color: #FFFFFF !important;" +
-    "  border: 1px solid #FCD34D !important;" +
-    "}" +
-    "body #results-section .forensic-line," +
-    "body #results-section .forensic-line span," +
-    "body #results-section .forensic-notes," +
-    "body #results-section .forensic-notes li," +
-    "body #results-section #steps-list," +
-    "body #results-section #steps-list li," +
-    "body #results-section .report-block p," +
-    "body #results-section .report-block li {" +
-    "  color: #E2E8F0 !important;" +
-    "}" +
-    "body #results-section .forensic-notes li," +
-    "body #results-section #steps-list li {" +
-    "  opacity: 1 !important;" +
-    "}";
-
-  function applyRiskAndContrastFix() {
-    var st = document.getElementById("aletro-risk-contrast-style");
-    if (!st) {
-      st = document.createElement("style");
-      st.id = "aletro-risk-contrast-style";
-    }
-    (document.body || document.head).appendChild(st);
-    if (st.textContent !== FIX_CSS) {
-      st.textContent = FIX_CSS;
-    }
-
-    var badge = document.getElementById("verdict-badge");
-    var banner = document.getElementById("verdict-banner");
-    if (badge && banner && (badge.textContent || "").indexOf("LOW RISK") === 0) {
-      banner.classList.remove("high", "medium", "unknown");
-      banner.classList.add("low");
-    }
-
-    var res = document.getElementById("results-section");
-    if (res) {
-      var textNodes = res.querySelectorAll("li, p, span, div");
-      for (var i = 0; i < textNodes.length; i++) {
-        var el = textNodes[i];
-        if (!el.style) continue;
-        var col = (el.style.color || "").replace(/\s+/g, "").toLowerCase();
-        if (col === "#4b5b73" || col === "rgb(75,91,115)" || col === "#64748b" || col === "rgb(100,116,139)") {
-          el.style.setProperty("color", "#E2E8F0", "important");
-        }
-      }
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyRiskAndContrastFix);
-  } else {
-    applyRiskAndContrastFix();
-  }
-  window.addEventListener("load", applyRiskAndContrastFix);
-
-  if (typeof MutationObserver !== "undefined" && !window.__ALETRO_RISK_OBS__) {
-    window.__ALETRO_RISK_OBS__ = true;
-    var target = document.getElementById("results-section") || document.body;
-    if (target) {
-      new MutationObserver(applyRiskAndContrastFix).observe(target, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["style", "class"]
-      });
-    }
-  }
+    if (!window.__ALETRO_INITED__) init();
+    else scheduleResultsSync();
+  }, { once: true });
 })();
