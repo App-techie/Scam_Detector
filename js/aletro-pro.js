@@ -244,14 +244,14 @@
       if (hasUnverifiedLink) {
         politePhishExtra += 2;
         combinedNotes.push("Unverified external link requires caution ? never trusted by default (+2)");
-      }
-      if (hasUnverifiedLink && hasFinancialLure) {
-        politePhishExtra += 3;
-        combinedNotes.push("Account, credit, or financial lure paired with an unverified external link (+3)");
-      }
-      if (hasSuspiciousHostWord) {
-        politePhishExtra += 2;
-        combinedNotes.push("Unverified domain uses high-risk financial/portal keywords in hostname (+2)");
+        if (hasFinancialLure) {
+          politePhishExtra += 3;
+          combinedNotes.push("Account, credit, or financial lure paired with an unverified external link (+3)");
+        }
+        if (hasSuspiciousHostWord) {
+          politePhishExtra += 2;
+          combinedNotes.push("Unverified domain uses high-risk financial/portal keywords in hostname (+2)");
+        }
       }
       const totalExtra = combinedExtra + politePhishExtra;
 
