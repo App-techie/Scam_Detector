@@ -1023,4 +1023,26 @@ window.addEventListener("load", function () {
 if (!window.__ALETRO_INITED__) init();
 else scheduleResultsSync();
 }, { once: true });
+})();(function () {
+  var st = document.getElementById("aletro-low-banner-green");
+  if (!st) {
+    st = document.createElement("style");
+    st.id = "aletro-low-banner-green";
+    (document.body || document.head).appendChild(st);
+  }
+  st.textContent =
+    "body #results-section #verdict-banner.verdict-header.low," +
+    "body #results-section .verdict-header.low {" +
+    "  background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.10) 100%) !important;" +
+    "  background-color: rgba(16, 185, 129, 0.16) !important;" +
+    "  border: 1px solid rgba(52, 211, 153, 0.55) !important;" +
+    "  color: #ECFDF5 !important;" +
+    "}";
+
+  var badge = document.getElementById("verdict-badge");
+  var banner = document.getElementById("verdict-banner");
+  if (badge && banner && (badge.textContent || "").trim().indexOf("LOW RISK") === 0) {
+    banner.classList.remove("high", "medium", "unknown");
+    banner.classList.add("low");
+  }
 })();
