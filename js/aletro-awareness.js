@@ -1138,4 +1138,101 @@
     init();
   });
   setTimeout(init, 600);
+})();(function () {
+  var FIX_CSS =
+    "body #results-section .verdict-header.low {" +
+    "  background: rgba(16, 185, 129, 0.14) !important;" +
+    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
+    "  border-radius: 12px !important;" +
+    "  color: #ECFDF5 !important;" +
+    "}" +
+    "body #results-section .verdict-header.low .verdict-tag," +
+    "body #results-section .verdict-header.low #verdict-badge {" +
+    "  background: #059669 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #6EE7B7 !important;" +
+    "}" +
+    "body #results-section .verdict-header.low #score-readout," +
+    "body #results-section .verdict-header.low .score-badge {" +
+    "  background: #062E26 !important;" +
+    "  color: #6EE7B7 !important;" +
+    "  border: 1px solid rgba(52, 211, 153, 0.45) !important;" +
+    "}" +
+    "body #results-section .verdict-header.medium {" +
+    "  background: rgba(245, 158, 11, 0.14) !important;" +
+    "  border: 1px solid rgba(251, 191, 36, 0.45) !important;" +
+    "  color: #FEF3C7 !important;" +
+    "}" +
+    "body #results-section .verdict-header.medium .verdict-tag," +
+    "body #results-section .verdict-header.medium #verdict-badge {" +
+    "  background: #D97706 !important;" +
+    "  color: #FFFFFF !important;" +
+    "  border: 1px solid #FCD34D !important;" +
+    "}" +
+    "body #results-section .forensic-line," +
+    "body #results-section .forensic-line span," +
+    "body #results-section .forensic-notes," +
+    "body #results-section .forensic-notes li," +
+    "body #results-section #steps-list," +
+    "body #results-section #steps-list li," +
+    "body #results-section .report-block p," +
+    "body #results-section .report-block li {" +
+    "  color: #E2E8F0 !important;" +
+    "}" +
+    "body #results-section .forensic-notes li," +
+    "body #results-section #steps-list li {" +
+    "  opacity: 1 !important;" +
+    "}";
+
+  function applyRiskAndContrastFix() {
+    var st = document.getElementById("aletro-risk-contrast-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "aletro-risk-contrast-style";
+    }
+    (document.body || document.head).appendChild(st);
+    if (st.textContent !== FIX_CSS) {
+      st.textContent = FIX_CSS;
+    }
+
+    var badge = document.getElementById("verdict-badge");
+    var banner = document.getElementById("verdict-banner");
+    if (badge && banner && (badge.textContent || "").indexOf("LOW RISK") === 0) {
+      banner.classList.remove("high", "medium", "unknown");
+      banner.classList.add("low");
+    }
+
+    var res = document.getElementById("results-section");
+    if (res) {
+      var textNodes = res.querySelectorAll("li, p, span, div");
+      for (var i = 0; i < textNodes.length; i++) {
+        var el = textNodes[i];
+        if (!el.style) continue;
+        var col = (el.style.color || "").replace(/\s+/g, "").toLowerCase();
+        if (col === "#4b5b73" || col === "rgb(75,91,115)" || col === "#64748b" || col === "rgb(100,116,139)") {
+          el.style.setProperty("color", "#E2E8F0", "important");
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyRiskAndContrastFix);
+  } else {
+    applyRiskAndContrastFix();
+  }
+  window.addEventListener("load", applyRiskAndContrastFix);
+
+  if (typeof MutationObserver !== "undefined" && !window.__ALETRO_RISK_OBS__) {
+    window.__ALETRO_RISK_OBS__ = true;
+    var target = document.getElementById("results-section") || document.body;
+    if (target) {
+      new MutationObserver(applyRiskAndContrastFix).observe(target, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class"]
+      });
+    }
+  }
 })();
