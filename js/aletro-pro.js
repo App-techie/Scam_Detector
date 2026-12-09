@@ -236,9 +236,9 @@
       const hasUnverifiedLink = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
         return lr && lr.status && lr.status !== "verified";
       });
-      const hasFinancialLure = /\b(reconciliation|account adjustment|small adjustment|settlement|reimbursement|unclaimed|excess charge|credit note|refund|discrepancy|billing adjustment|claim amount)\b/i.test(msgStr) || /(?:rs\.?|inr|\u20b9)\s*\d[\d,]*/i.test(msgStr);
+      const hasFinancialLure = /\b(reconciliation|account adjustment|small adjustment|settlement|reimbursement|unclaimed|excess charge|credit note|refund|discrepancy|billing adjustment|claim amount|investment statement|portfolio summary|recorded returns|estimated returns|account statement|balance review|contribution)\b/i.test(msgStr) || /(?:rs\.?|inr|\u20b9)\s*\d[\d,]*/i.test(msgStr);
       const hasSuspiciousHostWord = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
-        return lr && lr.status !== "verified" && /\b(settlement|refund|reconcil|claim|verify|kyc|billing|support|portal|update)\b/i.test(String(lr.host || ""));
+        return lr && lr.status !== "verified" && /\b(settlement|refund|reconcil|claim|verify|kyc|billing|support|portal|update|portfolio|review|statement|invest|wallet|payout|dividend|tax)\b/i.test(String(lr.host || ""));
       });
       let politePhishExtra = 0;
       if (hasUnverifiedLink && hasFinancialLure) {
