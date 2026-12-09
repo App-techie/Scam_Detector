@@ -699,12 +699,6 @@ sec.innerHTML =
   "  </div>" +
   '  <div class="aletro-equal-bottom-bar aletro-about-footer-bar">' +
   '    <span id="aletro-about-fun-note" style="font-size:0.82rem;color:#CBD5E1;flex:1 1 320px;">' + esc(ABOUT_NOTES.who) + "</span>" +
-  '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-  '      <span style="font-size:0.78rem;color:#94A3B8;">Quick check: UPI PIN asked to get Rs.500?</span>' +
-  '      <button type="button" class="aletro-about-pill" data-quiz="trap">Trap</button>' +
-  '      <button type="button" class="aletro-about-pill" data-quiz="safe">Safe</button>' +
-  '      <span id="aletro-about-quiz-result" style="font-size:0.78rem;font-weight:600;"></span>' +
-  "    </div>" +
   "  </div>" +
   "</div>";
 
