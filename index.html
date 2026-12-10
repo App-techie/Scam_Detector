@@ -1767,34 +1767,21 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
 })();
 </script>
 <script id="aletro-feedback-order-fix">
-(() => {
+(function () {
   function placeBelowAbout() {
     const fbSec = document.getElementById("feedback-section");
     const aboutSec = document.getElementById("aletro-about-us-section");
-    const footerEl = document.querySelector("footer.site-footer, footer");
-    if (!fbSec) return;
-
-    if (aboutSec && aboutSec.parentNode) {
-      const targetParent = aboutSec.parentNode;
-      if (fbSec.parentNode !== targetParent || aboutSec.nextElementSibling !== fbSec) {
-        targetParent.insertBefore(fbSec, aboutSec.nextElementSibling);
-      }
-      return;
-    }
-
-    if (footerEl && footerEl.parentNode && fbSec.nextElementSibling !== footerEl) {
-      footerEl.parentNode.insertBefore(fbSec, footerEl);
+    if (!fbSec || !aboutSec || !aboutSec.parentNode) return;
+    if (aboutSec.nextElementSibling !== fbSec) {
+      aboutSec.insertAdjacentElement("afterend", fbSec);
     }
   }
-
   placeBelowAbout();
   document.addEventListener("DOMContentLoaded", placeBelowAbout);
   window.addEventListener("load", placeBelowAbout);
-  [100, 300, 800, 1500].forEach(ms => setTimeout(placeBelowAbout, ms));
-
+  [100, 300, 800, 1500, 2500].forEach(ms => setTimeout(placeBelowAbout, ms));
   const obs = new MutationObserver(placeBelowAbout);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(() => obs.disconnect(), 6000);
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 <script id="aletro-star-fix">
