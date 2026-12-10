@@ -49,15 +49,14 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
-    body {
-      margin: 0;
+    body { /* fixed-header-offset */ padding-top: 104px; margin: 0;
       font-family: var(--font-body);
       font-size: 15px;
       line-height: 1.6;
       color: var(--navy);
       background-color: transparent;
       overflow-x: hidden;
-    }
+     }
 
     h1, h2, h3, h4, .brand-wordmark, .verdict-tag, .score-badge {
       font-family: var(--font-heading);
@@ -65,12 +64,15 @@
     }
 
     .top-header {
-      background-color: var(--navy);
-      color: var(--white);
-      border-bottom: 1px solid var(--navy-border);
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 30;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(6, 12, 24, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.14);
     }
 
     .header-wrap {
@@ -478,6 +480,21 @@
       .scanner-panel, .results-card { padding: 16px; }
       .btn-primary-teal, .btn-secondary-ghost { width: 100%; }
     }
+  
+    /* header-anchor-offset */
+    body { padding-top: 96px !important; }
+    .top-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 1000 !important;
+      background: rgba(6, 12, 24, 0.92) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+    }
+    section[id], [id="scanner"], [id="how-it-works"], [id="awareness"], [id="about"], [id="feedback"] { scroll-margin-top: 92px !important; }
   </style>
 
 <style id="aletro-live-bg-fix">
@@ -800,7 +817,26 @@
     font-weight: 600;
     color: #5EEAD4;
   }
-</style>
+/* aletro-final-layout */
+    .top-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 1000 !important;
+      background: rgba(6, 12, 24, 0.92) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+    }
+    .scanner-hero {
+      padding-top: 112px !important;
+      margin-top: 0 !important;
+    }
+    section[id], [id="scanner"], [id="how-it-works"], [id="awareness"], [id="about"], [id="feedback"] {
+      scroll-margin-top: 96px !important;
+    }
+  </style>
 </head>
 <body>
 <video id="aletro-live-bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
@@ -810,7 +846,7 @@
 
 <header class="top-header">
     <div class="header-wrap">
-      <a class="brand-link" href="#scanner" aria-label="ALETRO — Think Before You Trust.">
+      <a class="brand-link" href="#scanner" aria-label="ALETRO — Think Before You Trust." onclick="event.preventDefault(); if (window.history && history.scrollRestoration) { history.scrollRestoration = 'manual'; } window.scrollTo(0, 0); window.location.replace(window.location.pathname);">
         <svg class="aletro-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALETRO geometric shield and scanning lens logo">
           <path d="M22 3L37 9.2V21.4C37 30.8 30.6 38.6 22 41C13.4 38.6 7 30.8 7 21.4V9.2L22 3Z" fill="#172747" stroke="#27D6C0" stroke-width="2.2" />
           <circle cx="20.5" cy="20.5" r="6" stroke="#27D6C0" stroke-width="2.2" />
