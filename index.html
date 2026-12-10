@@ -55,7 +55,7 @@
       font-size: 15px;
       line-height: 1.6;
       color: var(--navy);
-      background-color: var(--cloud);
+      background-color: transparent;
       overflow-x: hidden;
     }
 
@@ -479,9 +479,336 @@
       .btn-primary-teal, .btn-secondary-ghost { width: 100%; }
     }
   </style>
+
+<style id="aletro-live-bg-fix">
+  html, body, #scanner, .scanner-hero, .workspace-main, .container {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  #aletro-live-bg-video {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: cover !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    opacity: 0.72;
+    filter: contrast(1.06) saturate(1.1);
+  }
+  #aletro-live-bg-vignette {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    background: radial-gradient(circle at 50% 45%, rgba(4, 14, 30, 0.15) 0%, rgba(2, 7, 17, 0.68) 100%);
+  }
+  header, section, main, footer, .card, .panel, .scanner-card, .verdict-card, .forensic-card, .history-card, .about-card, .domain-card {
+    position: relative;
+    z-index: 2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #aletro-live-bg-video { display: none !important; }
+  }
+</style>
+<style id="aletro-frame-glass">
+  header.top-header {
+    background-color: rgba(6, 17, 36, 0.58) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .scanner-panel, .scanner-toolbar, .action-bar, .panel, .card, .scanner-card, .verdict-card, .forensic-card, .history-card, .about-card, .domain-card {
+    background-color: rgba(8, 22, 46, 0.58) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  input, textarea, select {
+    background-color: rgba(5, 15, 33, 0.56) !important;
+  }
+  .sample-chip, .chip, .pill-btn {
+    background-color: rgba(14, 34, 68, 0.62) !important;
+  }
+  hr, .section-divider, .divider {
+    border-color: transparent !important;
+    background-color: transparent !important;
+  }
+
+  section, main, footer, .section, .workspace-section, .how-it-works, .privacy-banner, .privacy-bar, .scanner-hero, .workspace-main { border-top-color: transparent !important; border-bottom-color: transparent !important; }
+</style>
+<style id="aletro-nav-tech">
+  header.top-header .nav-bar {
+    gap: 10px;
+    align-items: center;
+  }
+  header.top-header .nav-bar .nav-item,
+  header.top-header nav a,
+  header.top-header nav button {
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, rgba(11, 29, 58, 0.78), rgba(7, 20, 42, 0.88)) !important;
+    border: 1px solid rgba(45, 212, 191, 0.28) !important;
+    color: #E2F8F5 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease, color 0.18s ease !important;
+  }
+  header.top-header .nav-bar .nav-item:hover,
+  header.top-header .nav-bar .nav-item:focus-visible,
+  header.top-header nav a:hover,
+  header.top-header nav a:focus-visible,
+  header.top-header nav button:hover,
+  header.top-header nav button:focus-visible {
+    transform: translateY(-1.5px);
+    border-color: rgba(45, 212, 191, 0.85) !important;
+    background: linear-gradient(135deg, rgba(16, 52, 74, 0.92), rgba(9, 32, 56, 0.95)) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.34), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(153, 246, 228, 0.25) !important;
+  }
+  header.top-header .nav-bar .nav-item.active,
+  header.top-header .nav-bar .nav-item[aria-current="page"] {
+    border-color: rgba(45, 212, 191, 0.65) !important;
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.22), inset 0 1px 0 rgba(153, 246, 228, 0.18) !important;
+  }
+</style>
+<style id="aletro-feedback-style">
+  #feedback-section {
+    max-width: 1120px;
+    margin: 34px auto 42px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .fb-shell {
+    background: rgba(8, 22, 46, 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  }
+  .fb-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .fb-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #2DD4BF;
+    letter-spacing: 0.01em;
+  }
+  .fb-sub {
+    color: #94A3B8;
+    font-size: 0.88rem;
+  }
+  .fb-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.35fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 840px) {
+    .fb-grid { grid-template-columns: 1fr; }
+  }
+  .fb-form-card, .fb-feed-card {
+    background: rgba(6, 17, 36, 0.62);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .fb-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin-bottom: 6px;
+  }
+  .fb-input, .fb-textarea, .fb-select {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid rgba(45, 212, 191, 0.26);
+    background: rgba(5, 15, 33, 0.68) !important;
+    color: #F8FAFC;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .fb-input:focus, .fb-textarea:focus, .fb-select:focus {
+    border-color: rgba(45, 212, 191, 0.85);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.22);
+  }
+  .fb-stars {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .fb-star-btn {
+    background: rgba(11, 29, 58, 0.78);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    color: #64748B;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .fb-star-btn.active {
+    color: #FBBF24;
+    border-color: rgba(251, 191, 36, 0.7);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
+  }
+  .fb-submit {
+    width: 100%;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 1px solid rgba(45, 212, 191, 0.75);
+    background: linear-gradient(135deg, #2DD4BF, #0EA5E9);
+    color: #04101E;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+  .fb-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.42);
+  }
+  .fb-feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+    color: #94A3B8;
+  }
+  .fb-badge {
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    color: #5EEAD4;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .fb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 390px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .fb-item {
+    background: rgba(11, 29, 58, 0.62);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .fb-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .fb-author {
+    font-weight: 700;
+    color: #F1F5F9;
+    font-size: 0.9rem;
+  }
+  .fb-tag {
+    font-size: 0.72rem;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+  .fb-rating-disp {
+    color: #FBBF24;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .fb-msg {
+    margin: 0 0 6px;
+    color: #CBD5E1;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .fb-time {
+    font-size: 0.74rem;
+    color: #64748B;
+  }
+</style>
+<style id="aletro-star-fix">
+  #feedback-section .fb-rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  #feedback-section #fb-stars {
+    display: inline-flex !important;
+    gap: 6px !important;
+    margin-bottom: 0 !important;
+  }
+  #feedback-section #fb-stars .fb-star-btn {
+    background: rgba(11, 29, 58, 0.78) !important;
+    border: 1px solid rgba(45, 212, 191, 0.28) !important;
+    color: #64748B !important;
+    border-radius: 8px !important;
+    padding: 6px 11px !important;
+    font-size: 1.05rem !important;
+    line-height: 1.1 !important;
+    cursor: pointer !important;
+    opacity: 0.75;
+    box-shadow: none !important;
+    transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.18s ease, color 0.16s ease, opacity 0.16s ease !important;
+  }
+  #feedback-section #fb-stars .fb-star-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(251, 191, 36, 0.65) !important;
+    color: #FDE68A !important;
+    opacity: 1;
+  }
+  #feedback-section #fb-stars .fb-star-btn.is-selected,
+  #feedback-section #fb-stars .fb-star-btn.active {
+    color: #FBBF24 !important;
+    border-color: rgba(251, 191, 36, 0.8) !important;
+    background: rgba(36, 28, 12, 0.72) !important;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.24) !important;
+    opacity: 1;
+  }
+  #feedback-section #fb-rating-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5EEAD4;
+  }
+</style>
 </head>
 <body>
-  <header class="top-header">
+<video id="aletro-live-bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+  <source src="assets/bg-globe.mp4" type="video/mp4" />
+</video>
+<div id="aletro-live-bg-vignette" aria-hidden="true"></div>
+
+<header class="top-header">
     <div class="header-wrap">
       <a class="brand-link" href="#scanner" aria-label="ALETRO — Think Before You Trust.">
         <svg class="aletro-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALETRO geometric shield and scanning lens logo">
@@ -496,8 +823,8 @@
       </a>
       <nav class="nav-bar" aria-label="Main navigation">
         <a class="nav-item active" href="#scanner">Scanner</a>
-        <a class="nav-item" href="#results-section">Results</a>
         <a class="nav-item" href="#how-it-works">How It Works</a>
+        <a class="nav-item" href="#feedback-section">Feedback</a>
       </nav>
     </div>
   </header>
@@ -625,7 +952,56 @@ Pay now via http://bit.ly/indiapost-fee or call +919876543210.">Parcel + 10-Digi
     </div>
   </main>
 
-  <footer class="site-footer">
+  <section id="feedback-section" aria-labelledby="feedback-heading">
+  <div class="fb-shell">
+    <div class="fb-head">
+      <div>
+        <h2 id="feedback-heading" class="fb-title">Community Feedback</h2>
+        <div class="fb-sub">Share your experience with ALETRO or report new scam patterns to help others stay safe.</div>
+      </div>
+      <span class="fb-badge" id="fb-count-badge">0 Reviews</span>
+    </div>
+    <div class="fb-grid">
+      <form class="fb-form-card" id="aletro-feedback-form">
+        <label class="fb-label" for="fb-name">Your Name</label>
+        <input class="fb-input" id="fb-name" type="text" maxlength="50" placeholder="e.g., Arjun K. or Anonymous" required />
+
+        <label class="fb-label" for="fb-category">Category</label>
+        <select class="fb-select" id="fb-category">
+          <option value="Scanner Accuracy">Scanner Accuracy</option>
+          <option value="UI & Experience">UI & Experience</option>
+          <option value="New Scam Pattern">New Scam Pattern</option>
+          <option value="Feature Suggestion">Feature Suggestion</option>
+                  <option value="Other">Other</option>
+        </select>
+
+        <label class="fb-label">Rating</label>
+        <div class="fb-stars" id="fb-stars" role="radiogroup" aria-label="Rating">
+          <button type="button" class="fb-star-btn active" data-val="1">★</button>
+          <button type="button" class="fb-star-btn active" data-val="2">★</button>
+          <button type="button" class="fb-star-btn active" data-val="3">★</button>
+          <button type="button" class="fb-star-btn active" data-val="4">★</button>
+          <button type="button" class="fb-star-btn active" data-val="5">★</button>
+        </div>
+
+        <label class="fb-label" for="fb-message">Your Feedback</label>
+        <textarea class="fb-textarea" id="fb-message" rows="3" maxlength="400" placeholder="Tell us how ALETRO helped or what we should improve..." required></textarea>
+
+        <button type="submit" class="fb-submit">Post Feedback</button>
+      </form>
+
+      <div class="fb-feed-card">
+        <div class="fb-feed-header">
+          <span>Recent User Feedback</span>
+          <span style="font-size:0.78rem;color:#5EEAD4;">Live Board</span>
+        </div>
+        <div class="fb-list" id="aletro-feedback-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
     <div class="footer-wrap">
       <div><span class="footer-brand">ALETRO</span> — Think Before You Trust.</div>
       <div>Scam Intelligence and Prevention Platform</div>
@@ -1223,5 +1599,264 @@ function calculateShannonEntropy(str) { if (!str || str.length < 6) return 0; co
   <script src="js/aletro-pro.js" defer></script>
 
   <script src="js/aletro-awareness.js" defer></script>
+<script id="aletro-live-bg-script">
+(() => {
+  const vid = document.getElementById("aletro-live-bg-video");
+  if (!vid) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) { vid.pause(); return; }
+  vid.play().catch(() => {});
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) vid.pause();
+    else vid.play().catch(() => {});
+  });
+})();
+</script>
+<script id="aletro-feedback-script">
+(() => {
+  const STORAGE_KEY = "aletro_community_feedback_v1";
+  const seedData = [
+    {
+      name: "Karthik R.",
+      category: "Scanner Accuracy",
+      rating: 5,
+      message: "Flagged a fake bank KYC SMS with a lookalike link in seconds before my dad clicked it.",
+      time: "Dec 2026"
+    },
+    {
+      name: "Priya S.",
+      category: "UI & Experience",
+      rating: 5,
+      message: "Clean cyber dashboard and super fast offline checks—love that no messages leave the browser.",
+      time: "Dec 2026"
+    }
+  ];
+
+  function loadFeedback() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedData));
+        return seedData.slice();
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : seedData.slice();
+    } catch (_) {
+      return seedData.slice();
+    }
+  }
+
+  function saveFeedback(items) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",""":"&quot;","'":"&#39;" }[m]));
+  }
+
+  const listEl = document.getElementById("aletro-feedback-list");
+  const badgeEl = document.getElementById("fb-count-badge");
+  const formEl = document.getElementById("aletro-feedback-form");
+  const starBtns = Array.from(document.querySelectorAll("#fb-stars .fb-star-btn"));
+  let selectedRating = 5;
+
+  function render() {
+    const items = loadFeedback();
+    if (badgeEl) badgeEl.textContent = items.length + (items.length === 1 ? " Review" : " Reviews");
+    if (!listEl) return;
+    listEl.innerHTML = items.map(it => {
+      const stars = "★".repeat(Math.max(1, Math.min(5, it.rating || 5))) + "☆".repeat(5 - Math.max(1, Math.min(5, it.rating || 5)));
+      return "<div class="fb-item">" +
+        "<div class="fb-item-top">" +
+          "<div><span class="fb-author">" + esc(it.name || "Anonymous") + "</span><span class="fb-tag">" + esc(it.category || "General") + "</span></div>" +
+          "<span class="fb-rating-disp" aria-label="" + (it.rating || 5) + " out of 5 stars">" + stars + "</span>" +
+        "</div>" +
+        "<p class="fb-msg">" + esc(it.message) + "</p>" +
+        "<div class="fb-time">" + esc(it.time || "Just now") + "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  starBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedRating = Number(btn.dataset.val) || 5;
+      starBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.val) <= selectedRating));
+    });
+  });
+
+  if (formEl) {
+    formEl.addEventListener("submit", e => {
+      e.preventDefault();
+      const nameInput = document.getElementById("fb-name");
+      const catInput = document.getElementById("fb-category");
+      const msgInput = document.getElementById("fb-message");
+      const name = (nameInput.value || "").trim() || "Anonymous";
+      const category = catInput.value || "Scanner Accuracy";
+      const message = (msgInput.value || "").trim();
+      if (!message) return;
+
+      const items = loadFeedback();
+      const now = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      items.unshift({ name, category, rating: selectedRating, message, time: now });
+      saveFeedback(items);
+      msgInput.value = "";
+      render();
+    });
+  }
+
+  function syncFeedbackOrder() {
+    const fbSec = document.getElementById("feedback-section");
+    const aboutSec = document.getElementById("aletro-about-us-section");
+    const footerEl = document.querySelector("footer.site-footer, footer");
+    if (fbSec && aboutSec && aboutSec.nextElementSibling !== fbSec) {
+      aboutSec.insertAdjacentElement("afterend", fbSec);
+    } else if (fbSec && !aboutSec && footerEl && fbSec.nextElementSibling !== footerEl) {
+      footerEl.insertAdjacentElement("beforebegin", fbSec);
+    }
+    const navBar = document.querySelector("header.top-header .nav-bar, header.top-header nav");
+    const fbNav = navBar && navBar.querySelector("a[href=\"#feedback-section\"]");
+    if (navBar && fbNav && navBar.lastElementChild !== fbNav) {
+      navBar.appendChild(fbNav);
+    }
+  }
+  syncFeedbackOrder();
+  if (document.body) {
+    const obs = new MutationObserver(() => syncFeedbackOrder());
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => obs.disconnect(), 8000);
+  }
+  window.addEventListener("load", syncFeedbackOrder);
+
+  render();
+})();
+</script>
+<script id="aletro-feedback-order-fix">
+(() => {
+  function placeBelowAbout() {
+    const fbSec = document.getElementById("feedback-section");
+    const aboutSec = document.getElementById("aletro-about-us-section");
+    const footerEl = document.querySelector("footer.site-footer, footer");
+    if (!fbSec) return;
+
+    if (aboutSec && aboutSec.parentNode) {
+      const targetParent = aboutSec.parentNode;
+      if (fbSec.parentNode !== targetParent || aboutSec.nextElementSibling !== fbSec) {
+        targetParent.insertBefore(fbSec, aboutSec.nextElementSibling);
+      }
+      return;
+    }
+
+    if (footerEl && footerEl.parentNode && fbSec.nextElementSibling !== footerEl) {
+      footerEl.parentNode.insertBefore(fbSec, footerEl);
+    }
+  }
+
+  placeBelowAbout();
+  document.addEventListener("DOMContentLoaded", placeBelowAbout);
+  window.addEventListener("load", placeBelowAbout);
+  [100, 300, 800, 1500].forEach(ms => setTimeout(placeBelowAbout, ms));
+
+  const obs = new MutationObserver(placeBelowAbout);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => obs.disconnect(), 6000);
+})();
+</script>
+<script id="aletro-star-fix">
+(() => {
+  const labels = {
+    1: "1 / 5 • Needs Work",
+    2: "2 / 5 • Fair",
+    3: "3 / 5 • Good",
+    4: "4 / 5 • Great",
+    5: "5 / 5 • Excellent"
+  };
+
+  function setupStars() {
+    const group = document.getElementById("fb-stars");
+    if (!group) return;
+
+    let btns = Array.from(group.querySelectorAll(".fb-star-btn, button"));
+    if (btns.length !== 5) {
+      group.innerHTML = [1, 2, 3, 4, 5]
+        .map(n => "<button type=\"button\" class=\"fb-star-btn\" data-val=\"" + n + "\" aria-label=\"" + n + " star\">★</button>")
+        .join("");
+      btns = Array.from(group.querySelectorAll(".fb-star-btn"));
+    }
+
+    btns.forEach((btn, idx) => {
+      const val = Number(btn.getAttribute("data-val") || btn.dataset.val || (idx + 1));
+      btn.setAttribute("data-val", String(val));
+      btn.dataset.val = String(val);
+      btn.type = "button";
+    });
+
+    let readout = document.getElementById("fb-rating-label");
+    if (!readout) {
+      readout = document.createElement("span");
+      readout.id = "fb-rating-label";
+      group.insertAdjacentElement("afterend", readout);
+    }
+
+    function applyRating(val) {
+      const rating = Math.max(1, Math.min(5, Number(val) || 5));
+      group.dataset.selectedRating = String(rating);
+      window.__aletroFeedbackRating = rating;
+
+      btns.forEach((b, i) => {
+        const bVal = Number(b.dataset.val || (i + 1));
+        const active = bVal <= rating;
+        b.classList.toggle("active", active);
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-checked", String(bVal === rating));
+      });
+
+      if (readout) {
+        readout.textContent = labels[rating] || (rating + " / 5");
+      }
+    }
+
+    if (!group.dataset.starBound) {
+      group.dataset.starBound = "1";
+      group.addEventListener("click", (e) => {
+        const targetBtn = e.target.closest("button");
+        if (!targetBtn || !group.contains(targetBtn)) return;
+        e.preventDefault();
+        const idx = btns.indexOf(targetBtn);
+        const val = Number(targetBtn.dataset.val || (idx >= 0 ? idx + 1 : 5));
+        applyRating(val);
+      });
+    }
+
+    const current = Number(window.__aletroFeedbackRating || group.dataset.selectedRating || 5);
+    applyRating(current);
+  }
+
+  function hookSubmitRating() {
+    const form = document.getElementById("aletro-feedback-form");
+    if (!form || form.dataset.ratingHooked) return;
+    form.dataset.ratingHooked = "1";
+    form.addEventListener("submit", () => {
+      const group = document.getElementById("fb-stars");
+      const chosen = Number(window.__aletroFeedbackRating || (group && group.dataset.selectedRating) || 5);
+      setTimeout(() => {
+        try {
+          const raw = localStorage.getItem("aletro_community_feedback_v1");
+          const arr = JSON.parse(raw || "[]");
+          if (Array.isArray(arr) && arr.length > 0 && Number(arr[0].rating) !== chosen) {
+            arr[0].rating = chosen;
+            localStorage.setItem("aletro_community_feedback_v1", JSON.stringify(arr));
+            window.dispatchEvent(new Event("storage"));
+          }
+        } catch (_) {}
+      }, 20);
+    }, true);
+  }
+
+  setupStars();
+  hookSubmitRating();
+  document.addEventListener("DOMContentLoaded", () => { setupStars(); hookSubmitRating(); });
+  window.addEventListener("load", () => { setupStars(); hookSubmitRating(); });
+})();
+</script>
 </body>
 </html>

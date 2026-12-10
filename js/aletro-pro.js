@@ -233,11 +233,28 @@
       const combinedExtra = (upi.extra || 0) + (extraDetections.extra || 0);
       const combinedNotes = (upi.notes || []).concat(extraDetections.notes || []);
       const msgStr = String(message || "");
+      function isTrustedGoogleFormLink(lr) {
+        if (!lr || typeof lr !== "object") return false;
+        const raw = String(lr.url || lr.href || lr.original || lr.host || "").trim();
+        let h = String(lr.host || "").toLowerCase().replace(/^www\./, "");
+        let p = "";
+        try {
+          const withProto = /^https?:\/\//i.test(raw) ? raw : ("https://" + raw);
+          const u = new URL(withProto);
+          h = u.hostname.toLowerCase().replace(/^www\./, "");
+          p = u.pathname.toLowerCase();
+        } catch (_) {}
+        if (h === "forms.gle") return true;
+        if (h === "docs.google.com" && (p.startsWith("/forms/") || p.includes("/forms/"))) return true;
+        return false;
+      }
       const hasUnverifiedLink = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
+        if (isTrustedGoogleFormLink(lr)) return false;
         return lr && lr.status && lr.status !== "verified";
       });
       const hasFinancialLure = /\b(financial|credit|account|profile|eligib\w+|assessment|reconciliation|adjustment|settlement|reimbursement|unclaimed|excess charge|credit note|refund|discrepancy|claim|statement|portfolio|returns|contribution|kyc|verif\w+|confirm your|review the)\b/i.test(msgStr) || /(?:rs\.?|inr|\u20b9)\s*\d[\d,]*/i.test(msgStr);
       const hasSuspiciousHostWord = Array.isArray(rep && rep.link_reports) && rep.link_reports.some(function (lr) {
+        if (isTrustedGoogleFormLink(lr)) return false;
         return lr && lr.status !== "verified" && /(settlement|refund|reconcil|claim|verify|kyc|billing|support|portal|update|portfolio|review|statement|invest|wallet|payout|dividend|tax|credit|assessment|account|secure|login|auth)/i.test(String(lr.host || ""));
       });
       let politePhishExtra = 0;
